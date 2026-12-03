@@ -1,0 +1,412 @@
+{
+  "updated_utc": "2026-10-15T01:47:59.292884+00:00",
+  "scope": "Reference implementation fidelity on real data; no flawless-code or revised-recipe accuracy claim.",
+  "production_changes": [
+    "Explicit 0.01m reference crop tolerance, float64 membership, shared host/legacy geometry settings and resume checks.",
+    "Preserve original zero-height SUN GT in LD counts; keep invalid zero-volume objects out of the crop bank.",
+    "Honor explicit host validation interval while keeping reference/custom defaults 15/1."
+  ],
+  "scene_parity": {
+    "reference_revision": "ab67f3d7a3e6e98c6f66182832bb37e8656cceaa",
+    "real_stages": 10,
+    "seeds": [
+      200,
+      201
+    ],
+    "exact_review_decisions": 32,
+    "reference_source_sha256": {
+      "mmdet3d/utils/learning_dynamics_scoring.py": "67bc9109d57240905df94435d1e241afabb7d8a968b416bc1e49a08e0db5580a",
+      "mmdet3d/datasets/scene_memory_bank.py": "b392befbfd33bd3f3db7455e49988d5334501305e6bff05aa5b347bd705e1f1c",
+      "mmdet3d/datasets/memory_bank/compat_weighting.py": "403e91be43daa6cfa176547ee2f238a5a23820fee6c9d24aa2f698012e35bbda",
+      "mmdet3d/utils/ld_strategy_config.py": "5b31f241eb8ebe1551adf1bd568d818c71824f3d53797a7fd4b5973efeee2aba"
+    }
+  },
+  "sun_crops": {
+    "total_annotations": 24377,
+    "valid_annotation_count": 24375,
+    "invalid_zero_height_annotations": 2,
+    "valid_reference_eligible": 23870,
+    "valid_old_point_count_mismatches": 23241,
+    "valid_corrected_point_count_mismatches": 0,
+    "additional_valid_objects_meeting_20_points": 118,
+    "note": "The two remaining discrepancies are the reference accepting zero-height boxes. They are intentionally excluded from the crop bank, but preserved in scene LD counts."
+  },
+  "sun_ld": {
+    "real_scenes": 5285,
+    "gt_objects": 24377,
+    "exact_cuda_overlap_cases": [
+      {
+        "scene": "points/007334.bin",
+        "predictions": 5,
+        "exact": true
+      },
+      {
+        "scene": "points/007524.bin",
+        "predictions": 3,
+        "exact": true
+      }
+    ]
+  },
+  "host_rich_crops": {
+    "status": "passed",
+    "source_scenes": 1201,
+    "retained": 700,
+    "distinct_crop_scenes": 216,
+    "reference_point_rows_exact": true,
+    "source_instance_semantic_superpoint_rows_exact": true,
+    "shared_ids_with_before": 700,
+    "changed_ids": 0,
+    "shared_crops_with_changed_points": 685,
+    "shared_total_extra_points": 185350,
+    "crop_tolerance": 0.01,
+    "per_class": {
+      "0": 100,
+      "1": 100,
+      "2": 100,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100
+    }
+  },
+  "scannet_bank_counts": [
+    700,
+    1400,
+    2100,
+    2800,
+    3245
+  ],
+  "sun_bank_counts": [
+    800,
+    1600,
+    2400,
+    3200,
+    3979
+  ],
+  "sun_retained_crops_verified_against_reference": 3979,
+  "real_native_backward": {
+    "status": "passed",
+    "dataset_scenes": 886,
+    "batch_size": 8,
+    "receipts": [
+      {
+        "scene": "scene0191_00",
+        "pseudo": 18,
+        "inserted": 3,
+        "points": 159455
+      },
+      {
+        "scene": "scene0191_01",
+        "pseudo": 14,
+        "inserted": 3,
+        "points": 149150
+      },
+      {
+        "scene": "scene0191_02",
+        "pseudo": 9,
+        "inserted": 3,
+        "points": 131623
+      },
+      {
+        "scene": "scene0119_00",
+        "pseudo": 3,
+        "inserted": 3,
+        "points": 55272
+      },
+      {
+        "scene": "scene0230_00",
+        "pseudo": 21,
+        "inserted": 3,
+        "points": 93442
+      },
+      {
+        "scene": "scene0415_00",
+        "pseudo": 7,
+        "inserted": 2,
+        "points": 45711
+      },
+      {
+        "scene": "scene0415_01",
+        "pseudo": 7,
+        "inserted": 2,
+        "points": 58280
+      },
+      {
+        "scene": "scene0415_02",
+        "pseudo": 7,
+        "inserted": 3,
+        "points": 44101
+      }
+    ],
+    "loss": 12.037992477416992,
+    "finite_gradient_tensors": 223,
+    "nonzero_unet_gradients": 136,
+    "nonzero_classifier_gradients": 4,
+    "peak_cuda_memory_bytes": 4813858816,
+    "supervision_preserved_after_loss": true,
+    "checkpoint_sha256": "d12e0a4b2b69fd0f9145fab24982b9af98032cc79dc48b1ced024186142e5a8c",
+    "scope": "Real point clouds, reference .5 teacher filter, corrected 700-crop bank, native loss/backward; not an accuracy experiment."
+  },
+  "transitions": [
+    {
+      "mode": "scene",
+      "seed": 200,
+      "stage": 2,
+      "threshold": "0.25",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.22427465128047125,
+        "expanded_before_update": 0.20791417945708549,
+        "old_logits_control": 0.2242746278643608,
+        "after_first_epoch": 0.16687830723822117,
+        "after_final_epoch": 0.17815071610467775
+      },
+      "pre_update_change_pp": -1.6360471823385763,
+      "first_epoch_training_change_pp": -4.103587221886432,
+      "old_logits_control_vs_previous_pp": -2.3416110439544724e-06
+    },
+    {
+      "mode": "scene",
+      "seed": 200,
+      "stage": 2,
+      "threshold": "0.50",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.10088945575989783,
+        "expanded_before_update": 0.09497735137119889,
+        "old_logits_control": 0.10088938338282917,
+        "after_first_epoch": 0.05018601661348449,
+        "after_final_epoch": 0.051888173911720514
+      },
+      "pre_update_change_pp": -0.5912104388698936,
+      "first_epoch_training_change_pp": -4.47913347577144,
+      "old_logits_control_vs_previous_pp": -7.2377068657814014e-06
+    },
+    {
+      "mode": "scene",
+      "seed": 200,
+      "stage": 3,
+      "threshold": "0.25",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window",
+        "pillow",
+        "picture",
+        "box",
+        "desk",
+        "shelves",
+        "towel",
+        "sofa"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.17342405879337872,
+        "expanded_before_update": 0.16248232099626744,
+        "old_logits_control": 0.1734240635830377,
+        "after_first_epoch": 0.1139487270931048,
+        "after_final_epoch": 0.11580484425316431
+      },
+      "pre_update_change_pp": -1.0941737797111273,
+      "first_epoch_training_change_pp": -4.853359390316264,
+      "old_logits_control_vs_previous_pp": 4.789658974990729e-07
+    },
+    {
+      "mode": "scene",
+      "seed": 200,
+      "stage": 3,
+      "threshold": "0.50",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window",
+        "pillow",
+        "picture",
+        "box",
+        "desk",
+        "shelves",
+        "towel",
+        "sofa"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.04485577036393806,
+        "expanded_before_update": 0.041239049389592504,
+        "old_logits_control": 0.04485577036393806,
+        "after_first_epoch": 0.018441789838626783,
+        "after_final_epoch": 0.01689539292835564
+      },
+      "pre_update_change_pp": -0.361672097434556,
+      "first_epoch_training_change_pp": -2.279725955096572,
+      "old_logits_control_vs_previous_pp": 0.0
+    },
+    {
+      "mode": "object",
+      "seed": 200,
+      "stage": 2,
+      "threshold": "0.25",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.2341207585164479,
+        "expanded_before_update": 0.22363332925098284,
+        "old_logits_control": 0.2341208436659404,
+        "after_first_epoch": 0.11553570947476796,
+        "after_final_epoch": 0.1666705725448472
+      },
+      "pre_update_change_pp": -1.048742926546506,
+      "first_epoch_training_change_pp": -10.809761977621488,
+      "old_logits_control_vs_previous_pp": 8.514949251248183e-06
+    },
+    {
+      "mode": "object",
+      "seed": 200,
+      "stage": 2,
+      "threshold": "0.50",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.09051001803683383,
+        "expanded_before_update": 0.087880743135299,
+        "old_logits_control": 0.09051002442304577,
+        "after_first_epoch": 0.017246839340909252,
+        "after_final_epoch": 0.03693248880361872
+      },
+      "pre_update_change_pp": -0.262927490153482,
+      "first_epoch_training_change_pp": -7.0633903794389745,
+      "old_logits_control_vs_previous_pp": 6.386211948150589e-07
+    },
+    {
+      "mode": "object",
+      "seed": 200,
+      "stage": 3,
+      "threshold": "0.25",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window",
+        "pillow",
+        "picture",
+        "box",
+        "desk",
+        "shelves",
+        "towel",
+        "sofa"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.17154875277940715,
+        "expanded_before_update": 0.1656462172312396,
+        "old_logits_control": 0.17154876129435642,
+        "after_first_epoch": 0.10142113800559725,
+        "after_final_epoch": 0.10987072462947774
+      },
+      "pre_update_change_pp": -0.5902535548167553,
+      "first_epoch_training_change_pp": -6.422507922564234,
+      "old_logits_control_vs_previous_pp": 8.514949273452643e-07
+    },
+    {
+      "mode": "object",
+      "seed": 200,
+      "stage": 3,
+      "threshold": "0.50",
+      "old_classes": [
+        "chair",
+        "door",
+        "otherfurniture",
+        "books",
+        "cabinet",
+        "table",
+        "window",
+        "pillow",
+        "picture",
+        "box",
+        "desk",
+        "shelves",
+        "towel",
+        "sofa"
+      ],
+      "old_class_ap": {
+        "previous_final": 0.04363794192405684,
+        "expanded_before_update": 0.043017631745897233,
+        "old_logits_control": 0.04363794192405684,
+        "after_first_epoch": 0.015680111146398952,
+        "after_final_epoch": 0.023252430677530356
+      },
+      "pre_update_change_pp": -0.062031017815960404,
+      "first_epoch_training_change_pp": -2.733752059949828,
+      "old_logits_control_vs_previous_pp": 0.0
+    }
+  ],
+  "transition_interpretation": "Old-logit-only inference restores prior-stage old-class AP within 0.00001 percentage points. The measured pre-update loss is inference competition, not a copied-weight failure in these cases. Most early loss occurs during training; these controls do not identify its full cause.",
+  "interrupted_reference_training": {
+    "reason": "Measured throughput projects substantially beyond the user three-hour work window. No shortened schedule or accuracy result claimed.",
+    "pid": 532880,
+    "last_progress": "epoch1 iteration100/149; finite loss9.8626, grad_norm8.1769; ETA14h03m"
+  },
+  "regression_suite": {
+    "passed": 611,
+    "warnings": 16,
+    "seconds": 66.53
+  },
+  "audit_trial_corrections": [
+    "Initial SUN comparison omitted the reference wrapper float32 conversion; accepted report models it.",
+    "Initial native gradient checker used nonexistent backbone/out_cls names; corrected unet/outs_cls checker passed.",
+    "Initial SUN population diagnostic omitted trainer stage injection and produced an invalid empty bank; corrected real-dataset construction verified all five stages."
+  ],
+  "remaining": [
+    "Full-sequence accuracy for revised 180-pass recipes is unmeasured.",
+    "Exact interrupted-stage resume, distributed execution and a fresh-machine install remain outside verified scope."
+  ],
+  "evidence_sha256": {
+    "week5_audit/source_parity_20261015/scene_reference_comparison.json": "c858a6e12b5438f70d77c0520fb784a7f64a1f720a8701c1621c0ea8dec26d93",
+    "week5_audit/source_parity_20261015/sun_crop_reference_wrapper_parity.json": "2a674d9f3ad41f2d6d9bcdc7b58dee11cc1f436958c942a78af6bbae05d87f8b",
+    "week5_audit/source_parity_20261015/sun_ld_full_gt_parity.json": "344bef5ec0bf5ff83e935880b3d00ba26eee318f14cf8c2a40123420aa7ba9c8",
+    "week5_audit/source_parity_20261015/sun_ld_cuda_parity.json": "5423d97d4a2575e12f4b598802d047a27b24b401ca61667aafe7b7a7f3b5f7d5",
+    "week5_audit/source_parity_20261015/rich_crop_reference_comparison.json": "abee8819281541e5f98a5df75740e7a8a31f43b7c5435d6666a8d8d65cc8245e",
+    "week5_audit/source_parity_20261015/reference_bank_sequence.json": "5e13c5af540446ac0998cc40262320516605380820838a557fd00f757dfec7ea",
+    "week5_audit/source_parity_20261015/sun_reference_banks_checked/status.json": "5a949ae822fd9f67fd4cb2007ec776c423f7f2eeacb23e72a92cf78abe450a8c",
+    "week5_audit/source_parity_20261015/real_object_backward.json": "10b413f66b79ec75a0831fae92cf39d642cbe007fed662c3b671f113b93e8625",
+    "week5_audit/source_parity_20261015/transition_decomposition.json": "9fdf8e3b5b1fe06e141646585617849713b3e438271a8895242769e88345a75b",
+    "week5_audit/source_parity_20261015/reference_stage1_stop_reason.json": "f2556d131ffeae6d121d4eca3ccdb7d2fd2994fa423d0df1cef9e23f53602dae"
+  }
+}

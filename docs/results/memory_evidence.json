@@ -1,0 +1,600 @@
+{
+  "description": "Historical evidence extracted for repository documentation; not new results for the hardened code.",
+  "source_sha256": {
+    "OBJECT_MEMORY_FINDINGS.md": "0a83a5e4499e11a9f72a0c71fff6da96e060a8a0a7f8e2841ade2b142289e94e",
+    "WEEK_4_WRAP_UP.md": "dc892c956c0f6d421ea39be9baa871cd9604466c11c7364a2b463d8d0937fd0b",
+    "week4_runs/analysis.json": "1f4962f5d433e9658984cdb385a160eaf266fd0183d20c98ba6c272bb765fc3b",
+    "week5_audit/component_benchmark.json": "e7e3f63d884c7fdedcba67991c44a0d3f0aa15eac7ab4e33822669efb3cc9dd6"
+  },
+  "ap_unit": "fraction in per-run records; percentages in documentation",
+  "five_stage": {
+    "dataset": "SUN RGB-D 40 classes, 8x5",
+    "continuation_seed": 201,
+    "pseudo": false,
+    "reviewing": false,
+    "initialization": "shared released stage-1 checkpoint",
+    "results": [
+      {
+        "method": "no-memory",
+        "ap25": 0.0314,
+        "ap50": 0.0123
+      },
+      {
+        "method": "height-aware object, 1 attempt",
+        "ap25": 0.0808,
+        "ap50": 0.0387
+      },
+      {
+        "method": "random scene",
+        "ap25": 0.1929,
+        "ap50": 0.1063
+      }
+    ]
+  },
+  "ten_stage_random_runs": [
+    {
+      "run_id": "object100_s200",
+      "budget": 100,
+      "seed": 200,
+      "strategy": "random",
+      "final_map25": 0.16363,
+      "final_map50": 0.09634,
+      "final_objects": 3979,
+      "stage10_old_objects": 3600,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56822,
+          "map50": 0.4312,
+          "stored_objects": 400
+        },
+        {
+          "stage": 2,
+          "map25": 0.49046,
+          "map50": 0.34955,
+          "stored_objects": 800
+        },
+        {
+          "stage": 3,
+          "map25": 0.38717,
+          "map50": 0.26534,
+          "stored_objects": 1200
+        },
+        {
+          "stage": 4,
+          "map25": 0.35074,
+          "map50": 0.24239,
+          "stored_objects": 1600
+        },
+        {
+          "stage": 5,
+          "map25": 0.30592,
+          "map50": 0.19204,
+          "stored_objects": 2000
+        },
+        {
+          "stage": 6,
+          "map25": 0.25386,
+          "map50": 0.15737,
+          "stored_objects": 2400
+        },
+        {
+          "stage": 7,
+          "map25": 0.22064,
+          "map50": 0.13805,
+          "stored_objects": 2800
+        },
+        {
+          "stage": 8,
+          "map25": 0.1973,
+          "map50": 0.1337,
+          "stored_objects": 3200
+        },
+        {
+          "stage": 9,
+          "map25": 0.19111,
+          "map50": 0.12084,
+          "stored_objects": 3600
+        },
+        {
+          "stage": 10,
+          "map25": 0.16363,
+          "map50": 0.09634,
+          "stored_objects": 3979
+        }
+      ]
+    },
+    {
+      "run_id": "object100_s201",
+      "budget": 100,
+      "seed": 201,
+      "strategy": "random",
+      "final_map25": 0.15,
+      "final_map50": 0.09032,
+      "final_objects": 3979,
+      "stage10_old_objects": 3600,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56005,
+          "map50": 0.42405,
+          "stored_objects": 400
+        },
+        {
+          "stage": 2,
+          "map25": 0.49446,
+          "map50": 0.35027,
+          "stored_objects": 800
+        },
+        {
+          "stage": 3,
+          "map25": 0.38224,
+          "map50": 0.25607,
+          "stored_objects": 1200
+        },
+        {
+          "stage": 4,
+          "map25": 0.34364,
+          "map50": 0.23241,
+          "stored_objects": 1600
+        },
+        {
+          "stage": 5,
+          "map25": 0.29497,
+          "map50": 0.18857,
+          "stored_objects": 2000
+        },
+        {
+          "stage": 6,
+          "map25": 0.24196,
+          "map50": 0.15564,
+          "stored_objects": 2400
+        },
+        {
+          "stage": 7,
+          "map25": 0.20608,
+          "map50": 0.12749,
+          "stored_objects": 2800
+        },
+        {
+          "stage": 8,
+          "map25": 0.19778,
+          "map50": 0.12581,
+          "stored_objects": 3200
+        },
+        {
+          "stage": 9,
+          "map25": 0.17821,
+          "map50": 0.11305,
+          "stored_objects": 3600
+        },
+        {
+          "stage": 10,
+          "map25": 0.15,
+          "map50": 0.09032,
+          "stored_objects": 3979
+        }
+      ]
+    },
+    {
+      "run_id": "object50_s200",
+      "budget": 50,
+      "seed": 200,
+      "strategy": "random",
+      "final_map25": 0.14045,
+      "final_map50": 0.08622,
+      "final_objects": 2000,
+      "stage10_old_objects": 1800,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56115,
+          "map50": 0.41948,
+          "stored_objects": 200
+        },
+        {
+          "stage": 2,
+          "map25": 0.48185,
+          "map50": 0.34805,
+          "stored_objects": 400
+        },
+        {
+          "stage": 3,
+          "map25": 0.37904,
+          "map50": 0.25397,
+          "stored_objects": 600
+        },
+        {
+          "stage": 4,
+          "map25": 0.33182,
+          "map50": 0.22802,
+          "stored_objects": 800
+        },
+        {
+          "stage": 5,
+          "map25": 0.28438,
+          "map50": 0.17939,
+          "stored_objects": 1000
+        },
+        {
+          "stage": 6,
+          "map25": 0.21557,
+          "map50": 0.13616,
+          "stored_objects": 1200
+        },
+        {
+          "stage": 7,
+          "map25": 0.20991,
+          "map50": 0.12462,
+          "stored_objects": 1400
+        },
+        {
+          "stage": 8,
+          "map25": 0.19184,
+          "map50": 0.11666,
+          "stored_objects": 1600
+        },
+        {
+          "stage": 9,
+          "map25": 0.17396,
+          "map50": 0.10507,
+          "stored_objects": 1800
+        },
+        {
+          "stage": 10,
+          "map25": 0.14045,
+          "map50": 0.08622,
+          "stored_objects": 2000
+        }
+      ]
+    },
+    {
+      "run_id": "object50_s201",
+      "budget": 50,
+      "seed": 201,
+      "strategy": "random",
+      "final_map25": 0.1544,
+      "final_map50": 0.09146,
+      "final_objects": 2000,
+      "stage10_old_objects": 1800,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56709,
+          "map50": 0.43166,
+          "stored_objects": 200
+        },
+        {
+          "stage": 2,
+          "map25": 0.49297,
+          "map50": 0.35159,
+          "stored_objects": 400
+        },
+        {
+          "stage": 3,
+          "map25": 0.38661,
+          "map50": 0.25925,
+          "stored_objects": 600
+        },
+        {
+          "stage": 4,
+          "map25": 0.34533,
+          "map50": 0.23144,
+          "stored_objects": 800
+        },
+        {
+          "stage": 5,
+          "map25": 0.30115,
+          "map50": 0.18543,
+          "stored_objects": 1000
+        },
+        {
+          "stage": 6,
+          "map25": 0.22797,
+          "map50": 0.13929,
+          "stored_objects": 1200
+        },
+        {
+          "stage": 7,
+          "map25": 0.20467,
+          "map50": 0.12835,
+          "stored_objects": 1400
+        },
+        {
+          "stage": 8,
+          "map25": 0.19412,
+          "map50": 0.12559,
+          "stored_objects": 1600
+        },
+        {
+          "stage": 9,
+          "map25": 0.17739,
+          "map50": 0.1147,
+          "stored_objects": 1800
+        },
+        {
+          "stage": 10,
+          "map25": 0.1544,
+          "map50": 0.09146,
+          "stored_objects": 2000
+        }
+      ]
+    },
+    {
+      "run_id": "object20_s200",
+      "budget": 20,
+      "seed": 200,
+      "strategy": "random",
+      "final_map25": 0.14609,
+      "final_map50": 0.08263,
+      "final_objects": 800,
+      "stage10_old_objects": 720,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56696,
+          "map50": 0.42769,
+          "stored_objects": 80
+        },
+        {
+          "stage": 2,
+          "map25": 0.49193,
+          "map50": 0.34633,
+          "stored_objects": 160
+        },
+        {
+          "stage": 3,
+          "map25": 0.37751,
+          "map50": 0.25084,
+          "stored_objects": 240
+        },
+        {
+          "stage": 4,
+          "map25": 0.32624,
+          "map50": 0.21915,
+          "stored_objects": 320
+        },
+        {
+          "stage": 5,
+          "map25": 0.2804,
+          "map50": 0.17366,
+          "stored_objects": 400
+        },
+        {
+          "stage": 6,
+          "map25": 0.22136,
+          "map50": 0.13658,
+          "stored_objects": 480
+        },
+        {
+          "stage": 7,
+          "map25": 0.20633,
+          "map50": 0.12495,
+          "stored_objects": 560
+        },
+        {
+          "stage": 8,
+          "map25": 0.18561,
+          "map50": 0.11461,
+          "stored_objects": 640
+        },
+        {
+          "stage": 9,
+          "map25": 0.17154,
+          "map50": 0.10135,
+          "stored_objects": 720
+        },
+        {
+          "stage": 10,
+          "map25": 0.14609,
+          "map50": 0.08263,
+          "stored_objects": 800
+        }
+      ]
+    },
+    {
+      "run_id": "object20_s201",
+      "budget": 20,
+      "seed": 201,
+      "strategy": "random",
+      "final_map25": 0.14895,
+      "final_map50": 0.09246,
+      "final_objects": 800,
+      "stage10_old_objects": 720,
+      "stages": [
+        {
+          "stage": 1,
+          "map25": 0.56507,
+          "map50": 0.4278,
+          "stored_objects": 80
+        },
+        {
+          "stage": 2,
+          "map25": 0.49511,
+          "map50": 0.35208,
+          "stored_objects": 160
+        },
+        {
+          "stage": 3,
+          "map25": 0.38059,
+          "map50": 0.25202,
+          "stored_objects": 240
+        },
+        {
+          "stage": 4,
+          "map25": 0.34159,
+          "map50": 0.2272,
+          "stored_objects": 320
+        },
+        {
+          "stage": 5,
+          "map25": 0.29431,
+          "map50": 0.18179,
+          "stored_objects": 400
+        },
+        {
+          "stage": 6,
+          "map25": 0.24407,
+          "map50": 0.14589,
+          "stored_objects": 480
+        },
+        {
+          "stage": 7,
+          "map25": 0.21102,
+          "map50": 0.12976,
+          "stored_objects": 560
+        },
+        {
+          "stage": 8,
+          "map25": 0.20101,
+          "map50": 0.12584,
+          "stored_objects": 640
+        },
+        {
+          "stage": 9,
+          "map25": 0.18226,
+          "map50": 0.11152,
+          "stored_objects": 720
+        },
+        {
+          "stage": 10,
+          "map25": 0.14895,
+          "map50": 0.09246,
+          "stored_objects": 800
+        }
+      ]
+    }
+  ],
+  "component_benchmark": {
+    "scope": "Synthetic dataset-population fixture: four shared scenes, two classes, fixed seed 42; timings are illustrative single measurements, not detector throughput.",
+    "rows": [
+      {
+        "dataset": "sunrgbd",
+        "strategy": "random",
+        "cache_bytes": 0,
+        "elapsed_seconds": 0.0015646190149709582,
+        "active_objects": 4,
+        "source_loads": 4,
+        "cache_hits": 0,
+        "peak_cached_point_bytes": 0,
+        "max_cached_point_bytes": 0
+      },
+      {
+        "dataset": "sunrgbd",
+        "strategy": "random",
+        "cache_bytes": 4096,
+        "elapsed_seconds": 0.0010237540118396282,
+        "active_objects": 4,
+        "source_loads": 2,
+        "cache_hits": 2,
+        "peak_cached_point_bytes": 528,
+        "max_cached_point_bytes": 4096
+      },
+      {
+        "dataset": "sunrgbd",
+        "strategy": "largest_point_count",
+        "cache_bytes": 0,
+        "elapsed_seconds": 0.0022700319532305002,
+        "active_objects": 4,
+        "source_loads": 16,
+        "cache_hits": 0,
+        "peak_cached_point_bytes": 0,
+        "max_cached_point_bytes": 0
+      },
+      {
+        "dataset": "sunrgbd",
+        "strategy": "largest_point_count",
+        "cache_bytes": 4096,
+        "elapsed_seconds": 0.0012208709958940744,
+        "active_objects": 4,
+        "source_loads": 4,
+        "cache_hits": 12,
+        "peak_cached_point_bytes": 1104,
+        "max_cached_point_bytes": 4096
+      },
+      {
+        "dataset": "scannet",
+        "strategy": "random",
+        "cache_bytes": 0,
+        "elapsed_seconds": 0.0029902520473115146,
+        "active_objects": 4,
+        "source_loads": 16,
+        "cache_hits": 0,
+        "peak_cached_point_bytes": 0,
+        "max_cached_point_bytes": 0
+      },
+      {
+        "dataset": "scannet",
+        "strategy": "random",
+        "cache_bytes": 4096,
+        "elapsed_seconds": 0.0019157759961672127,
+        "active_objects": 4,
+        "source_loads": 4,
+        "cache_hits": 12,
+        "peak_cached_point_bytes": 1104,
+        "max_cached_point_bytes": 4096
+      },
+      {
+        "dataset": "scannet",
+        "strategy": "largest_point_count",
+        "cache_bytes": 0,
+        "elapsed_seconds": 0.0025679339887574315,
+        "active_objects": 4,
+        "source_loads": 16,
+        "cache_hits": 0,
+        "peak_cached_point_bytes": 0,
+        "max_cached_point_bytes": 0
+      },
+      {
+        "dataset": "scannet",
+        "strategy": "largest_point_count",
+        "cache_bytes": 4096,
+        "elapsed_seconds": 0.0015407929895445704,
+        "active_objects": 4,
+        "source_loads": 4,
+        "cache_hits": 12,
+        "peak_cached_point_bytes": 1104,
+        "max_cached_point_bytes": 4096
+      }
+    ],
+    "pruning": {
+      "memory_level": "object",
+      "total_exemplars": 2,
+      "stored_classes": 2,
+      "processed_classes": [
+        0,
+        1,
+        2
+      ],
+      "empty_processed_classes": [
+        2
+      ],
+      "population_io": {},
+      "exemplars_per_class": {
+        "0": 1,
+        "1": 1
+      },
+      "average_exemplars_per_class": 1.0,
+      "max_total_exemplars": 2,
+      "memory_utilization": 100.0,
+      "point_count": 40,
+      "storage_mb": 0.00091552734375,
+      "active_point_bytes": 960,
+      "retained_removed_point_bytes": 0,
+      "cache_size_mb": 0.00091552734375,
+      "cache_entries": 2,
+      "cache_hit_rate": null,
+      "selection_strategy": "random",
+      "edge_cases": {
+        "empty_classes": [],
+        "insufficient_classes": [
+          0,
+          1
+        ],
+        "classes_at_limit": [],
+        "is_at_max_capacity": true,
+        "overflow_risk": true
+      }
+    }
+  }
+}

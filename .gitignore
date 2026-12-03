@@ -1,0 +1,104 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+mmdet3d/.mim
+
+# Environments
+venv/
+.venv/
+env/
+
+# Datasets. The scans and everything derived from them stay out of git; the
+# preprocessing scripts under data/ are part of the release.
+data/*
+!data/scannet/
+!data/sunrgbd/
+data/scannet/*
+data/sunrgbd/*
+!data/scannet/*.py
+!data/scannet/README.md
+!data/scannet/meta_data/
+data/scannet/meta_data/*
+!data/scannet/meta_data/scannetv2_train.txt
+!data/scannet/meta_data/scannetv2_val.txt
+!data/scannet/meta_data/scannetv2_test.txt
+!data/sunrgbd/README.md
+!data/sunrgbd/matlab/
+data/sunrgbd/matlab/*
+!data/sunrgbd/matlab/*.m
+
+# Generated artifacts (see README: checkpoints are hosted on Hugging Face)
+checkpoints/
+# The pinned six-domain reference ships one resolved config alongside its weights.
+!adapters/ldmr_cdcil/reference/checkpoints/
+adapters/ldmr_cdcil/reference/checkpoints/*
+!adapters/ldmr_cdcil/reference/checkpoints/stage1_scannet_B1L_config.py
+release_checkpoints/
+release_data/
+work_dirs/
+my_work_dirs/
+incremental_logs/
+memory_bank_logs/
+pseudo_labels/*
+!pseudo_labels/.gitkeep
+pseudo_labels_PER_STAGE/*
+!pseudo_labels_PER_STAGE/.gitkeep
+analysis/*
+!analysis/.gitkeep
+*.pth
+*.pt
+*.ckpt
+*.whl
+*.pkl
+
+# Papers / manuscripts: this is a code repository
+*.pdf
+
+# Internal notes and release tooling (must never be published)
+docs/*
+# Researcher-facing memory-bank docs are part of the maintained codebase.
+!docs/memory_banks.md
+!docs/memory_methods_and_results.md
+!docs/unidet3d_port.md
+!docs/unidet3d_validation.md
+!docs/researcher_handoff.md
+!docs/legacy_install.md
+!docs/checkpoint_validation.md
+!docs/correctness_investigation.md
+!docs/results/
+docs/results/*
+!docs/results/memory_evidence.json
+!docs/results/unidet3d_integration.json
+!docs/results/checkpoint_validation.json
+!docs/results/correctness_investigation.json
+tools/export_anonymous_submission.sh
+HUGGINGFACE_RELEASE_GUIDE.md
+export_all_ldmr_checkpoints.sh
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+nohup.out
+
+# Current reference-method handoff and portable validation summary.
+!docs/reference_methods.md
+!docs/results/current_validation.json
+
+# Local environment symlink and portable research records
+/venv
+!docs/*.md
+!docs/results/*.json
+!docs/results/research_snapshot_20261029/
+!docs/results/research_update_20261030/

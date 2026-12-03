@@ -1,0 +1,73 @@
+{
+  "status": "failed",
+  "pid": 2039826,
+  "gpu": 1,
+  "commands": [
+    {
+      "label": "seal_recovery",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/seal_recovery.py"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/seal_recovery.log",
+      "pid": 2040559,
+      "returncode": 0
+    },
+    {
+      "label": "preflight",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/preflight.py"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/preflight.log",
+      "pid": 2040899,
+      "returncode": 0
+    },
+    {
+      "label": "unidet3d_sun40_s5_ldmr_recovered_seed201",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/source/adapters/tools/run_sequence.py",
+        "--host-python",
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "--ldmr-python",
+        "/home/ryan/.venvs/ldmr-venv/bin/python",
+        "--upstream-root",
+        "/data3/ryan/ldmr_exploration/week6_runs/upstream_20261020",
+        "--train-info",
+        "/data3/ryan/ldmr_exploration/week6_runs/sunrgbd_host_20261022/sunrgbd40_s5_freqorder/train.pkl",
+        "--val-info",
+        "/data3/ryan/ldmr_exploration/week6_runs/sunrgbd_host_20261022/sunrgbd40_s5_freqorder/val.pkl",
+        "--work-dir",
+        "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_recovered_seed201",
+        "--stage-setting",
+        "sunrgbd40_s5_freqorder",
+        "--memory-mode",
+        "scene",
+        "--recipe",
+        "ldmr",
+        "--validation-interval",
+        "15",
+        "--target-mode",
+        "boxes",
+        "--batch-size",
+        "8",
+        "--workers",
+        "2",
+        "--seed",
+        "201",
+        "--recover-base",
+        "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/recovery_receipt.json"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/unidet3d_sun40_s5_ldmr_recovered_seed201.log",
+      "pid": 2041182,
+      "returncode": 1
+    }
+  ],
+  "completed": [],
+  "scope": "Recovered original75-pass SUN base plus30/30/15/15 incremental stages. Explicit original training failure and separate LD recovery; source revisions preserved. No base retraining, optimizer resume, S10 or dataset jobs.",
+  "updated_at": "2026-10-29T01:50:01.577275+08:00",
+  "dependency_status": "not_required_week7_class_priority",
+  "current": "unidet3d_sun40_s5_ldmr_recovered_seed201",
+  "error": "RuntimeError: class operation failed: unidet3d_sun40_s5_ldmr_recovered_seed201"
+}

@@ -1,0 +1,214 @@
+{
+  "status": "passed",
+  "scope": "small-data original ScanNet-35 S5 scene Design-2 plus online reviewing; not accuracy validation",
+  "sequence": {
+    "stages": 5,
+    "epochs_per_stage": 2,
+    "seed": 200,
+    "scene_budget": 4,
+    "source_train_scenes": 9,
+    "source_val_scenes": 7,
+    "original_selector_matches": 5,
+    "actual_runtime_transfers": 4,
+    "exact_capture_comparisons": 9,
+    "reviews": [
+      {
+        "stage": 1,
+        "epochs": 2,
+        "reviews": [],
+        "epoch_receipts": 2,
+        "online_observations_retained_exact": true,
+        "final_capture_exact": true,
+        "finite_model_optimizer": true,
+        "iterations": 18,
+        "optimizer_max_step": 18,
+        "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/accepted_sequence/stage_1/training"
+      },
+      {
+        "stage": 2,
+        "epochs": 2,
+        "reviews": [
+          {
+            "review_k": 1,
+            "epoch": 1,
+            "weights_match": true,
+            "indices_match": true,
+            "coverage": 1.0,
+            "boosted_seats": 0,
+            "extra_memory_visits": 0
+          }
+        ],
+        "epoch_receipts": 2,
+        "online_observations_retained_exact": true,
+        "final_capture_exact": true,
+        "finite_model_optimizer": true,
+        "iterations": 18,
+        "optimizer_max_step": 18,
+        "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/accepted_sequence/stage_2/training"
+      },
+      {
+        "stage": 3,
+        "epochs": 2,
+        "reviews": [
+          {
+            "review_k": 1,
+            "epoch": 1,
+            "weights_match": true,
+            "indices_match": true,
+            "coverage": 1.0,
+            "boosted_seats": 0,
+            "extra_memory_visits": 0
+          }
+        ],
+        "epoch_receipts": 2,
+        "online_observations_retained_exact": true,
+        "final_capture_exact": true,
+        "finite_model_optimizer": true,
+        "iterations": 16,
+        "optimizer_max_step": 16,
+        "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/accepted_sequence/stage_3/training"
+      },
+      {
+        "stage": 4,
+        "epochs": 2,
+        "reviews": [
+          {
+            "review_k": 1,
+            "epoch": 1,
+            "weights_match": true,
+            "indices_match": true,
+            "coverage": 1.0,
+            "boosted_seats": 0,
+            "extra_memory_visits": 0
+          }
+        ],
+        "epoch_receipts": 2,
+        "online_observations_retained_exact": true,
+        "final_capture_exact": true,
+        "finite_model_optimizer": true,
+        "iterations": 18,
+        "optimizer_max_step": 18,
+        "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/accepted_sequence/stage_4/training"
+      },
+      {
+        "stage": 5,
+        "epochs": 2,
+        "reviews": [
+          {
+            "review_k": 1,
+            "epoch": 1,
+            "weights_match": true,
+            "indices_match": true,
+            "coverage": 1.0,
+            "boosted_seats": 0,
+            "extra_memory_visits": 0
+          }
+        ],
+        "epoch_receipts": 2,
+        "online_observations_retained_exact": true,
+        "final_capture_exact": true,
+        "finite_model_optimizer": true,
+        "iterations": 16,
+        "optimizer_max_step": 16,
+        "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/accepted_sequence/stage_5/training"
+      }
+    ]
+  },
+  "persistent_worker_trial": {
+    "stage": 2,
+    "epochs": 5,
+    "reviews": [
+      {
+        "review_k": 1,
+        "epoch": 1,
+        "weights_match": true,
+        "indices_match": true,
+        "coverage": 1.0,
+        "boosted_seats": 0,
+        "extra_memory_visits": 0
+      },
+      {
+        "review_k": 2,
+        "epoch": 2,
+        "weights_match": true,
+        "indices_match": true,
+        "coverage": 1.0,
+        "boosted_seats": 1,
+        "extra_memory_visits": 0
+      },
+      {
+        "review_k": 3,
+        "epoch": 3,
+        "weights_match": true,
+        "indices_match": true,
+        "coverage": 1.0,
+        "boosted_seats": 0,
+        "extra_memory_visits": 0
+      },
+      {
+        "review_k": 4,
+        "epoch": 4,
+        "weights_match": true,
+        "indices_match": true,
+        "coverage": 1.0,
+        "boosted_seats": 1,
+        "extra_memory_visits": 0
+      }
+    ],
+    "epoch_receipts": 5,
+    "online_observations_retained_exact": true,
+    "final_capture_exact": true,
+    "finite_model_optimizer": true,
+    "iterations": 45,
+    "optimizer_max_step": 45,
+    "training": "/data3/ryan/ldmr_exploration/week5_audit/online_reviewing_20261014/stage2_final"
+  },
+  "original_sampler_parity": {
+    "checks": 110,
+    "exact_indices_and_debug": true
+  },
+  "review_weight_and_index_comparisons": 8,
+  "epoch_sampling_receipts": 15,
+  "all_memory_candidates_covered": true,
+  "sealed_observations_retained": true,
+  "real_extra_memory_visits": 0,
+  "weighted_oversampling_verified_in_persistent_worker_dataloader_fixture": true,
+  "tests": {
+    "legacy_passed": 580,
+    "host_passed": 59,
+    "host_includes_cuda": true
+  },
+  "initial_attempt": "Remeasurement changed one FP count. Initial acceptance failed; final implementation retains verified sealed observations instead.",
+  "remaining": [
+    "object Design-2/reviewing integration",
+    "corrected full-stage matched-seed accuracy",
+    "exact within-stage resume",
+    "distributed validation",
+    "fresh-machine installation",
+    "empirical legacy SUN accuracy-gap attribution"
+  ],
+  "evidence": {
+    "week5_audit/online_reviewing_20261014/stage2_final_audit.json": "55936f10a31fab8f7296f1e9a24b7986d8a9cbaba246a54db8a5d7eb14fbafac",
+    "week5_audit/online_reviewing_20261014/selection_audit.json": "f57e521164fd686c30e0334c4be30c747d2e3765105230f220113e93a76fbc1a",
+    "week5_audit/online_reviewing_20261014/checkpoint_audit.json": "a22f9f48dd2da8349d59c28e2b1fba2c6ded9feb8a26725771563cc7b79dadae",
+    "week5_audit/online_reviewing_20261014/capture_audit.json": "58852a733c001b4e0bad49b5280fd9173e3d1e48856d66bef49e3457dccf3cf3",
+    "week5_audit/online_reviewing_20261014/original_sampler_parity.json": "4df5b56d4d09b01c28112029f715ba930262c58b383c54713552c7de6c77d95d",
+    "week5_audit/online_reviewing_20261014/remeasurement_issue.json": "7496dc206ec5e023e05bf40e0a4e077466819e3709bf7857ebf224581009120b",
+    "week5_audit/online_reviewing_20261014/legacy_tests_final.log": "448d4a8720913ef410b604259e843754f5d9472b8f32e8f8030e8e7e02f236eb",
+    "week5_audit/online_reviewing_20261014/host_tests_final.log": "44049becbe2f20e0f0f8ed4f5b9044b53d842fda963ea8876b5eb597223247a7",
+    "week5_audit/online_reviewing_20261014/original_sampler.py": "70a37e5e30343b6dfcd7517de2e23ccdd6e08d8dadb3de30a71c0de847e97afc",
+    "week5_audit/online_reviewing_20261014/audit_original_sampler.py": "d534f0ef44580ebe8f30e1cb76e836b89d5820ab13be5e9800e1a9e05d7eb72e",
+    "week5_audit/online_reviewing_20261014/audit_reviewing.py": "0a5ee8e74f159706affb5648488ca8f79f78244020801ee44daffdc633ec47e6",
+    "week5_audit/online_reviewing_20261014/audit_selection.py": "46c8ff8c3808b7a44115188a953b81fc51f4abf52345c53c62377fd8ad00dd75",
+    "week5_audit/online_reviewing_20261014/audit_captures.py": "65c16906368dd0aabbe32aeb5e3d611821b537b2d4523ef23cb405a00dacc20f",
+    "week5_audit/online_reviewing_20261014/summarize.py": "36c3785fcca631964bf254621464aeb6d3d3daca97839fe779f98565d6a0777b",
+    "week5_audit/online_reviewing_20261014/accepted_sequence/source_hashes.json": "b11e4f2eb1a4e9cf10230a07663bc73a726aca4dea47f7148a157ae0b350f622",
+    "week5_audit/online_reviewing_20261014/accepted_sequence/input_hashes.json": "e1e1bc18d1dd0428d5265ce7c156044f98bb383fbb8dace3e0b5e1e73d41da95",
+    "week5_audit/online_reviewing_20261014/accepted_sequence/status.json": "566ec54bdc6ed25bb06f8e710eb3799966969f4e1a0eb7b94903bdc3587b570e",
+    "week5_audit/online_reviewing_20261014/review_stage_1.json": "1b06fce14505e302ef5235f3669c48ea2d0a1b634ab6fd8fdf42a5c86186e9c6",
+    "week5_audit/online_reviewing_20261014/review_stage_2.json": "99fd1178d3b93d8cc21de3b80e366f809915cdc6009686e5d5d789c6bec9b141",
+    "week5_audit/online_reviewing_20261014/review_stage_3.json": "fe0481bbad58c9c85e0bb1cc3aacc5334d3f1f193197e46c4c5ad96225175ba9",
+    "week5_audit/online_reviewing_20261014/review_stage_4.json": "c99bf42406925f8438dc69e3f57171b6be1b5d63e547ebb24fa9c4ac01fe101a",
+    "week5_audit/online_reviewing_20261014/review_stage_5.json": "9aba68089879c4ace132d7aa36216249e1c508575666cb77b570555f02495a3c"
+  }
+}

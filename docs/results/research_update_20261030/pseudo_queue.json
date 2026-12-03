@@ -1,0 +1,111 @@
+{
+  "status": "failed",
+  "pid": 1907339,
+  "gpu": 0,
+  "commands": [
+    {
+      "label": "unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/tools/run_sequence.py",
+        "--host-python",
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "--ldmr-python",
+        "/home/ryan/.venvs/ldmr-venv/bin/python",
+        "--upstream-root",
+        "/data3/ryan/ldmr_exploration/week6_runs/upstream_20261020",
+        "--train-info",
+        "/data3/ryan/ldmr_exploration/week5_audit/full_scannet_host/train/infos.pkl",
+        "--val-info",
+        "/data3/ryan/ldmr_exploration/week5_audit/full_scannet_host/val/infos.pkl",
+        "--work-dir",
+        "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+        "--import-base",
+        "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s5_ldmr_seed201",
+        "--stage-setting",
+        "scannet35_s5_freqorder",
+        "--memory-mode",
+        "none",
+        "--recipe",
+        "custom",
+        "--target-mode",
+        "boxes",
+        "--epochs",
+        "180",
+        "--validation-interval",
+        "15",
+        "--seed",
+        "201",
+        "--batch-size",
+        "8",
+        "--workers",
+        "2",
+        "--pseudo"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201.log",
+      "pid": 1991149,
+      "returncode": 0
+    },
+    {
+      "label": "unidet3d_scannet35_s5_pseudo_shared_base_seed201_checkpoints",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/tools/audit_checkpoints.py",
+        "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+        "--output",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_checkpoints.json",
+        "--require-source-match"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_checkpoints.log",
+      "pid": 2187426,
+      "returncode": 0
+    },
+    {
+      "label": "unidet3d_scannet35_s5_pseudo_shared_base_seed201_metrics",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/tools/audit_metrics.py",
+        "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+        "--output",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_metrics.json"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_metrics.log",
+      "pid": 2187600,
+      "returncode": 0
+    },
+    {
+      "label": "unidet3d_scannet35_s5_pseudo_shared_base_seed201_seal",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/tools/seal_class_result.py",
+        "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+        "--checkpoint-audit",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_checkpoints.json",
+        "--metric-audit",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_metrics.json",
+        "--output",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_result.json"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_seal.log",
+      "pid": 2187657,
+      "returncode": 0
+    },
+    {
+      "label": "unidet3d_scannet35_s5_pseudo_shared_base_seed201_comparison",
+      "argv": [
+        "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/compare_controls.py"
+      ],
+      "log": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_comparison.log",
+      "pid": 2187921,
+      "returncode": 1
+    }
+  ],
+  "completed": [],
+  "scope": "One ScanNet35 S5 pseudo-only seed201 control sharing historical7-class base with FT/LDMR.180passes/stage,batch8; train stages2-5. Wait for FT and TR3D admission success, then idleGPU0. No replay, reviewing, LD, S10 or dataset jobs.",
+  "updated_at": "2026-10-29T14:26:40.391790+08:00",
+  "dependencies_complete": true,
+  "current": "unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+  "admitted_cells": 2,
+  "error": "RuntimeError: class operation failed: unidet3d_scannet35_s5_pseudo_shared_base_seed201_comparison"
+}

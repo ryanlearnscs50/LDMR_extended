@@ -1,0 +1,1046 @@
+{
+  "updated_utc": "2026-10-15T00:16:10.795145+00:00",
+  "scope": "Reference policy/configuration and crop population; not a training-accuracy reproduction",
+  "references": {
+    "LDMR": "ab67f3d7a3e6e98c6f66182832bb37e8656cceaa",
+    "TR3D_OBJ": "cd667a180c3cbf4eae29cf779ea907592400266f",
+    "UniDet3D": "940a730a09711b0bf266fd972504da29a83b91f6"
+  },
+  "profiles": [
+    {
+      "detector": "TR3D",
+      "dataset": "sunrgbd",
+      "method": "ldmr",
+      "config": "configs/memory/sunrgbd_s5_ldmr.py",
+      "memory_mode": "scene",
+      "pseudo": true,
+      "pseudo_policy": {
+        "use_pregenerated": true,
+        "apply_to_memory_scenes": true,
+        "confidence_threshold": 0.5,
+        "nms_threshold": 0.3,
+        "max_pseudo_per_scene": 100,
+        "pseudo_vs_gt_iou_thr": 0.25,
+        "pseudo_nms_iou_thr": 0.3
+      },
+      "reviewing": true,
+      "bank": {
+        "memory_budget_ratio": 0.1,
+        "total_training_scenes": 5285,
+        "selection_strategy": "learning_dynamics_design2",
+        "quota_strategy": "stage_ratio",
+        "enforce_unique_scene_ids": true,
+        "min_objects_per_scene": 1,
+        "use_drop_weights": false,
+        "use_current_stage_weights": false,
+        "enforce_current_quota": false,
+        "min_current_stage_quota": 0,
+        "stage_ratio_counts": [],
+        "learning_dynamics_update": {
+          "eps": 1e-09,
+          "object_count_cap": 20,
+          "report_topk": 30
+        },
+        "learning_dynamics_design2": {
+          "q_metric": "recall",
+          "min_add_lower_bound": 1,
+          "use_class_balance": true,
+          "supply_scaling_mode": "cap_log1p",
+          "supply_cap": 20,
+          "w_max": 10.0,
+          "min_class_quota": 5,
+          "redundancy_lambda": 0.5,
+          "redundancy_topk": 5,
+          "force_accept_until_lower_bound": true
+        }
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "nominal_epochs": 5,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 2,
+          "nominal_epochs": 2,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 3,
+          "nominal_epochs": 2,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 4,
+          "nominal_epochs": 1,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 5,
+          "nominal_epochs": 1,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "reached_step_milestones": []
+        }
+      ]
+    },
+    {
+      "detector": "TR3D",
+      "dataset": "sunrgbd",
+      "method": "tr3d_obj",
+      "config": "configs/memory/sunrgbd_s5_tr3d_obj.py",
+      "memory_mode": "object",
+      "pseudo": true,
+      "pseudo_policy": {
+        "use_pregenerated": true,
+        "apply_to_memory_scenes": false,
+        "confidence_threshold": 0.5,
+        "nms_threshold": 0.3,
+        "max_pseudo_per_scene": 100,
+        "pseudo_vs_gt_iou_thr": 0.25,
+        "pseudo_nms_iou_thr": 0.3
+      },
+      "reviewing": false,
+      "bank": {
+        "exemplars_per_class": 100,
+        "max_total_exemplars": 4000,
+        "selection_strategy": "tr3d_obj_replace",
+        "min_points": 20,
+        "crop_margin": 0.0,
+        "floor_percentile": 0.0,
+        "insertion": {
+          "max_exemplars_per_scene": 3,
+          "insertion_probability": 0.7,
+          "sampling_policy": "class_uniform",
+          "collision_threshold": 0.3,
+          "placement_jitter": 1.0,
+          "max_placement_attempts": 10,
+          "floor_percentile": 0.0,
+          "preserve_source_height": false,
+          "random_yaw": true
+        }
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "nominal_epochs": 5,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              4
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "nominal_epochs": 2,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              1
+            ]
+          }
+        },
+        {
+          "stage": 3,
+          "nominal_epochs": 2,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              1
+            ]
+          }
+        },
+        {
+          "stage": 4,
+          "nominal_epochs": 1,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              1
+            ]
+          }
+        },
+        {
+          "stage": 5,
+          "nominal_epochs": 1,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "TR3D",
+      "dataset": "scannet",
+      "method": "ldmr",
+      "config": "configs/memory/scannet_s5_ldmr.py",
+      "memory_mode": "scene",
+      "pseudo": true,
+      "pseudo_policy": {
+        "use_pregenerated": true,
+        "apply_to_memory_scenes": true,
+        "confidence_threshold": 0.45,
+        "stage_thresholds": {
+          "2": 0.45,
+          "3": 0.4,
+          "4": 0.35,
+          "5": 0.3,
+          "6": 0.3,
+          "7": 0.3,
+          "8": 0.3,
+          "9": 0.3,
+          "10": 0.3
+        },
+        "nms_threshold": 0.3,
+        "max_pseudo_per_scene": 100,
+        "pseudo_vs_gt_iou_thr": 0.25,
+        "pseudo_nms_iou_thr": 0.3
+      },
+      "reviewing": true,
+      "bank": {
+        "memory_budget_ratio": 0.1,
+        "total_training_scenes": 1201,
+        "selection_strategy": "learning_dynamics_design2",
+        "quota_strategy": "stage_ratio",
+        "enforce_unique_scene_ids": true,
+        "min_objects_per_scene": 1,
+        "debug_mode": true,
+        "use_drop_weights": false,
+        "use_current_stage_weights": false,
+        "enforce_current_quota": false,
+        "min_current_stage_quota": 0,
+        "stage_ratio_counts": [],
+        "learning_dynamics_update": {
+          "eps": 1e-09,
+          "object_count_cap": 20,
+          "report_topk": 30
+        },
+        "learning_dynamics_design2": {
+          "q_metric": "f1",
+          "min_add_lower_bound": 1,
+          "use_class_balance": true,
+          "supply_scaling_mode": "cap_log1p",
+          "supply_cap": 20,
+          "force_accept_until_lower_bound": true,
+          "w_max": 10.0,
+          "redundancy_lambda": 0.3,
+          "redundancy_topk": 5,
+          "min_class_quota": 5
+        }
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 2,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 3,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 4,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "reached_step_milestones": []
+        },
+        {
+          "stage": 5,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              8,
+              11
+            ]
+          },
+          "executed_runner_epochs": 5,
+          "repeats_per_runner_epoch": [
+            36,
+            36,
+            36,
+            36,
+            36
+          ],
+          "reached_step_milestones": []
+        }
+      ]
+    },
+    {
+      "detector": "TR3D",
+      "dataset": "scannet",
+      "method": "tr3d_obj",
+      "config": "configs/memory/scannet_s5_tr3d_obj.py",
+      "memory_mode": "object",
+      "pseudo": true,
+      "pseudo_policy": {
+        "use_pregenerated": true,
+        "apply_to_memory_scenes": false,
+        "confidence_threshold": 0.5,
+        "nms_threshold": 0.3,
+        "max_pseudo_per_scene": 100,
+        "pseudo_vs_gt_iou_thr": 0.25,
+        "pseudo_nms_iou_thr": 0.3
+      },
+      "reviewing": false,
+      "bank": {
+        "exemplars_per_class": 100,
+        "max_total_exemplars": 3500,
+        "selection_strategy": "tr3d_obj_replace",
+        "min_points": 20,
+        "crop_margin": 0.0,
+        "floor_percentile": 0.0,
+        "insertion": {
+          "max_exemplars_per_scene": 3,
+          "insertion_probability": 0.7,
+          "sampling_policy": "class_uniform",
+          "collision_threshold": 0.3,
+          "placement_jitter": 1.0,
+          "max_placement_attempts": 10,
+          "floor_percentile": 0.0,
+          "preserve_source_height": false,
+          "random_yaw": false
+        }
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 2,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 3,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 4,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              11
+            ]
+          }
+        },
+        {
+          "stage": 5,
+          "nominal_epochs": 12,
+          "repeat": 15,
+          "batch": 16,
+          "optimizer": {
+            "type": "AdamW",
+            "lr": 0.001,
+            "weight_decay": 0.0001
+          },
+          "scheduler": {
+            "policy": "step",
+            "warmup": null,
+            "step": [
+              11
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "detector": "UniDet3D",
+      "dataset": "scannet",
+      "method": "ldmr",
+      "arguments": {
+        "recipe": "ldmr",
+        "memory_mode": "scene",
+        "stage_setting": "scannet35_s5_freqorder",
+        "epochs": 180,
+        "batch_size": 8,
+        "ld_epochs": null,
+        "reviewing": true,
+        "object_policy": "ldmr_weighted",
+        "nominal_epochs": 12,
+        "reference_repeat_times": 15,
+        "validation_interval": 15,
+        "target_mode": "boxes",
+        "pseudo": true
+      },
+      "train_cfg": {
+        "type": "EpochBasedTrainLoop",
+        "max_epochs": 180,
+        "val_interval": 15
+      },
+      "checkpoint": {
+        "interval": 15,
+        "max_keep_ckpts": 16,
+        "save_last": true
+      },
+      "optimizer": {
+        "type": "OptimWrapper",
+        "optimizer": {
+          "type": "AdamW",
+          "lr": 0.0002,
+          "weight_decay": 0.05
+        },
+        "clip_grad": {
+          "max_norm": 10,
+          "norm_type": 2
+        }
+      },
+      "scheduler": {
+        "type": "PolyLR",
+        "begin": 0,
+        "end": 180,
+        "power": 0.9,
+        "by_epoch": true
+      },
+      "pseudo_policy": {
+        "2": {
+          "confidence_threshold": 0.45,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": true
+        },
+        "3": {
+          "confidence_threshold": 0.4,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": true
+        },
+        "4": {
+          "confidence_threshold": 0.35,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": true
+        },
+        "5": {
+          "confidence_threshold": 0.3,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": true
+        }
+      },
+      "review_boundaries": [
+        0,
+        36,
+        72,
+        108,
+        144,
+        180
+      ]
+    },
+    {
+      "detector": "UniDet3D",
+      "dataset": "scannet",
+      "method": "tr3d_obj",
+      "arguments": {
+        "recipe": "tr3d_obj",
+        "memory_mode": "object",
+        "stage_setting": "scannet35_s5_freqorder",
+        "epochs": 180,
+        "batch_size": 8,
+        "ld_epochs": null,
+        "reviewing": false,
+        "object_policy": "tr3d_obj",
+        "nominal_epochs": 12,
+        "reference_repeat_times": 15,
+        "validation_interval": 15,
+        "target_mode": "boxes",
+        "pseudo": true,
+        "object_selector": "tr3d_obj_replace",
+        "objects_per_class": 100,
+        "max_objects": 3500,
+        "min_points": 20
+      },
+      "train_cfg": {
+        "type": "EpochBasedTrainLoop",
+        "max_epochs": 180,
+        "val_interval": 15
+      },
+      "checkpoint": {
+        "interval": 15,
+        "max_keep_ckpts": 16,
+        "save_last": true
+      },
+      "optimizer": {
+        "type": "OptimWrapper",
+        "optimizer": {
+          "type": "AdamW",
+          "lr": 0.0002,
+          "weight_decay": 0.05
+        },
+        "clip_grad": {
+          "max_norm": 10,
+          "norm_type": 2
+        }
+      },
+      "scheduler": {
+        "type": "PolyLR",
+        "begin": 0,
+        "end": 180,
+        "power": 0.9,
+        "by_epoch": true
+      },
+      "pseudo_policy": {
+        "2": {
+          "confidence_threshold": 0.5,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": false
+        },
+        "3": {
+          "confidence_threshold": 0.5,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": false
+        },
+        "4": {
+          "confidence_threshold": 0.5,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": false
+        },
+        "5": {
+          "confidence_threshold": 0.5,
+          "nms_threshold": 0.3,
+          "max_pseudo_per_scene": 100,
+          "pseudo_vs_gt_iou_thr": 0.25,
+          "apply_to_memory_scenes": false
+        }
+      },
+      "insertion": {
+        "type": "LDMRInsertObjects",
+        "stage": 2,
+        "stage_setting": "scannet35_s5_freqorder",
+        "max_exemplars": 3,
+        "probability": 0.7,
+        "sampling_policy": "class_uniform",
+        "max_attempts": 10,
+        "floor_percentile": 0.0,
+        "preserve_source_height": false,
+        "collision_iou": 0.3,
+        "placement_jitter": 1.0
+      }
+    }
+  ],
+  "full_scannet_reference_object_banks": [
+    {
+      "stage": 1,
+      "retained_entries": 700,
+      "per_class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100
+      },
+      "min_points": 20,
+      "quota": 100
+    },
+    {
+      "stage": 2,
+      "retained_entries": 1400,
+      "per_class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100,
+        "10": 100,
+        "11": 100,
+        "12": 100,
+        "13": 100
+      },
+      "min_points": 20,
+      "quota": 100
+    },
+    {
+      "stage": 3,
+      "retained_entries": 2100,
+      "per_class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100,
+        "10": 100,
+        "11": 100,
+        "12": 100,
+        "13": 100,
+        "14": 100,
+        "15": 100,
+        "16": 100,
+        "17": 100,
+        "18": 100,
+        "19": 100,
+        "20": 100
+      },
+      "min_points": 20,
+      "quota": 100
+    },
+    {
+      "stage": 4,
+      "retained_entries": 2800,
+      "per_class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100,
+        "10": 100,
+        "11": 100,
+        "12": 100,
+        "13": 100,
+        "14": 100,
+        "15": 100,
+        "16": 100,
+        "17": 100,
+        "18": 100,
+        "19": 100,
+        "20": 100,
+        "21": 100,
+        "22": 100,
+        "23": 100,
+        "24": 100,
+        "25": 100,
+        "26": 100,
+        "27": 100
+      },
+      "min_points": 20,
+      "quota": 100
+    },
+    {
+      "stage": 5,
+      "retained_entries": 3245,
+      "per_class_counts": {
+        "0": 100,
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100,
+        "10": 100,
+        "11": 100,
+        "12": 100,
+        "13": 100,
+        "14": 100,
+        "15": 100,
+        "16": 100,
+        "17": 100,
+        "18": 100,
+        "19": 100,
+        "20": 100,
+        "21": 100,
+        "22": 100,
+        "23": 100,
+        "24": 100,
+        "25": 100,
+        "26": 100,
+        "27": 100,
+        "28": 100,
+        "29": 100,
+        "30": 100,
+        "31": 52,
+        "32": 39,
+        "33": 32,
+        "34": 22
+      },
+      "min_points": 20,
+      "quota": 100
+    }
+  ],
+  "scarce_classes": [
+    {
+      "class_id": 31,
+      "name": "paper",
+      "source_annotations": 52,
+      "retained": 52
+    },
+    {
+      "class_id": 32,
+      "name": "person",
+      "source_annotations": 39,
+      "retained": 39
+    },
+    {
+      "class_id": 33,
+      "name": "floor_mat",
+      "source_annotations": 32,
+      "retained": 32
+    },
+    {
+      "class_id": 34,
+      "name": "blinds",
+      "source_annotations": 22,
+      "retained": 22
+    }
+  ],
+  "source_train_scenes": 1201,
+  "train_metadata_sha256": "fb80907461c2f138ab0a9cbaf1c516083d0da2a632d4b0a7b8f12037f981f01b",
+  "stage1_streaming_equivalence": [
+    {
+      "file": "bank.pkl",
+      "previous_sha256": "06ccce8ea718259458f85fb476c7fb15ddb8a056f427873e2cab66a76a09b0c5",
+      "streamed_sha256": "06ccce8ea718259458f85fb476c7fb15ddb8a056f427873e2cab66a76a09b0c5",
+      "identical": true
+    },
+    {
+      "file": "bank.json",
+      "previous_sha256": "20de246aea09a6502a1a936d0f179e669df72604eac0f518852061b68a695c82",
+      "streamed_sha256": "20de246aea09a6502a1a936d0f179e669df72604eac0f518852061b68a695c82",
+      "identical": true
+    },
+    {
+      "file": "crops.pkl",
+      "previous_sha256": "44ebd3ccc947631a97a24d7e72262bfce6792ec6a7a9e99cb486ca998ef712b4",
+      "streamed_sha256": "44ebd3ccc947631a97a24d7e72262bfce6792ec6a7a9e99cb486ca998ef712b4",
+      "identical": true
+    },
+    {
+      "file": "provenance.json",
+      "previous_sha256": "ba3213c3ee85857496d0f42e66ae1e7f6b5758d3b512b591787d5c625494ec22",
+      "streamed_sha256": "ba3213c3ee85857496d0f42e66ae1e7f6b5758d3b512b591787d5c625494ec22",
+      "identical": true
+    }
+  ],
+  "new_reference_recipe_full_sequence_accuracy": null
+}

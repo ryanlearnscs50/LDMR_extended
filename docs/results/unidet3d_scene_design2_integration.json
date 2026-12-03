@@ -1,0 +1,207 @@
+{
+  "status": "passed",
+  "scope": "ScanNet-35 S5 scene Design-2 sequence integration; small-data execution and parity only",
+  "protocol_id": "feba6d0191ec91209cda5239bcf562fbaa8a2b49a9ac4a6ab4ade27e2f9458e4",
+  "seed": 200,
+  "epochs_per_stage": 2,
+  "ld_epochs": [
+    0,
+    1,
+    2
+  ],
+  "scene_budget": 4,
+  "stages": [
+    {
+      "stage": 1,
+      "retained": [
+        [
+          "scene0309_01",
+          1
+        ],
+        [
+          "scene0443_00",
+          1
+        ],
+        [
+          "scene0515_00",
+          1
+        ],
+        [
+          "scene0649_01",
+          1
+        ]
+      ],
+      "seats": 9,
+      "scenes": 9,
+      "measurements": 3,
+      "original_selector_parity": true,
+      "collection_sha256": "c9b8b9caed1e026d9d755b576e802948d77c2f4125eb6dc523687325d1cfbe47",
+      "measurement_sha256": "03eb3ff71e539095824149366e19bfba807bbe7c5b3af32744a4c7b73d73df3b",
+      "steps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "stage": 2,
+      "retained": [
+        [
+          "scene0416_01",
+          2
+        ],
+        [
+          "scene0515_00",
+          1
+        ],
+        [
+          "scene0547_01",
+          2
+        ],
+        [
+          "scene0649_01",
+          1
+        ]
+      ],
+      "seats": 13,
+      "scenes": 9,
+      "measurements": 3,
+      "original_selector_parity": true,
+      "collection_sha256": "004ac606ecb2ea23ae69af0151c5b4c70ef9494f21e2a8463f5b1632652201b9",
+      "measurement_sha256": "ab55ac35d2de346c9526ff2adac659fe25c20cf94518ff162b954592037c0b9d",
+      "steps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "stage": 3,
+      "retained": [
+        [
+          "scene0498_01",
+          3
+        ],
+        [
+          "scene0515_00",
+          1
+        ],
+        [
+          "scene0547_01",
+          2
+        ],
+        [
+          "scene0649_01",
+          1
+        ]
+      ],
+      "seats": 12,
+      "scenes": 8,
+      "measurements": 3,
+      "original_selector_parity": true,
+      "collection_sha256": "6f255fd107d5e0130f1aefe70bf10434ff0a820fe2712b7b2b76ef84ab07ebff",
+      "measurement_sha256": "a6a91b4b4959d391a8a818a699438af04f98e2c6997a75424a9f65a4975182c2",
+      "steps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "stage": 4,
+      "retained": [
+        [
+          "scene0498_01",
+          3
+        ],
+        [
+          "scene0547_01",
+          2
+        ],
+        [
+          "scene0610_00",
+          4
+        ],
+        [
+          "scene0649_01",
+          1
+        ]
+      ],
+      "seats": 13,
+      "scenes": 9,
+      "measurements": 3,
+      "original_selector_parity": true,
+      "collection_sha256": "bc04ae722629014d1bf3c669ec87b43c8800271b7bd2a52438615f6b36306c6f",
+      "measurement_sha256": "bb54a6ff1546857c0aaf5aa2d3f09ad841fb119135c2e51d94716683c8d1b6b4",
+      "steps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "stage": 5,
+      "retained": [
+        [
+          "scene0498_01",
+          3
+        ],
+        [
+          "scene0547_01",
+          2
+        ],
+        [
+          "scene0610_00",
+          4
+        ],
+        [
+          "scene0649_01",
+          1
+        ]
+      ],
+      "seats": 12,
+      "scenes": 8,
+      "measurements": 3,
+      "original_selector_parity": true,
+      "collection_sha256": "6af81340a4060b74c493edde5c33646f1c76ac612e0595407791fb22b8482256",
+      "measurement_sha256": "79b8e97593d68774b2d8176520edf6a659f99fe2b8df009adea9e6ec21e8eb7b",
+      "steps": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "finite_model_optimizer_checkpoints": 5,
+  "actual_loaded_stage_transfers": 4,
+  "capture_comparisons": 9,
+  "matched_tensors_per_capture": 358,
+  "source_and_input_hashes_verified": true,
+  "tests": {
+    "legacy_passed": 566,
+    "host_cuda_passed": 58
+  },
+  "limitations": [
+    "Inference is post-training; online reviewing is not implemented",
+    "Object Design-2 export remains pending",
+    "No matched full-data method accuracy claim",
+    "No exact within-stage resume, distributed operation or fresh-machine acceptance"
+  ],
+  "local_run": "/data3/ryan/ldmr_exploration/week5_audit/ld_selection_20261014/accepted_sequence",
+  "evidence_sha256": {
+    "legacy_tests_repo_cwd.log": "f92b6f303baeeb5ff959242762a459183be862bd3d341e58fa54cb058bd1ed98",
+    "host_tests_final.log": "bf31d7ed8e0251d563f0096e11456823a6a44f39b7db8f54704acbdbf4bcfe52",
+    "selection_audit.json": "a9d4bef91a4cc32abd55af85e5999244c8d749c7540ed5eb62c4d6e3cf928d2f",
+    "checkpoint_audit.json": "e0f048cd898b40a0d5dce13232c276020b40e63695d4af7df4aa0d019ba6d2cb",
+    "capture_audit.json": "8b4b00bd5fef63a19832b8f610c6737d4c08cfab29ec3c982b8e99a68642c0cf",
+    "audit_selection.py": "6e2ee3d46ccb44ee8ec09780bac7927648a0a175659b75ebaf1964aa3cb4fb0d",
+    "audit_captures.py": "65c16906368dd0aabbe32aeb5e3d611821b537b2d4523ef23cb405a00dacc20f"
+  },
+  "preserved_attempts": {
+    "sequence": "source guard caught audit update during training",
+    "sequence_final": "source guard caught correction of auditor call signature",
+    "host_tests": "missing UNIDET3D_ROOT in invocation",
+    "legacy_tests_final": "unsupported workspace cwd",
+    "capture_audit": "initial checker incorrectly required state-dict key insertion order; tensor equality was exact"
+  }
+}

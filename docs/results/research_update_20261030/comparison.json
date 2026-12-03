@@ -1,0 +1,206 @@
+{
+  "status": "complete",
+  "evidence_sha256": {
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/unidet3d_scannet35_s5_ft_shared_base_seed201_result.json": "daf965ba8a3b759f1ac877588a96e2f757c6d032ca27f401b6e58286bf956f2d",
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/unidet3d_scannet35_s5_ft_shared_base_seed201_metrics.json": "709e04a5e85fb407dd5cf2c82b58db3dfe65f9666e4b2b6f59e4cd90560001bd",
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_result.json": "0ed473725f32d16db7a1185e2a2688bdf39ec32f5dd4fb7d875b9a64e441a167",
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_metrics.json": "79099e91c74e81111e75f9074b78da4865d9500e22b650f90d61d14bbe77b439",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json": "dbba750188ebbba00c3538070cb51d64a0ad39147b5edc25c7826c3608994cf0"
+  },
+  "shared_base_sha256": "030f2bfbfe1642bfbe20626271fec5c46619324facc3a327a50fd6cb5a81d19b",
+  "final": [
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.25",
+      "AP_percent": 6.784233883954585
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.50",
+      "AP_percent": 5.23732890690943
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 0.0
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 0.0
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.25",
+      "AP_percent": 0.5576146774858769
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.50",
+      "AP_percent": 0.4173361370963643
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 31.690710709829414
+    },
+    {
+      "method": "Fine-tuning",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 24.517299986161692
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.25",
+      "AP_percent": 36.09178919877325
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.50",
+      "AP_percent": 21.642737098632747
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 34.517920123679296
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 20.153519085475377
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.25",
+      "AP_percent": 38.30084067636302
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.50",
+      "AP_percent": 21.956772816234402
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 27.255583288414137
+    },
+    {
+      "method": "Pseudo labeling",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 20.386594228226127
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.25",
+      "AP_percent": 38.815730086394716
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "all_seen",
+      "classes": 35,
+      "threshold": "0.50",
+      "AP_percent": 24.941081883069792
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 39.267147332429886
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "base",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 26.042970323136874
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.25",
+      "AP_percent": 41.41737130204482
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "old_all",
+      "classes": 28,
+      "threshold": "0.50",
+      "AP_percent": 26.030602246256812
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.25",
+      "AP_percent": 28.409165223794325
+    },
+    {
+      "method": "LDMR",
+      "stage": 5,
+      "cohort": "new",
+      "classes": 7,
+      "threshold": "0.50",
+      "AP_percent": 20.58300043032172
+    }
+  ],
+  "limitation": "Single seed201 shared initialization. FT and pseudo share frozen source; historical LDMR source differs. Pseudo versus FT changes pseudo supervision; LDMR additionally bundles replay/reviewing. Not multi-seed causal proof."
+}

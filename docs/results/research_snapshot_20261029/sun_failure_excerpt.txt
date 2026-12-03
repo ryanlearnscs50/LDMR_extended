@@ -1,0 +1,50 @@
+2773: 10/29 01:46:52 - mmengine - INFO - Epoch(val) [15][3350/5050]    eta: 0:04:03  time: 0.1905  data_time: 0.0075  memory: 13386
+2774: 10/29 01:47:02 - mmengine - INFO - Epoch(val) [15][3400/5050]    eta: 0:03:57  time: 0.1913  data_time: 0.0066  memory: 17675
+2775: 10/29 01:47:10 - mmengine - INFO - Epoch(val) [15][3450/5050]    eta: 0:03:50  time: 0.1634  data_time: 0.0068  memory: 11664
+2776: 10/29 01:47:15 - mmengine - INFO - Epoch(val) [15][3500/5050]    eta: 0:03:42  time: 0.1144  data_time: 0.0059  memory: 6328
+2777: 10/29 01:47:27 - mmengine - INFO - Epoch(val) [15][3550/5050]    eta: 0:03:37  time: 0.2280  data_time: 0.0070  memory: 17527
+2778: 10/29 01:47:32 - mmengine - INFO - Epoch(val) [15][3600/5050]    eta: 0:03:29  time: 0.1006  data_time: 0.0052  memory: 7414
+2779: 10/29 01:47:45 - mmengine - INFO - Epoch(val) [15][3650/5050]    eta: 0:03:23  time: 0.2531  data_time: 0.0073  memory: 17804
+2780: 10/29 01:47:57 - mmengine - INFO - Epoch(val) [15][3700/5050]    eta: 0:03:18  time: 0.2546  data_time: 0.0078  memory: 17632
+2781: 10/29 01:48:08 - mmengine - INFO - Epoch(val) [15][3750/5050]    eta: 0:03:12  time: 0.2232  data_time: 0.0072  memory: 15748
+2782: 10/29 01:48:17 - mmengine - INFO - Epoch(val) [15][3800/5050]    eta: 0:03:05  time: 0.1638  data_time: 0.0068  memory: 12990
+2783: 10/29 01:48:22 - mmengine - INFO - Epoch(val) [15][3850/5050]    eta: 0:02:57  time: 0.1060  data_time: 0.0061  memory: 5106
+2784: 10/29 01:48:28 - mmengine - INFO - Epoch(val) [15][3900/5050]    eta: 0:02:49  time: 0.1174  data_time: 0.0062  memory: 7561
+2785: 10/29 01:48:40 - mmengine - INFO - Epoch(val) [15][3950/5050]    eta: 0:02:43  time: 0.2333  data_time: 0.0073  memory: 12970
+2786: 10/29 01:48:43 - mmengine - INFO - Epoch(val) [15][4000/5050]    eta: 0:02:34  time: 0.0758  data_time: 0.0047  memory: 3949
+2787: 10/29 01:48:47 - mmengine - INFO - Epoch(val) [15][4050/5050]    eta: 0:02:26  time: 0.0762  data_time: 0.0043  memory: 3339
+2788: 10/29 01:48:53 - mmengine - INFO - Epoch(val) [15][4100/5050]    eta: 0:02:18  time: 0.1124  data_time: 0.0055  memory: 11150
+2789: 10/29 01:48:57 - mmengine - INFO - Epoch(val) [15][4150/5050]    eta: 0:02:10  time: 0.0828  data_time: 0.0050  memory: 6990
+2790: 10/29 01:49:01 - mmengine - INFO - Epoch(val) [15][4200/5050]    eta: 0:02:02  time: 0.0726  data_time: 0.0045  memory: 2087
+2791: 10/29 01:49:04 - mmengine - INFO - Epoch(val) [15][4250/5050]    eta: 0:01:55  time: 0.0727  data_time: 0.0042  memory: 2211
+2792: 10/29 01:49:10 - mmengine - INFO - Epoch(val) [15][4300/5050]    eta: 0:01:47  time: 0.1177  data_time: 0.0050  memory: 10345
+2793: 10/29 01:49:16 - mmengine - INFO - Epoch(val) [15][4350/5050]    eta: 0:01:40  time: 0.1129  data_time: 0.0058  memory: 7525
+2794: 10/29 01:49:19 - mmengine - INFO - Epoch(val) [15][4400/5050]    eta: 0:01:32  time: 0.0758  data_time: 0.0049  memory: 3308
+2795: 10/29 01:49:24 - mmengine - INFO - Epoch(val) [15][4450/5050]    eta: 0:01:25  time: 0.0813  data_time: 0.0051  memory: 3231
+2796: 10/29 01:49:28 - mmengine - INFO - Epoch(val) [15][4500/5050]    eta: 0:01:17  time: 0.0878  data_time: 0.0055  memory: 3610
+2797: 10/29 01:49:33 - mmengine - INFO - Epoch(val) [15][4550/5050]    eta: 0:01:10  time: 0.0937  data_time: 0.0059  memory: 4625
+2798: 10/29 01:49:37 - mmengine - INFO - Epoch(val) [15][4600/5050]    eta: 0:01:03  time: 0.0952  data_time: 0.0059  memory: 4480
+2799: 10/29 01:49:42 - mmengine - INFO - Epoch(val) [15][4650/5050]    eta: 0:00:55  time: 0.0842  data_time: 0.0055  memory: 3207
+2800: 10/29 01:49:46 - mmengine - INFO - Epoch(val) [15][4700/5050]    eta: 0:00:48  time: 0.0922  data_time: 0.0060  memory: 3557
+2801: 10/29 01:49:51 - mmengine - INFO - Epoch(val) [15][4750/5050]    eta: 0:00:41  time: 0.0990  data_time: 0.0060  memory: 5091
+2802: 10/29 01:49:55 - mmengine - INFO - Epoch(val) [15][4800/5050]    eta: 0:00:34  time: 0.0817  data_time: 0.0056  memory: 2466
+2803: Traceback (most recent call last):
+2804:   File "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/source/adapters/tools/train_stage.py", line 173, in <module>
+2805:     main()
+2806:   File "/data3/ryan/ldmr_exploration/week7_runs/sun_s5_recovered_continuation/source/adapters/tools/train_stage.py", line 146, in main
+2807:     runner.train()
+2808:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/mmengine/runner/runner.py", line 1777, in train
+2809:     model = self.train_loop.run()  # type: ignore
+2810:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/mmengine/runner/loops.py", line 102, in run
+2811:     self.runner.val_loop.run()
+2812:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/mmengine/runner/loops.py", line 362, in run
+2813:     for idx, data_batch in enumerate(self.dataloader):
+2814:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 630, in __next__
+2815:     data = self._next_data()
+2816:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1328, in _next_data
+2817:     idx, data = self._get_data()
+2818:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1294, in _get_data
+2819:     success, data = self._try_get_data()
+2820:   File "/home/ryan/.venvs/ldmr-unidet3d/lib/python3.9/site-packages/torch/utils/data/dataloader.py", line 1159, in _try_get_data
+2821:     raise RuntimeError(
+2822: RuntimeError: Too many open files. Communication with the workers is no longer possible. Please increase the limit using `ulimit -n` in the shell or change the sharing strategy by calling `torch.multiprocessing.set_sharing_strategy('file_system')` at the beginning of your code

@@ -1,0 +1,1532 @@
+classes_3rscan = [
+    'cabinet',
+    'bed',
+    'chair',
+    'sofa',
+    'table',
+    'door',
+    'window',
+    'bookshelf',
+    'picture',
+    'counter',
+    'desk',
+    'curtain',
+    'refrigerator',
+    'showercurtrain',
+    'toilet',
+    'sink',
+    'bathtub',
+    'otherfurniture',
+]
+classes_arkitscenes = [
+    'cabinet',
+    'refrigerator',
+    'shelf',
+    'stove',
+    'bed',
+    'sink',
+    'washer',
+    'toilet',
+    'bathtub',
+    'oven',
+    'dishwasher',
+    'fireplace',
+    'stool',
+    'chair',
+    'table',
+    'tv_monitor',
+    'sofa',
+]
+classes_multiscan = [
+    'door',
+    'table',
+    'chair',
+    'cabinet',
+    'window',
+    'sofa',
+    'microwave',
+    'pillow',
+    'tv_monitor',
+    'curtain',
+    'trash_can',
+    'suitcase',
+    'sink',
+    'backpack',
+    'bed',
+    'refrigerator',
+    'toilet',
+]
+classes_s3dis = [
+    'table',
+    'chair',
+    'sofa',
+    'bookcase',
+    'board',
+]
+classes_scannet = [
+    'cabinet',
+    'bed',
+    'chair',
+    'sofa',
+    'table',
+    'door',
+    'window',
+    'bookshelf',
+    'picture',
+    'counter',
+    'desk',
+    'curtain',
+    'refrigerator',
+    'showercurtrain',
+    'toilet',
+    'sink',
+    'bathtub',
+    'otherfurniture',
+]
+classes_scannetpp = [
+    'table',
+    'door',
+    'ceiling lamp',
+    'cabinet',
+    'blinds',
+    'curtain',
+    'chair',
+    'storage cabinet',
+    'office chair',
+    'bookshelf',
+    'whiteboard',
+    'window',
+    'box',
+    'monitor',
+    'shelf',
+    'heater',
+    'kitchen cabinet',
+    'sofa',
+    'bed',
+    'trash can',
+    'book',
+    'plant',
+    'blanket',
+    'tv',
+    'computer tower',
+    'refrigerator',
+    'jacket',
+    'sink',
+    'bag',
+    'picture',
+    'pillow',
+    'towel',
+    'suitcase',
+    'backpack',
+    'crate',
+    'keyboard',
+    'rack',
+    'toilet',
+    'printer',
+    'poster',
+    'painting',
+    'microwave',
+    'shoes',
+    'socket',
+    'bottle',
+    'bucket',
+    'cushion',
+    'basket',
+    'shoe rack',
+    'telephone',
+    'file folder',
+    'laptop',
+    'plant pot',
+    'exhaust fan',
+    'cup',
+    'coat hanger',
+    'light switch',
+    'speaker',
+    'table lamp',
+    'kettle',
+    'smoke detector',
+    'container',
+    'power strip',
+    'slippers',
+    'paper bag',
+    'mouse',
+    'cutting board',
+    'toilet paper',
+    'paper towel',
+    'pot',
+    'clock',
+    'pan',
+    'tap',
+    'jar',
+    'soap dispenser',
+    'binder',
+    'bowl',
+    'tissue box',
+    'whiteboard eraser',
+    'toilet brush',
+    'spray bottle',
+    'headphones',
+    'stapler',
+    'marker',
+]
+custom_hooks = [
+    dict(after_iter=True, type='EmptyCacheHook'),
+]
+custom_imports = dict(
+    allow_failed_imports=False, imports=[
+        'unidet3d',
+        'incremental',
+    ])
+data_prefix_3rscan = dict(
+    pts='points',
+    pts_instance_mask='instance_mask',
+    pts_semantic_mask='semantic_mask',
+    sp_pts_mask='super_points_spt')
+data_prefix_arkitscenes = dict(
+    pts='offline_prepared_data', sp_pts_mask='super_points')
+data_prefix_multiscan = dict(
+    pts='points',
+    pts_instance_mask='instance_mask',
+    pts_semantic_mask='semantic_mask',
+    sp_pts_mask='super_points')
+data_prefix_s3dis = dict(
+    pts='points',
+    pts_instance_mask='instance_mask',
+    pts_semantic_mask='semantic_mask',
+    sp_pts_mask='super_points')
+data_prefix_scannet = dict(
+    pts='points',
+    pts_instance_mask='instance_mask',
+    pts_semantic_mask='semantic_mask',
+    sp_pts_mask='super_points')
+data_prefix_scannetpp = dict(
+    pts='points',
+    pts_instance_mask='instance_mask',
+    pts_semantic_mask='semantic_mask',
+    sp_pts_mask='super_points_spt')
+data_root_3rscan = 'data/3rscan'
+data_root_arkitscenes = 'data/arkitscenes'
+data_root_multiscan = 'data/multiscan/bins'
+data_root_s3dis = 'data/s3dis/'
+data_root_scannet = 'data/scannet/'
+data_root_scannetpp = 'data/scannetpp/bins'
+dataset_type_3rscan = 'ThreeRScan_'
+dataset_type_arkitscenes = 'ARKitScenesOfflineDataset'
+dataset_type_multiscan = 'MultiScan_'
+dataset_type_s3dis = 'S3DISSegDetDataset'
+dataset_type_scannet = 'ScanNetDetDataset'
+dataset_type_scannetpp = 'Scannetpp_'
+default_hooks = dict(
+    checkpoint=dict(
+        interval=32,
+        max_keep_ckpts=3,
+        rule='greater',
+        save_best='scannet/mAP_0.50',
+        save_last=True,
+        type='CheckpointHook'),
+    logger=dict(_scope_='mmdet3d', interval=50, type='LoggerHook'),
+    param_scheduler=dict(_scope_='mmdet3d', type='ParamSchedulerHook'),
+    sampler_seed=dict(_scope_='mmdet3d', type='DistSamplerSeedHook'),
+    timer=dict(_scope_='mmdet3d', type='IterTimerHook'),
+    visualization=dict(_scope_='mmdet3d', type='Det3DVisualizationHook'))
+default_scope = 'mmdet3d'
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+launcher = 'pytorch'
+load_from = 'work_dirs/tmp/oneformer3d_1xb4_scannet.pth'
+log_level = 'INFO'
+log_processor = dict(
+    _scope_='mmdet3d', by_epoch=True, type='LogProcessor', window_size=50)
+max_class_scannet = 20
+metainfo_scannet = dict(classes=[
+    'cabinet',
+    'bed',
+    'chair',
+    'sofa',
+    'table',
+    'door',
+    'window',
+    'bookshelf',
+    'picture',
+    'counter',
+    'desk',
+    'curtain',
+    'refrigerator',
+    'showercurtrain',
+    'toilet',
+    'sink',
+    'bathtub',
+    'otherfurniture',
+])
+model = dict(
+    backbone=dict(
+        num_planes=[
+            32,
+            64,
+            96,
+            128,
+            160,
+        ],
+        return_blocks=True,
+        type='SpConvUNet'),
+    bbox_by_mask=[
+        True,
+    ],
+    criterion=dict(
+        bbox_loss_rotated=dict(
+            mode='diou', reduction='none', type='UniDet3DRotatedIoU3DLoss'),
+        bbox_loss_simple=dict(
+            mode='diou', reduction='none', type='UniDet3DAxisAlignedIoULoss'),
+        datasets=[
+            'scannet',
+        ],
+        datasets_weights=[
+            1,
+        ],
+        iter_matcher=True,
+        loss_weight=[
+            0.5,
+            1.0,
+        ],
+        matcher=dict(
+            costs=[
+                dict(type='QueryClassificationCost', weight=0.5),
+                dict(
+                    loss_rotated=dict(
+                        mode='diou',
+                        reduction='none',
+                        type='UniDet3DRotatedIoU3DLoss'),
+                    loss_simple=dict(
+                        mode='diou',
+                        reduction='none',
+                        type='UniDet3DAxisAlignedIoULoss'),
+                    type='BboxCostJointTraining',
+                    weight=2.0),
+            ],
+            type='UniMatcher'),
+        non_object_weight=0.1,
+        topk=[
+            6,
+        ],
+        type='UniDet3DCriterion'),
+    data_preprocessor=dict(type='Det3DDataPreprocessor_'),
+    decoder=dict(
+        activation_fn='gelu',
+        angles=[
+            False,
+        ],
+        d_model=256,
+        datasets=[
+            'scannet',
+        ],
+        datasets_classes=[
+            [
+                'bathtub',
+                'bed',
+                'bookshelf',
+                'cabinet',
+                'chair',
+                'counter',
+                'curtain',
+                'desk',
+                'door',
+                'otherfurniture',
+                'picture',
+                'refrigerator',
+                'showercurtrain',
+                'sink',
+                'sofa',
+                'table',
+                'toilet',
+                'window',
+            ],
+        ],
+        dropout=0.0,
+        hidden_dim=1024,
+        in_channels=32,
+        num_heads=8,
+        num_layers=6,
+        type='UniDet3DEncoder'),
+    fast_nms=[
+        True,
+    ],
+    in_channels=6,
+    min_spatial_shape=128,
+    num_channels=32,
+    query_thr=3000,
+    target_by_distance=[
+        False,
+    ],
+    test_cfg=dict(
+        iou_thr=[
+            0.5,
+        ],
+        low_sp_thr=0.18,
+        score_thr=0,
+        topk_insts=1000,
+        up_sp_thr=0.81),
+    train_cfg=dict(topk=6),
+    type='UniDet3DIncremental',
+    use_superpoints=[
+        True,
+    ],
+    voxel_size=0.02)
+model_wrapper_cfg = dict(
+    find_unused_parameters=True, type='MMDistributedDataParallel')
+num_channels = 32
+optim_wrapper = dict(
+    clip_grad=dict(max_norm=10, norm_type=2),
+    optimizer=dict(lr=0.0002, type='AdamW', weight_decay=0.05),
+    type='OptimWrapper')
+param_scheduler = dict(begin=0, end=512, power=0.9, type='PolyLR')
+randomness = dict(seed=0)
+resume = False
+stage_meta = dict(
+    dataset='scannet',
+    label_visibility='all_current',
+    method='m1',
+    num_revealed=18,
+    pseudo_cache=None,
+    stage=1)
+test_area = 5
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        datasets=[
+            dict(
+                ann_file='scannet_infos_val.pkl',
+                data_prefix=dict(
+                    pts='points',
+                    pts_instance_mask='instance_mask',
+                    pts_semantic_mask='semantic_mask',
+                    sp_pts_mask='super_points'),
+                data_root='data/scannet/',
+                ignore_index=20,
+                metainfo=dict(classes=[
+                    'cabinet',
+                    'bed',
+                    'chair',
+                    'sofa',
+                    'table',
+                    'door',
+                    'window',
+                    'bookshelf',
+                    'picture',
+                    'counter',
+                    'desk',
+                    'curtain',
+                    'refrigerator',
+                    'showercurtrain',
+                    'toilet',
+                    'sink',
+                    'bathtub',
+                    'otherfurniture',
+                ]),
+                pipeline=[
+                    dict(
+                        coord_type='DEPTH',
+                        load_dim=6,
+                        shift_height=False,
+                        type='LoadPointsFromFile',
+                        use_color=True,
+                        use_dim=[
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                        ]),
+                    dict(
+                        type='LoadAnnotations3D_',
+                        with_bbox_3d=False,
+                        with_label_3d=False,
+                        with_mask_3d=True,
+                        with_seg_3d=True,
+                        with_sp_mask_3d=True),
+                    dict(rotation_axis=2, type='GlobalAlignment'),
+                    dict(
+                        flip=False,
+                        img_scale=(
+                            1333,
+                            800,
+                        ),
+                        pts_scale_ratio=1,
+                        transforms=[
+                            dict(
+                                color_mean=[
+                                    127.5,
+                                    127.5,
+                                    127.5,
+                                ],
+                                type='NormalizePointsColor_'),
+                        ],
+                        type='MultiScaleFlipAug3D'),
+                    dict(
+                        keys=[
+                            'points',
+                            'sp_pts_mask',
+                        ],
+                        type='Pack3DDetInputs_'),
+                ],
+                test_mode=True,
+                type='ScanNetDetDataset'),
+        ],
+        type='ConcatDataset_'),
+    drop_last=False,
+    num_workers=1,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    datasets=[
+        'scannet',
+    ],
+    datasets_canonical_classes=[
+        [
+            'cabinet',
+            'bed',
+            'chair',
+            'sofa',
+            'table',
+            'door',
+            'window',
+            'bookshelf',
+            'picture',
+            'counter',
+            'desk',
+            'curtain',
+            'refrigerator',
+            'showercurtrain',
+            'toilet',
+            'sink',
+            'bathtub',
+            'otherfurniture',
+        ],
+    ],
+    datasets_classes=[
+        [
+            'bathtub',
+            'bed',
+            'bookshelf',
+            'cabinet',
+            'chair',
+            'counter',
+            'curtain',
+            'desk',
+            'door',
+            'otherfurniture',
+            'picture',
+            'refrigerator',
+            'showercurtrain',
+            'sink',
+            'sofa',
+            'table',
+            'toilet',
+            'window',
+        ],
+    ],
+    type='IndoorMetricIncremental')
+test_pipeline_3rscan = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_sp_mask_3d=True),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(num_points=100000, type='PointSample_'),
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+test_pipeline_arkitscenes = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_sp_mask_3d=True),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(num_points=100000, type='PointSample_'),
+            dict(
+                color_mean=[
+                    0,
+                    0,
+                    0,
+                ],
+                color_std=[
+                    255,
+                    255,
+                    255,
+                ],
+                type='DenormalizePointsColor'),
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+test_pipeline_multiscan = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_sp_mask_3d=True),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(num_points=100000, type='PointSample_'),
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+test_pipeline_s3dis = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_mask_3d=True,
+        with_seg_3d=True,
+        with_sp_mask_3d=True),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(num_points=180000, type='PointSample_'),
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+test_pipeline_scannet = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_mask_3d=True,
+        with_seg_3d=True,
+        with_sp_mask_3d=True),
+    dict(rotation_axis=2, type='GlobalAlignment'),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+test_pipeline_scannetpp = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_sp_mask_3d=True),
+    dict(
+        flip=False,
+        img_scale=(
+            1333,
+            800,
+        ),
+        pts_scale_ratio=1,
+        transforms=[
+            dict(num_points=200000, type='PointSample_'),
+            dict(
+                color_mean=[
+                    127.5,
+                    127.5,
+                    127.5,
+                ],
+                type='NormalizePointsColor_'),
+        ],
+        type='MultiScaleFlipAug3D'),
+    dict(keys=[
+        'points',
+        'sp_pts_mask',
+    ], type='Pack3DDetInputs_'),
+]
+train_area = [
+    1,
+    2,
+    3,
+    4,
+    6,
+]
+train_cfg = dict(max_epochs=512, type='EpochBasedTrainLoop', val_interval=32)
+train_dataloader = dict(
+    batch_size=4,
+    dataset=dict(
+        datasets=[
+            dict(
+                ann_file='scannet_infos_train.pkl',
+                data_prefix=dict(
+                    pts='points',
+                    pts_instance_mask='instance_mask',
+                    pts_semantic_mask='semantic_mask',
+                    sp_pts_mask='super_points'),
+                data_root='data/scannet/',
+                ignore_index=20,
+                metainfo=dict(classes=[
+                    'cabinet',
+                    'bed',
+                    'chair',
+                    'sofa',
+                    'table',
+                    'door',
+                    'window',
+                    'bookshelf',
+                    'picture',
+                    'counter',
+                    'desk',
+                    'curtain',
+                    'refrigerator',
+                    'showercurtrain',
+                    'toilet',
+                    'sink',
+                    'bathtub',
+                    'otherfurniture',
+                ]),
+                pipeline=[
+                    dict(
+                        coord_type='DEPTH',
+                        load_dim=6,
+                        shift_height=False,
+                        type='LoadPointsFromFile',
+                        use_color=True,
+                        use_dim=[
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                        ]),
+                    dict(
+                        type='LoadAnnotations3D_',
+                        with_bbox_3d=False,
+                        with_label_3d=False,
+                        with_mask_3d=True,
+                        with_seg_3d=True,
+                        with_sp_mask_3d=True),
+                    dict(rotation_axis=2, type='GlobalAlignment'),
+                    dict(type='PointSegClassMapping'),
+                    dict(
+                        flip_ratio_bev_horizontal=0.5,
+                        flip_ratio_bev_vertical=0.5,
+                        sync_2d=False,
+                        type='RandomFlip3D'),
+                    dict(
+                        rot_range=[
+                            -3.14,
+                            3.14,
+                        ],
+                        scale_ratio_range=[
+                            0.8,
+                            1.2,
+                        ],
+                        shift_height=False,
+                        translation_std=[
+                            0.1,
+                            0.1,
+                            0.1,
+                        ],
+                        type='GlobalRotScaleTrans'),
+                    dict(
+                        color_mean=[
+                            127.5,
+                            127.5,
+                            127.5,
+                        ],
+                        type='NormalizePointsColor_'),
+                    dict(
+                        num_classes=20,
+                        stuff_classes=[
+                            0,
+                            1,
+                        ],
+                        type='PointDetClassMappingScanNet'),
+                    dict(
+                        dataset='scannet',
+                        label_visibility='all_current',
+                        stage=1,
+                        type='RemapToRevealedClasses'),
+                    dict(
+                        gran=[
+                            6,
+                            20,
+                        ],
+                        mag=[
+                            40,
+                            160,
+                        ],
+                        p=0.5,
+                        type='ElasticTransfrom',
+                        voxel_size=0.02),
+                    dict(
+                        keys=[
+                            'points',
+                            'gt_labels_3d',
+                            'pts_semantic_mask',
+                            'pts_instance_mask',
+                            'sp_pts_mask',
+                            'gt_sp_masks',
+                            'elastic_coords',
+                        ],
+                        type='Pack3DDetInputs_'),
+                ],
+                scene_idxs=None,
+                test_mode=False,
+                type='ScanNetDetDataset'),
+        ],
+        type='ConcatDataset_'),
+    num_workers=8,
+    persistent_workers=True,
+    sampler=dict(shuffle=True, type='DefaultSampler'))
+train_pipeline_3rscan = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=True,
+        with_label_3d=True,
+        with_sp_mask_3d=True),
+    dict(num_points=100000, type='PointSample_'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            0,
+            0,
+        ],
+        scale_ratio_range=[
+            0.9,
+            1.1,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=-1,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'elastic_coords',
+            'gt_bboxes_3d',
+            'gt_labels_3d',
+            'sp_pts_mask',
+        ],
+        type='Pack3DDetInputs_'),
+]
+train_pipeline_arkitscenes = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=True,
+        with_label_3d=True,
+        with_sp_mask_3d=True),
+    dict(num_points=100000, type='PointSample_'),
+    dict(
+        color_mean=[
+            0,
+            0,
+            0,
+        ],
+        color_std=[
+            255,
+            255,
+            255,
+        ],
+        type='DenormalizePointsColor'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            -0.5,
+            0.5,
+        ],
+        scale_ratio_range=[
+            0.9,
+            1.1,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=-1,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'elastic_coords',
+            'gt_bboxes_3d',
+            'gt_labels_3d',
+            'sp_pts_mask',
+        ],
+        type='Pack3DDetInputs_'),
+]
+train_pipeline_multiscan = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=True,
+        with_label_3d=True,
+        with_sp_mask_3d=True),
+    dict(num_points=100000, type='PointSample_'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            0,
+            0,
+        ],
+        scale_ratio_range=[
+            0.9,
+            1.1,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=-1,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'elastic_coords',
+            'gt_bboxes_3d',
+            'gt_labels_3d',
+            'sp_pts_mask',
+        ],
+        type='Pack3DDetInputs_'),
+]
+train_pipeline_s3dis = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_mask_3d=True,
+        with_seg_3d=True,
+        with_sp_mask_3d=True),
+    dict(num_points=180000, type='PointSample_'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            0.0,
+            0.0,
+        ],
+        scale_ratio_range=[
+            0.9,
+            1.1,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(classes=[
+        7,
+        8,
+        9,
+        10,
+        11,
+    ], type='PointDetClassMappingS3DIS'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=-1,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'elastic_coords',
+            'gt_labels_3d',
+            'sp_pts_mask',
+            'gt_sp_masks',
+            'pts_semantic_mask',
+            'pts_instance_mask',
+        ],
+        type='Pack3DDetInputs_'),
+]
+train_pipeline_scannet = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=False,
+        with_label_3d=False,
+        with_mask_3d=True,
+        with_seg_3d=True,
+        with_sp_mask_3d=True),
+    dict(rotation_axis=2, type='GlobalAlignment'),
+    dict(type='PointSegClassMapping'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            -3.14,
+            3.14,
+        ],
+        scale_ratio_range=[
+            0.8,
+            1.2,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        num_classes=20,
+        stuff_classes=[
+            0,
+            1,
+        ],
+        type='PointDetClassMappingScanNet'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=0.5,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'gt_labels_3d',
+            'pts_semantic_mask',
+            'pts_instance_mask',
+            'sp_pts_mask',
+            'gt_sp_masks',
+            'elastic_coords',
+        ],
+        type='Pack3DDetInputs_'),
+]
+train_pipeline_scannetpp = [
+    dict(
+        coord_type='DEPTH',
+        load_dim=6,
+        shift_height=False,
+        type='LoadPointsFromFile',
+        use_color=True,
+        use_dim=[
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+        ]),
+    dict(
+        type='LoadAnnotations3D_',
+        with_bbox_3d=True,
+        with_label_3d=True,
+        with_sp_mask_3d=True),
+    dict(num_points=200000, type='PointSample_'),
+    dict(
+        flip_ratio_bev_horizontal=0.5,
+        flip_ratio_bev_vertical=0.5,
+        sync_2d=False,
+        type='RandomFlip3D'),
+    dict(
+        rot_range=[
+            0,
+            0,
+        ],
+        scale_ratio_range=[
+            0.9,
+            1.1,
+        ],
+        shift_height=False,
+        translation_std=[
+            0.1,
+            0.1,
+            0.1,
+        ],
+        type='GlobalRotScaleTrans'),
+    dict(color_mean=[
+        127.5,
+        127.5,
+        127.5,
+    ], type='NormalizePointsColor_'),
+    dict(
+        gran=[
+            6,
+            20,
+        ],
+        mag=[
+            40,
+            160,
+        ],
+        p=-1,
+        type='ElasticTransfrom',
+        voxel_size=0.02),
+    dict(
+        keys=[
+            'points',
+            'elastic_coords',
+            'gt_bboxes_3d',
+            'gt_labels_3d',
+            'sp_pts_mask',
+        ],
+        type='Pack3DDetInputs_'),
+]
+val_cfg = dict(type='ValLoop')
+val_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        datasets=[
+            dict(
+                ann_file='scannet_infos_val.pkl',
+                data_prefix=dict(
+                    pts='points',
+                    pts_instance_mask='instance_mask',
+                    pts_semantic_mask='semantic_mask',
+                    sp_pts_mask='super_points'),
+                data_root='data/scannet/',
+                ignore_index=20,
+                metainfo=dict(classes=[
+                    'cabinet',
+                    'bed',
+                    'chair',
+                    'sofa',
+                    'table',
+                    'door',
+                    'window',
+                    'bookshelf',
+                    'picture',
+                    'counter',
+                    'desk',
+                    'curtain',
+                    'refrigerator',
+                    'showercurtrain',
+                    'toilet',
+                    'sink',
+                    'bathtub',
+                    'otherfurniture',
+                ]),
+                pipeline=[
+                    dict(
+                        coord_type='DEPTH',
+                        load_dim=6,
+                        shift_height=False,
+                        type='LoadPointsFromFile',
+                        use_color=True,
+                        use_dim=[
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                        ]),
+                    dict(
+                        type='LoadAnnotations3D_',
+                        with_bbox_3d=False,
+                        with_label_3d=False,
+                        with_mask_3d=True,
+                        with_seg_3d=True,
+                        with_sp_mask_3d=True),
+                    dict(rotation_axis=2, type='GlobalAlignment'),
+                    dict(
+                        flip=False,
+                        img_scale=(
+                            1333,
+                            800,
+                        ),
+                        pts_scale_ratio=1,
+                        transforms=[
+                            dict(
+                                color_mean=[
+                                    127.5,
+                                    127.5,
+                                    127.5,
+                                ],
+                                type='NormalizePointsColor_'),
+                        ],
+                        type='MultiScaleFlipAug3D'),
+                    dict(
+                        keys=[
+                            'points',
+                            'sp_pts_mask',
+                        ],
+                        type='Pack3DDetInputs_'),
+                ],
+                test_mode=True,
+                type='ScanNetDetDataset'),
+        ],
+        type='ConcatDataset_'),
+    drop_last=False,
+    num_workers=1,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    datasets=[
+        'scannet',
+    ],
+    datasets_canonical_classes=[
+        [
+            'cabinet',
+            'bed',
+            'chair',
+            'sofa',
+            'table',
+            'door',
+            'window',
+            'bookshelf',
+            'picture',
+            'counter',
+            'desk',
+            'curtain',
+            'refrigerator',
+            'showercurtrain',
+            'toilet',
+            'sink',
+            'bathtub',
+            'otherfurniture',
+        ],
+    ],
+    datasets_classes=[
+        [
+            'bathtub',
+            'bed',
+            'bookshelf',
+            'cabinet',
+            'chair',
+            'counter',
+            'curtain',
+            'desk',
+            'door',
+            'otherfurniture',
+            'picture',
+            'refrigerator',
+            'showercurtrain',
+            'sink',
+            'sofa',
+            'table',
+            'toilet',
+            'window',
+        ],
+    ],
+    type='IndoorMetricIncremental')
+voxel_size = 0.02
+work_dir = '/nas/peisheng/multi_dataset_cil/unidet3d/work_dirs/incremental/C5_1617/B1L/stage1'
+

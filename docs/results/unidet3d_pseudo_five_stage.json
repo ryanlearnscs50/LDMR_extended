@@ -1,0 +1,37 @@
+{
+  "scope": "Five-stage S5 box-target pseudo orchestration with random scene/object memory; tiny subset, not accuracy evidence",
+  "modes": {
+    "scene": {
+      "stages": 5,
+      "inherited_stages": [
+        1,
+        2,
+        3
+      ],
+      "new_stages": [
+        4,
+        5
+      ],
+      "finite_checkpoints": true,
+      "exact_transfers": 4,
+      "source_and_inputs_verified": true,
+      "audit_sha256": "229950449b1cdb20b91d979d181f81d46d7f9e9bec8e22914fda64efd5346e28"
+    },
+    "object": {
+      "stages": 5,
+      "inherited_stages": [
+        1,
+        2,
+        3
+      ],
+      "new_stages": [
+        4,
+        5
+      ],
+      "finite_checkpoints": true,
+      "exact_transfers": 4,
+      "source_and_inputs_verified": true,
+      "audit_sha256": "cac91687078a4cdae586954ea7f52acd071cbbeb2d84ed866f1f99b7d2b0c4bb"
+    }
+  }
+}

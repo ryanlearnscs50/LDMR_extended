@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-10-29T07:12:54.086273+08:00",
+  "copied_files": [
+    {
+      "file": "recorded_results.csv",
+      "workspace_source": "week7_runs/recorded_results.csv",
+      "source_sha256": "a554f3b8a57749e5479055851085e5a694747d15a1bd67998c97198b1dd7b909",
+      "archived_sha256": "c0c3d552fbb8563c0693f912f108c1d429f4dbfcc16c635d70a756f9437da408",
+      "normalization": "CRLF converted to LF; trailing whitespace removed; values unchanged."
+    },
+    {
+      "file": "stage_comparison.csv",
+      "workspace_source": "week7_runs/shared_base_s5_comparison_v2/stage_comparison.csv",
+      "source_sha256": "fb6908ef00a197ad95a1d1638c01aab3e679ec1eef147509adc12e2bc6ee0c87",
+      "archived_sha256": "441e8a6b7362f6b37b2e0fc33f1d9c6002fa3b32a2313eefb06c3197e40287cb",
+      "normalization": "CRLF converted to LF; trailing whitespace removed; values unchanged."
+    },
+    {
+      "file": "scannet_s3_result.json",
+      "workspace_source": "week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_result.json",
+      "source_sha256": "3651695be6aef549c2c894091bdcbfcda9546535f4bfcdced8f71002d60a0236",
+      "archived_sha256": "3651695be6aef549c2c894091bdcbfcda9546535f4bfcdced8f71002d60a0236"
+    },
+    {
+      "file": "scannet_s5_ft_result.json",
+      "workspace_source": "week7_runs/scannet_s5_ft_shared_base/unidet3d_scannet35_s5_ft_shared_base_seed201_result.json",
+      "source_sha256": "daf965ba8a3b759f1ac877588a96e2f757c6d032ca27f401b6e58286bf956f2d",
+      "archived_sha256": "daf965ba8a3b759f1ac877588a96e2f757c6d032ca27f401b6e58286bf956f2d"
+    },
+    {
+      "file": "tr3d_sun_s3_result.json",
+      "workspace_source": "week7_runs/tr3d_s3_admission/result.json",
+      "source_sha256": "3b1752f74b3c4099cd9e362d1e267e8dc5f00271403a4e54a5c92b48e8829b63",
+      "archived_sha256": "3b1752f74b3c4099cd9e362d1e267e8dc5f00271403a4e54a5c92b48e8829b63"
+    },
+    {
+      "file": "recovery_tests.log",
+      "workspace_source": "week7_runs/sun_s5_recovered_continuation/tests_extended.log",
+      "source_sha256": "8b9f293d66a5c8a7bee31c756c7f855340df6fba35c45c6fb701310b2c850109",
+      "archived_sha256": "8b9f293d66a5c8a7bee31c756c7f855340df6fba35c45c6fb701310b2c850109"
+    },
+    {
+      "file": "sun_queue.json",
+      "workspace_source": "week7_runs/sun_s5_recovered_continuation/class_queue_status.json",
+      "source_sha256": "ec92ebbd3aa99fa97c49aeeb43749d3b8526f86431fc3a656ca7fb7211ec9057",
+      "archived_sha256": "ec92ebbd3aa99fa97c49aeeb43749d3b8526f86431fc3a656ca7fb7211ec9057"
+    },
+    {
+      "file": "pseudo_queue.json",
+      "workspace_source": "week7_runs/scannet_s5_pseudo_preparation/class_queue_status.json",
+      "source_sha256": "209197ef5d02718478bb8fb0d7c0071bcadbf89e93f086d212945b0b6ffdf298",
+      "archived_sha256": "209197ef5d02718478bb8fb0d7c0071bcadbf89e93f086d212945b0b6ffdf298"
+    }
+  ],
+  "run_snapshot": "Selected fields from week7_runs/live_status.json; original observation time retained.",
+  "failure_excerpt": {
+    "source": "week7_runs/unidet3d_sun40_s5_ldmr_recovered_seed201/s2_training.log",
+    "source_sha256": "d57679cf569a41163b2a7e2bb737e2ae7431fe83a76208ec8434539e25cb59bf",
+    "line_numbering": "Original source line numbers prefixed to each line.",
+    "normalization": "Trailing whitespace removed."
+  }
+}

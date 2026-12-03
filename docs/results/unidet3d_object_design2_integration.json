@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "scope": "small-data object Design-2 integration; no accuracy or flawlessness claim",
+  "protocol": "original ScanNet-35 S5 frequency order",
+  "training_scenes": 9,
+  "validation_scenes": 7,
+  "seed": 200,
+  "epochs_per_stage": 2,
+  "stages": 5,
+  "original_object_selector_matches": 5,
+  "measurement_count": 15,
+  "actual_runtime_transfers_verified": 4,
+  "exact_capture_pairs": 9,
+  "model_and_optimizer_finite": true,
+  "original_source_carrier_seats_complete": true,
+  "retained_objects": [
+    14,
+    28,
+    42,
+    56,
+    70
+  ],
+  "measurement_seats": [
+    9,
+    16,
+    22,
+    30,
+    37
+  ],
+  "policy": {
+    "q_metric": "f1",
+    "iou_thr": 0.25,
+    "redundancy_lambda": 0.3,
+    "description": "explicit ScanNet adaptation; not SUN object recall/.50 lambda .5 parity"
+  },
+  "tests": {
+    "legacy": 582,
+    "host": 59,
+    "host_cuda": true
+  },
+  "remaining": [
+    "online object reviewing",
+    "corrected full-stage matched-seed accuracy",
+    "exact within-stage resume",
+    "distributed validation",
+    "fresh-machine installation"
+  ],
+  "evidence": {
+    "week5_audit/object_design2_20261014/selection_audit.json": "96d9f2f3b90a715917d87abf529d552c0693681d5d63a96a11fd35ebeaf685ac",
+    "week5_audit/object_design2_20261014/checkpoint_audit.json": "045cca9d016a598a2c4929f1456636e8feeb5843ee73711a87243de8545abeff",
+    "week5_audit/object_design2_20261014/capture_audit.json": "d1991be989d6269b26bb0bc667d664b3db8c67c0896be7a11e8726141b592d25",
+    "week5_audit/object_design2_20261014/legacy_tests.log": "7d9d0705cadcece1e96ec85a63062921b67bdac2180fd6ad59421345f75e2333",
+    "week5_audit/object_design2_20261014/host_tests.log": "2d20aeeba9d7e9e8f21a3b5e1b1b649986b6c2c3dfe94921dd5bdfb51d2c8f56",
+    "week5_audit/object_design2_20261014/audit_selection.py": "86735cc586479e9780fe4c244b5654122a431791aab025efe0a2d79561f3e804",
+    "week5_audit/object_design2_20261014/audit_captures.py": "65c16906368dd0aabbe32aeb5e3d611821b537b2d4523ef23cb405a00dacc20f"
+  }
+}

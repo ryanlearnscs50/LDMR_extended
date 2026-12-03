@@ -1,0 +1,129 @@
+{
+ "rule": "earliest val >= max(0.98*final, final-0.015), MEDIAN over donors, ceil to 32, floor 96, cap 256 (Decision E-1)",
+ "donors": [
+  "m1_seed0",
+  "m1_seed1",
+  "peft1_r4_seed0",
+  "peft2_r4_seed0",
+  "peft2_r4_seed1"
+ ],
+ "schedule": {
+  "2": 256,
+  "3": 160,
+  "4": 160,
+  "5": 96,
+  "6": 160
+ },
+ "per_run": {
+  "2": {
+   "m1_seed0": {
+    "e_star": 224,
+    "final_map25": 0.5615
+   },
+   "m1_seed1": {
+    "e_star": 224,
+    "final_map25": 0.5641
+   },
+   "peft1_r4_seed0": {
+    "e_star": 256,
+    "final_map25": 0.2145
+   },
+   "peft2_r4_seed0": {
+    "e_star": 256,
+    "final_map25": 0.2135
+   },
+   "peft2_r4_seed1": {
+    "e_star": 256,
+    "final_map25": 0.2113
+   }
+  },
+  "3": {
+   "m1_seed0": {
+    "e_star": 160,
+    "final_map25": 0.7377
+   },
+   "m1_seed1": {
+    "e_star": 128,
+    "final_map25": 0.7489
+   },
+   "peft1_r4_seed0": {
+    "e_star": 192,
+    "final_map25": 0.685
+   },
+   "peft2_r4_seed0": {
+    "e_star": 160,
+    "final_map25": 0.6263
+   },
+   "peft2_r4_seed1": {
+    "e_star": 224,
+    "final_map25": 0.6489
+   }
+  },
+  "4": {
+   "m1_seed0": {
+    "e_star": 96,
+    "final_map25": 0.6336
+   },
+   "m1_seed1": {
+    "e_star": 192,
+    "final_map25": 0.6087
+   },
+   "peft1_r4_seed0": {
+    "e_star": 128,
+    "final_map25": 0.528
+   },
+   "peft2_r4_seed0": {
+    "e_star": 256,
+    "final_map25": 0.5408
+   },
+   "peft2_r4_seed1": {
+    "e_star": 160,
+    "final_map25": 0.5077
+   }
+  },
+  "5": {
+   "m1_seed0": {
+    "e_star": 64,
+    "final_map25": 0.6431
+   },
+   "m1_seed1": {
+    "e_star": 128,
+    "final_map25": 0.6478
+   },
+   "peft1_r4_seed0": {
+    "e_star": 96,
+    "final_map25": 0.4417
+   },
+   "peft2_r4_seed0": {
+    "e_star": 160,
+    "final_map25": 0.462
+   },
+   "peft2_r4_seed1": {
+    "e_star": 96,
+    "final_map25": 0.4481
+   }
+  },
+  "6": {
+   "m1_seed0": {
+    "e_star": 160,
+    "final_map25": 0.2363
+   },
+   "m1_seed1": {
+    "e_star": 192,
+    "final_map25": 0.2436
+   },
+   "peft1_r4_seed0": {
+    "e_star": 160,
+    "final_map25": 0.1503
+   },
+   "peft2_r4_seed0": {
+    "e_star": 160,
+    "final_map25": 0.153
+   },
+   "peft2_r4_seed1": {
+    "e_star": 256,
+    "final_map25": 0.1576
+   }
+  }
+ }
+}

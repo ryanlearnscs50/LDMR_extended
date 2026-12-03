@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "date": "2026-10-14",
+  "scope": "Experimental single-stage frozen-teacher box supervision, not full LDMR method parity",
+  "legacy_tests": {
+    "passed": 415,
+    "warnings": 16,
+    "skipped": 0,
+    "seconds": 38.41
+  },
+  "host_tests": {
+    "passed": 53,
+    "warnings": 263,
+    "skipped": 0,
+    "seconds": 119.74
+  },
+  "real_smoke": {
+    "train_scenes": 8,
+    "val_scenes": 2,
+    "stage": 2,
+    "memory_mode": "none",
+    "epochs": 1,
+    "accepted_pseudo_boxes": 102,
+    "finite_gradient_hooks": 1784,
+    "finite_checkpoint": true,
+    "source_files_verified": 589
+  },
+  "limits": [
+    "Real smoke uses prior mask-trained teacher; not a matched box-target experiment",
+    "Partial validation split lacks some seen classes; no accuracy claim",
+    "Real scene/object pseudo training and full pseudo sequences unverified",
+    "S3/S10 pseudo training unverified",
+    "Host learning-dynamics selection and reviewing unimplemented",
+    "Full-source smoke hashes describe archived source; later edits are docs/tests/docstring only"
+  ],
+  "sha256": {
+    "repo/adapters/ldmr_unidet3d/pseudo.py": "5c688aadb8b80dd5b844031d691a0b1ff25b50eb5a8dd3e629531d8a935c4a88",
+    "repo/adapters/ldmr_unidet3d/configuration.py": "f455db73d4de84a2affaa6d942ca91cb83b4992a3e17f7693948723c06b5f523",
+    "repo/adapters/ldmr_unidet3d/transforms.py": "20add08b7a7838e343a387e079881e542bc44536fba0d7aab9334c79d34332f5",
+    "repo/adapters/ldmr_unidet3d/host.py": "5151d65dfe82aea35954bc90b3c3399794e9e50c1bbb6ef7de5e74321ec3e6c8",
+    "repo/adapters/tools/generate_pseudo.py": "120b511f722ba340a9de5e12da9d108ba89b340aa8a8fd39530ea189946ecb52",
+    "repo/adapters/tools/train_stage.py": "4a85e8e200201c16cb2626e0b643f96630376c0cc13ae76426612ac93527913b",
+    "repo/adapters/tests/test_host_pseudo.py": "0a4a2f3f251a0d36db420b9ba5923ed8532734bb5562cb371ad9e1b1c38047e5",
+    "repo/tests/test_unidet3d_pseudo.py": "497b509a99b717dbd74c5dab747aa192cde7ea5581358166497169c2a1c531b9",
+    "week5_audit/pseudo_20261014/final_host_tests.log": "3e87b8c1ad3a01b3a57c5d96013041177e05f25906fe8e53c63454d8421050f8",
+    "week5_audit/pseudo_20261014/legacy_tests.log": "69c90cc79f5bf0cf7c4ac9fa49b39c6478ef0b779102209f4ef15e5a3af6cbfe",
+    "week5_audit/pseudo_20261014/teacher_invariance_tests.log": "fd0c621923c88345c4a75d265542f690f4f196b6b1eeff7be0ca2544d3acc496",
+    "week5_audit/pseudo_20261014/real_smoke/run_smoke.py": "63a5f2011f0bcb5fdb0437d2150721822fce5a8c86d789f920d4693042aeb0d8",
+    "week5_audit/pseudo_20261014/real_smoke/source_hashes.json": "111f33f0d7de80f824719e18e6b89893b7d8ee63c3d807c842a58922d76ef898",
+    "week5_audit/pseudo_20261014/real_smoke/smoke_status.json": "76f51841dafeaca7cdc06953ca1e381b81d212297cc905d86144dec65ed7c2cb",
+    "week5_audit/pseudo_20261014/real_smoke/predictions.json": "46faeb94052115dd61420d3f2175a82ee985b61f38fc8bc7c6afa34159e5436f",
+    "week5_audit/pseudo_20261014/real_smoke/train.pkl": "f2b1dd7af3693795067c04d1c82fcb866127949ee057d09ed915cc72fbe212c2",
+    "week5_audit/pseudo_20261014/real_smoke/val.pkl": "14126e4234a25b07ae3d8f4444bb58ca0f1434b33fb8b83cdc490da737b79e16",
+    "week5_audit/pseudo_20261014/real_smoke/training/epoch_1.pth": "936fa153905d996e424bbc679c6d18f9f80c73a8d3a532b7558845d1afa35843",
+    "week5_audit/pseudo_20261014/real_smoke/training/initialized_stage_2.pth": "d81f52afddd7bf96df3c504c0c20e595ce8367355422a27a98c93b4abb38bdd2",
+    "week5_audit/pseudo_20261014/real_smoke/training/resolved_stage.py": "40df99561d8893157ddea4ff30e974c9b7fbae06fd8ec8c87869640e586a21a3",
+    "week5_audit/pseudo_20261014/real_smoke/teacher.log": "16181e478d2df09f7a421cbf74e544ddb9792e9e56e806d24f488335f247531a",
+    "week5_audit/pseudo_20261014/real_smoke/training.log": "1b7c54e57137fccfcd021ee8926569a01333a27439468446d287c2fd345abb11"
+  }
+}

@@ -1,0 +1,593 @@
+{
+  "checked_at": "2026-10-29T07:11:56.802853+08:00",
+  "runs": [
+    {
+      "label": "scannet_s3",
+      "gpu": 0,
+      "queue_state": "complete",
+      "supervisor_command": null,
+      "completed": [
+        "unidet3d_scannet35_s3_ldmr_seed201"
+      ],
+      "state_source": "week7_runs/scannet_s3/class_queue_status.json",
+      "work_dir": "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201",
+      "planned_stage_epochs": [
+        180,
+        180,
+        180
+      ],
+      "stages": [
+        {
+          "stage": 1,
+          "scalar_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_1/training/20261026_165320/vis_data/scalars.json",
+          "scalar_sha256": "95f752b3d784358f96a5c892352a7cb306d38fbdafb740f3ffa42bbafeb6ec76",
+          "scalar_rows": 552,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.2055156946182251,
+            "grad_norm": 9.05581678390503,
+            "loss": 3.085980281829834,
+            "det_loss": 3.085980281829834,
+            "time": 1.0438524961471558,
+            "epoch": 180,
+            "iter": 27000,
+            "memory": 10468,
+            "step": 27000
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_1/training/20261026_165320/20261026_165320.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/27 01:12:53 - mmengine - INFO - Epoch(train) [180][150/150]  lr: 0.0000e+00  eta: 0:00:00  time: 1.0439  data_time: 0.2055  memory: 10468  grad_norm: 9.0558  loss: 3.0860  det_loss: 3.0860",
+          "scalar_age_seconds": 194270.5
+        },
+        {
+          "stage": 2,
+          "scalar_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_2/training/20261027_013428/vis_data/scalars.json",
+          "scalar_sha256": "51bc4b82cc61676d3b387006d02c062c9a598096396f5a0016b18d1f3a43cc8f",
+          "scalar_rows": 372,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.20696956157684326,
+            "grad_norm": 7.341229887008667,
+            "loss": 2.984199595451355,
+            "det_loss": 2.984199595451355,
+            "time": 1.1101390933990478,
+            "epoch": 180,
+            "iter": 21401,
+            "memory": 13179,
+            "step": 21401
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_2/training/20261027_013428/20261027_013428.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/27 08:35:43 - mmengine - INFO - Epoch(train) [180][100/119]  lr: 0.0000e+00  eta: 0:00:21  time: 1.1101  data_time: 0.2070  memory: 13179  grad_norm: 7.3412  loss: 2.9842  det_loss: 2.9842",
+          "scalar_age_seconds": 167677.4
+        },
+        {
+          "stage": 3,
+          "scalar_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_3/training/20261027_084536/vis_data/scalars.json",
+          "scalar_sha256": "86b7e2cf98430cef0ed42f96016efee136f0f67dd9c2a3b6b706d0433d186fce",
+          "scalar_rows": 192,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.21376373291015624,
+            "grad_norm": 6.659926710128784,
+            "loss": 2.7804431819915774,
+            "det_loss": 2.7804431819915774,
+            "time": 1.1391493225097655,
+            "epoch": 180,
+            "iter": 14191,
+            "memory": 14447,
+            "step": 14191
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_3/training/20261027_084536/20261027_084536.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/27 13:35:58 - mmengine - INFO - Epoch(train) [180][50/79]  lr: 0.0000e+00  eta: 0:00:32  time: 1.1391  data_time: 0.2138  memory: 14447  grad_norm: 6.6599  loss: 2.7804  det_loss: 2.7804",
+          "scalar_age_seconds": 149646.2
+        }
+      ]
+    },
+    {
+      "label": "sun_s5_recovered_continuation",
+      "gpu": 1,
+      "queue_state": "failed",
+      "supervisor_command": null,
+      "completed": [],
+      "state_source": "week7_runs/sun_s5_recovered_continuation/class_queue_status.json",
+      "work_dir": "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_recovered_seed201",
+      "planned_stage_epochs": [
+        75,
+        30,
+        30,
+        15,
+        15
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "scalar_source": "week7_runs/unidet3d_sun40_s5_ldmr_recovered_seed201/stage_2/training/20261028_235532/vis_data/scalars.json",
+          "scalar_sha256": "3dcc8cd3a2546dfce5e7756a1868d56017afd4778d816de5d2860ebb81f16f83",
+          "scalar_rows": 75,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.00011049787616559087,
+            "data_time": 0.16015795707702637,
+            "grad_norm": 14.152902736663819,
+            "loss": 3.59400285243988,
+            "det_loss": 3.59400285243988,
+            "time": 1.3329740047454834,
+            "epoch": 15,
+            "iter": 3876,
+            "memory": 18127,
+            "step": 3876
+          },
+          "logged_validation_count": 0,
+          "validation_log_source": "week7_runs/unidet3d_sun40_s5_ldmr_recovered_seed201/stage_2/training/20261028_235532/20261028_235532.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/29 01:38:39 - mmengine - INFO - Epoch(train) [15][250/259]  lr: 1.1050e-04  eta: 1:27:09  time: 1.3330  data_time: 0.1602  memory: 18127  grad_norm: 14.1529  loss: 3.5940  det_loss: 3.5940",
+          "scalar_age_seconds": 19997.3
+        }
+      ]
+    },
+    {
+      "label": "scannet_s5_ft_shared_base",
+      "gpu": 0,
+      "queue_state": "complete",
+      "supervisor_command": null,
+      "completed": [
+        "unidet3d_scannet35_s5_ft_shared_base_seed201"
+      ],
+      "state_source": "week7_runs/scannet_s5_ft_shared_base/class_queue_status.json",
+      "work_dir": "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201",
+      "planned_stage_epochs": [
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_2/training/20261027_223337/vis_data/scalars.json",
+          "scalar_sha256": "7ed5eb414cc65d854216ffb26dc3c2fdd84ad3bb12bc5555b36fa45f9d23c73f",
+          "scalar_rows": 372,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.20776538848876952,
+            "grad_norm": 13.50905044555664,
+            "loss": 1.9388766074180603,
+            "det_loss": 1.9388766074180603,
+            "time": 1.1173018264770507,
+            "epoch": 180,
+            "iter": 19969,
+            "memory": 13548,
+            "step": 19969
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_2/training/20261027_223337/20261027_223337.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/28 05:00:17 - mmengine - INFO - Epoch(train) [180][100/111]  lr: 0.0000e+00  eta: 0:00:12  time: 1.1173  data_time: 0.2078  memory: 13548  grad_norm: 13.5091  loss: 1.9389  det_loss: 1.9389",
+          "scalar_age_seconds": 94216.0
+        },
+        {
+          "stage": 3,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_3/training/20261028_050157/vis_data/scalars.json",
+          "scalar_sha256": "7684b6757cacdfe004e2777641fcc82b99b7608b6b5a696880cbedb4049d50b3",
+          "scalar_rows": 192,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.20599355220794677,
+            "grad_norm": 14.217632064819336,
+            "loss": 1.5193854117393493,
+            "det_loss": 1.5193854117393493,
+            "time": 1.0848809051513673,
+            "epoch": 180,
+            "iter": 17234,
+            "memory": 13966,
+            "step": 17234
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_3/training/20261028_050157/20261028_050157.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/28 10:28:23 - mmengine - INFO - Epoch(train) [180][50/96]  lr: 0.0000e+00  eta: 0:00:50  time: 1.0849  data_time: 0.2060  memory: 13966  grad_norm: 14.2176  loss: 1.5194  det_loss: 1.5194",
+          "scalar_age_seconds": 74495.6
+        },
+        {
+          "stage": 4,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_4/training/20261028_103038/vis_data/scalars.json",
+          "scalar_sha256": "a124994301dae1ffa661a5f4722cdbb1847810c596f71644b5f5b996246a051d",
+          "scalar_rows": 192,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.19881002426147462,
+            "grad_norm": 15.686606311798096,
+            "loss": 1.1806492567062379,
+            "det_loss": 1.1806492567062379,
+            "time": 1.0833289623260498,
+            "epoch": 180,
+            "iter": 17055,
+            "memory": 13709,
+            "step": 17055
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_4/training/20261028_103038/20261028_103038.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/28 15:52:29 - mmengine - INFO - Epoch(train) [180][50/95]  lr: 0.0000e+00  eta: 0:00:48  time: 1.0833  data_time: 0.1988  memory: 13709  grad_norm: 15.6866  loss: 1.1806  det_loss: 1.1806",
+          "scalar_age_seconds": 55051.4
+        },
+        {
+          "stage": 5,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_5/training/20261028_155458/vis_data/scalars.json",
+          "scalar_sha256": "3bd370bdaaa38bcac9d8fa521c8f315905318b19e83894a357f87a696e1bd056",
+          "scalar_rows": 192,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.18870072364807128,
+            "grad_norm": 15.194768257141114,
+            "loss": 1.1894934356212616,
+            "det_loss": 1.1894934356212616,
+            "time": 0.9981510257720947,
+            "epoch": 180,
+            "iter": 7560,
+            "memory": 13073,
+            "step": 7560
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_ft_shared_base_seed201/stage_5/training/20261028_155458/20261028_155458.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/28 18:14:43 - mmengine - INFO - Epoch(train) [180][42/42]  lr: 0.0000e+00  eta: 0:00:00  time: 0.9982  data_time: 0.1887  memory: 13073  grad_norm: 15.1948  loss: 1.1895  det_loss: 1.1895",
+          "scalar_age_seconds": 46562.4
+        }
+      ]
+    },
+    {
+      "label": "scannet_s5_pseudo_preparation",
+      "gpu": 0,
+      "queue_state": "running",
+      "supervisor_command": "/usr/bin/python3 /data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/run_class_queue.py 69dc9e613afa7e7a4c9dc171a6350fe3bcda10e11e9fb13dc63737eff93eee07 ",
+      "completed": [],
+      "state_source": "week7_runs/scannet_s5_pseudo_preparation/class_queue_status.json",
+      "work_dir": "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201",
+      "planned_stage_epochs": [
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "stages": [
+        {
+          "stage": 2,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_2/training/20261028_183309/vis_data/scalars.json",
+          "scalar_sha256": "c9b87e67eab11406b9fe5585d9c2d70019e7d8dec27b4dc6f1c3f0c28d777219",
+          "scalar_rows": 372,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.20723382472991944,
+            "grad_norm": 7.303878240585327,
+            "loss": 2.8331473779678347,
+            "det_loss": 2.8331473779678347,
+            "time": 1.1140888214111329,
+            "epoch": 180,
+            "iter": 19969,
+            "memory": 13548,
+            "step": 19969
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_2/training/20261028_183309/20261028_183309.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/29 00:57:07 - mmengine - INFO - Epoch(train) [180][100/111]  lr: 0.0000e+00  eta: 0:00:12  time: 1.1141  data_time: 0.2072  memory: 13548  grad_norm: 7.3039  loss: 2.8331  det_loss: 2.8331",
+          "scalar_age_seconds": 22408.8
+        },
+        {
+          "stage": 3,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_3/training/20261029_010130/vis_data/scalars.json",
+          "scalar_sha256": "d84535725b8881c663d22182b6f232fd7025ea2939d1b1512236ca463c770929",
+          "scalar_rows": 192,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0,
+            "data_time": 0.20278719425201416,
+            "grad_norm": 6.979369640350342,
+            "loss": 2.8352942943572996,
+            "det_loss": 2.8352942943572996,
+            "time": 1.0719010972976684,
+            "epoch": 180,
+            "iter": 17234,
+            "memory": 13966,
+            "step": 17234
+          },
+          "logged_validation_count": 12,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_3/training/20261029_010130/20261029_010130.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/29 06:26:48 - mmengine - INFO - Epoch(train) [180][50/96]  lr: 0.0000e+00  eta: 0:00:49  time: 1.0719  data_time: 0.2028  memory: 13966  grad_norm: 6.9794  loss: 2.8353  det_loss: 2.8353",
+          "scalar_age_seconds": 2587.5
+        },
+        {
+          "stage": 4,
+          "scalar_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_4/training/20261029_063153/vis_data/scalars.json",
+          "scalar_sha256": "d4a14c8bc9622ce93ddc27d3450f9e4f17278b26ee3466dcce533062e9a08f33",
+          "scalar_rows": 23,
+          "invalid_json_lines": [],
+          "partial_final_line": false,
+          "nonfinite_fields": [],
+          "latest_training": {
+            "lr": 0.0001787531262650082,
+            "data_time": 0.2000467586517334,
+            "grad_norm": 9.334545221328735,
+            "loss": 4.257364482879638,
+            "det_loss": 4.257364482879638,
+            "time": 1.0737411451339722,
+            "epoch": 22,
+            "iter": 2045,
+            "memory": 15294,
+            "step": 2045
+          },
+          "logged_validation_count": 1,
+          "validation_log_source": "week7_runs/unidet3d_scannet35_s5_pseudo_shared_base_seed201/stage_4/training/20261029_063153/20261029_063153.log",
+          "validation_nonfinite_fields": [],
+          "log_error_matches": [],
+          "latest_training_log": "2026/10/29 07:10:58 - mmengine - INFO - Epoch(train)  [22][50/95]  lr: 1.7875e-04  eta: 4:37:09  time: 1.0737  data_time: 0.2000  memory: 15294  grad_norm: 9.3345  loss: 4.2574  det_loss: 4.2574",
+          "scalar_age_seconds": 58.0
+        }
+      ]
+    }
+  ],
+  "followups": {
+    "tr3d_admission": {
+      "pid": 1806605,
+      "status": "complete",
+      "updated_at": "2026-10-28T18:28:14.328825+08:00",
+      "entries": [
+        {
+          "table": "1A",
+          "backbone": "TR3D",
+          "method": "LDMR",
+          "result": "Reproduced",
+          "column": "SUN 3-stg",
+          "value": 27.967697381973267,
+          "kind": "sealed TR3D S3 training and final evaluation",
+          "source": "week7_runs/tr3d_s3_admission/result.json"
+        },
+        {
+          "table": "1B",
+          "backbone": "TR3D",
+          "method": "LDMR",
+          "result": "Reproduced",
+          "column": "SUN 3-stg",
+          "value": 17.295880615711212,
+          "kind": "sealed TR3D S3 training and final evaluation",
+          "source": "week7_runs/tr3d_s3_admission/result.json"
+        }
+      ],
+      "receipt_sha256": "3b1752f74b3c4099cd9e362d1e267e8dc5f00271403a4e54a5c92b48e8829b63"
+    },
+    "ft_boundaries": {
+      "status": "all_four_boundaries_audited",
+      "pid": 1806738,
+      "checked_at": "2026-10-28T15:57:30.794345+08:00",
+      "passed": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "auditor_sha256": "c37f63e084fecc1e99950b03a37df8497e76e2149ff770bb5de925d3b3efffd0"
+    },
+    "pseudo_boundaries": {
+      "status": "waiting_for_seal_and_load",
+      "pid": 2043306,
+      "checked_at": "2026-10-29T07:11:34.426815+08:00",
+      "completed_stage": 4,
+      "passed": [
+        1,
+        2,
+        3
+      ],
+      "auditor_sha256": "b3183b2d23004f18b33745a5fdc60ef09c87cc734f7e6f2fbab44231c08a1434"
+    },
+    "matched_s5_analysis_original": {
+      "pid": 1807125,
+      "status": "failed",
+      "donor_metric_sha256": "dbba750188ebbba00c3538070cb51d64a0ad39147b5edc25c7826c3608994cf0",
+      "verified_donor_stages": 5,
+      "real_data_self_comparison": "passed",
+      "updated_at": "2026-10-28T18:19:36.166703+08:00",
+      "error": "ValueError: class order mismatch"
+    },
+    "matched_s5_analysis_v2": {
+      "pid": 2031004,
+      "status": "complete",
+      "donor_metric_sha256": "dbba750188ebbba00c3538070cb51d64a0ad39147b5edc25c7826c3608994cf0",
+      "verified_donor_stages": 5,
+      "real_data_self_comparison": "passed",
+      "updated_at": "2026-10-28T22:43:55.355448+08:00",
+      "shared_base_sha256": "030f2bfbfe1642bfbe20626271fec5c46619324facc3a327a50fd6cb5a81d19b",
+      "ft_receipt_sha256": "daf965ba8a3b759f1ac877588a96e2f757c6d032ca27f401b6e58286bf956f2d",
+      "final_stage": [
+        {
+          "stage": 5,
+          "classes": 35,
+          "threshold": "0.25",
+          "LDMR_AP_percent": 38.815730810165405,
+          "FT_AP_percent": 6.7842338839545855,
+          "FT_minus_LDMR_pp": -32.03149692621082
+        },
+        {
+          "stage": 5,
+          "classes": 35,
+          "threshold": "0.50",
+          "LDMR_AP_percent": 24.941082298755646,
+          "FT_AP_percent": 5.23732890690943,
+          "FT_minus_LDMR_pp": -19.703753391846217
+        }
+      ],
+      "limitation": "Single seed201, identical inherited base and matched stage exposure. Branch source revisions differ and the LDMR treatment bundles pseudo labels, replay and reviewing. Descriptive differences do not isolate mechanisms. No new detector evaluation."
+    },
+    "sun_posttraining_recovery": {
+      "pid": 2030908,
+      "status": "complete_pending_continuation",
+      "commands": [
+        {
+          "label": "preflight",
+          "argv": [
+            "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/preflight.py"
+          ],
+          "pid": 2030913,
+          "returncode": 0
+        },
+        {
+          "label": "collect_ld",
+          "argv": [
+            "/home/ryan/.venvs/ldmr-unidet3d/bin/python",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/source/adapters/tools/collect_ld.py",
+            "--config",
+            "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/resolved_stage.py",
+            "--train-info",
+            "/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/train.pkl",
+            "--upstream-root",
+            "/data3/ryan/ldmr_exploration/week6_runs/upstream_20261020",
+            "--output",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/ld_collection",
+            "--seed",
+            "201",
+            "--q-metric",
+            "recall",
+            "--iou-thr",
+            "0.5",
+            "--checkpoint",
+            "0=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_0.pth",
+            "--checkpoint",
+            "15=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_15.pth",
+            "--checkpoint",
+            "30=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_30.pth",
+            "--checkpoint",
+            "45=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_45.pth",
+            "--checkpoint",
+            "60=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_60.pth",
+            "--checkpoint",
+            "75=/data3/ryan/ldmr_exploration/week7_runs/unidet3d_sun40_s5_ldmr_original_schedule_seed201/stage_1/training/ld_checkpoints/epoch_75.pth"
+          ],
+          "pid": 2031128,
+          "returncode": 0
+        },
+        {
+          "label": "export_bank",
+          "argv": [
+            "/home/ryan/.venvs/ldmr-venv/bin/python",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/source/adapters/tools/export_memory.py",
+            "--input",
+            "/data3/ryan/ldmr_exploration/week6_runs/sunrgbd_host_20261022/sunrgbd40_s5_freqorder/train.pkl",
+            "--output-dir",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/bank",
+            "--seed",
+            "201",
+            "--scene-budget",
+            "528",
+            "--objects-per-class",
+            "20",
+            "--max-objects",
+            "1000",
+            "--min-points",
+            "5",
+            "--object-selector",
+            "random",
+            "--object-policy",
+            "ldmr_weighted",
+            "--stage",
+            "1",
+            "--stage-setting",
+            "sunrgbd40_s5_freqorder",
+            "--memory-mode",
+            "scene",
+            "--ld-collection",
+            "/data3/ryan/ldmr_exploration/week7_runs/sun_ld_recovery_20261028/ld_collection"
+          ],
+          "pid": 2040164,
+          "returncode": 0
+        }
+      ],
+      "scope": "Post-training LD and bank recovery; no optimizer steps or final admission",
+      "updated_at": "2026-10-28T23:42:32.899763+08:00"
+    },
+    "three_method_comparison_v2": {
+      "pid": 2030993,
+      "status": "waiting_for_pseudo_admission"
+    },
+    "corrected_sun_boundaries_original": {
+      "status": "blocked_missing_boundary",
+      "pid": 1812936,
+      "checked_at": "2026-10-28T15:33:22.994501+08:00",
+      "completed_stage": 1,
+      "queue_status": "failed",
+      "passed": []
+    },
+    "recovered_sun_boundaries": {
+      "status": "blocked_missing_boundary",
+      "pid": 2039933,
+      "checked_at": "2026-10-29T01:50:59.667762+08:00",
+      "completed_stage": 2,
+      "queue_status": "failed",
+      "passed": [
+        1
+      ]
+    },
+    "interim_cohorts": {
+      "status": "complete",
+      "pid": 1901664,
+      "checked_at": "2026-10-28T15:58:07.224362+08:00",
+      "stages": [
+        3,
+        4
+      ],
+      "source_sha256": {
+        "/data3/ryan/ldmr_exploration/week7_runs/watch_interim_cohorts.py": "61d445c8112a844a2ffda264849f2101f1ec9241488e1813102c4ef3d433d346",
+        "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json": "dbba750188ebbba00c3538070cb51d64a0ad39147b5edc25c7826c3608994cf0",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/tools/audit_metrics.py": "d50e24d6da92774863c851f9483ee0ea94b3c6cb65d5e5b7bcd4d5892f25ccb6",
+        "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_ft_shared_base/source/adapters/ldmr_unidet3d/sequence.py": "0e7156bac02a807c5e5e38e89239e1b45b1a5bb91f7a9f4126c368307d7f827f"
+      }
+    }
+  },
+  "limitation": "Logged finite scalars and live processes do not prove training correctness or final accuracy. GPU utilization is instantaneous."
+}

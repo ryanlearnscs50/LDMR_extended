@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-10-30T15:53:31.990255+08:00",
+  "files": {
+    "scannet_s5_pseudo_result.json": {
+      "source": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/unidet3d_scannet35_s5_pseudo_shared_base_seed201_result.json",
+      "sha256": "0ed473725f32d16db7a1185e2a2688bdf39ec32f5dd4fb7d875b9a64e441a167"
+    },
+    "pseudo_queue.json": {
+      "source": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s5_pseudo_preparation/class_queue_status.json",
+      "sha256": "fe704512f06a743fb01db33cf721dd59f2f68e804b01d673a9d5b293acb78ad6"
+    },
+    "comparison.json": {
+      "source": "/data3/ryan/ldmr_exploration/week7_runs/three_method_comparison_v2/comparison.json",
+      "sha256": "bfc7160ed8e03749289bd2b7ab92c9fa89f6c4f688119af7ac73f4892e62e75e"
+    },
+    "comparison_status.json": {
+      "source": "/data3/ryan/ldmr_exploration/week7_runs/comparison_recovery_20261028/status.json",
+      "sha256": "f2438ab033331c1394115b30b729092e8453dbf433ab098bbb2419eba433999f"
+    },
+    "three_method_cohorts.csv": {
+      "source": "/data3/ryan/ldmr_exploration/week7_runs/three_method_comparison_v2/three_method_cohorts.csv",
+      "sha256": "5bc87413268fb255df9ad13902d122d5e9b326d4867a7c447c485638c0e55bf3"
+    }
+  }
+}

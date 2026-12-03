@@ -1,0 +1,1305 @@
+{
+  "legacy_tests": {
+    "passed": 377,
+    "warnings": 16,
+    "seconds": 40.93,
+    "log": "week5_audit/anomaly_investigation/legacy_tests.log"
+  },
+  "host_tests": {
+    "passed": 18,
+    "warnings": 219,
+    "seconds": 93.45,
+    "skipped": 0,
+    "log": "week5_audit/anomaly_investigation/host_tests_final.log"
+  },
+  "source_sha256": {
+    "repo/adapters/ldmr_unidet3d/host.py": "9b0f2165d13e853c2bc3cdfa103050201a0ceab95e56cd09f0f6205e140b816a",
+    "repo/adapters/tests/test_host_runtime.py": "c2518a11aa8063dab7e586a2898d05861ba048b5d7733b0107e620f8ab6044d7",
+    "repo/tools/incremental_scene/pseudo_pipeline.py": "fb1e5a18150eb1c66bb8c40ceb50e2a126f8366c9920414f5c4d22b48e4b70cd",
+    "repo/tools/train_incremental_scene.py": "0df402ea60eea25b2e739984464d79246a726ce28502cb784ea71b045d3a16a0",
+    "repo/tests/test_pseudo_checkpoint_selection.py": "d1e911b2fdcf65ff0e8ea93af90eb1950e940985f7ea2867fc1d314fadb3872b"
+  },
+  "prediction_before": {
+    "scenes": 312,
+    "predictions": 90009,
+    "nonfinite_boxes": 7,
+    "nonpositive_sizes": 7,
+    "nonfinite_scores": 0
+  },
+  "prediction_after": {
+    "scenes": 312,
+    "predictions": 90002,
+    "nonfinite_boxes": 0,
+    "nonpositive_sizes": 0,
+    "nonfinite_scores": 0
+  },
+  "prediction_map25_before": 0.0031549233294624304,
+  "prediction_map25_after": 0.003154926436088447,
+  "sun_divergence": {
+    "historical_run": "/data3/ryan/ldmr_exploration/incremental_logs/week3_dose25_s201_sunrgbd40_s5_freqorder_20260923_230836",
+    "current_run": "/data3/ryan/ldmr_exploration/week5_audit/training_validation/object_dose25_s5_seed201_sunrgbd40_s5_freqorder_20261013_112650",
+    "stages": [
+      {
+        "stage": 2,
+        "old_map25": 0.39847,
+        "new_map25": 0.3948,
+        "pseudo_sha256": [
+          "63215132af47fe51544d45d9fbdf489a892adff437713f5bd7a98396b4cc3df3",
+          "ee0bc78a194584b67b0cccd51622f7aeb01265bf725edd8408db2f07933f902d"
+        ],
+        "old_scenes": 1277,
+        "new_scenes": 1277,
+        "old_detections": 3585,
+        "new_detections": 3584,
+        "count_differences": [
+          {
+            "scene": "8218",
+            "old": 3,
+            "new": 2,
+            "old_scores": [
+              0.7050396800041199,
+              0.641620397567749,
+              0.5000127553939819
+            ],
+            "new_scores": [
+              0.7051273584365845,
+              0.6411043405532837
+            ]
+          }
+        ],
+        "aligned_box_delta_median": 0.0003262758255004883,
+        "aligned_box_delta_max": 3.9885201454162598,
+        "aligned_score_delta_median": 0.00018846988677978516,
+        "aligned_score_delta_max": 0.009247243404388428,
+        "teacher_paths": [
+          "/data3/ryan/ldmr_exploration/checkpoints/sunrgbd_5stage/stage_01.pth",
+          "/data3/ryan/ldmr_exploration/checkpoints/sunrgbd_5stage/stage_01.pth"
+        ],
+        "count_changed_scenes": 1,
+        "label_or_order_changed_scenes": 7,
+        "differing_scene_key_count": 0
+      },
+      {
+        "stage": 3,
+        "old_map25": 0.33118,
+        "new_map25": 0.32958,
+        "pseudo_sha256": [
+          "56465afb1bf60603c271657747fb7f878a36c8c73eeb53a7eebabfc112f91078",
+          "83a4d8cc6876da51fe585db058f624e2b5e754af715d6f1512ef53f893d8da84"
+        ],
+        "old_scenes": 852,
+        "new_scenes": 851,
+        "old_detections": 2641,
+        "new_detections": 2619,
+        "aligned_box_delta_median": 0.14450380206108093,
+        "aligned_box_delta_max": 3.697842836380005,
+        "aligned_score_delta_median": 0.05246526002883911,
+        "aligned_score_delta_max": 0.23186445236206055,
+        "teacher_paths": [
+          "/data3/ryan/ldmr_exploration/incremental_logs/week3_dose25_s201_sunrgbd40_s5_freqorder_20260923_230836/checkpoints/stage_2/latest.pth",
+          "/data3/ryan/ldmr_exploration/week5_audit/training_validation/object_dose25_s5_seed201_sunrgbd40_s5_freqorder_20261013_112650/checkpoints/stage_2/latest.pth"
+        ],
+        "count_changed_scenes": 269,
+        "label_or_order_changed_scenes": 138,
+        "differing_scene_key_count": 61
+      },
+      {
+        "stage": 4,
+        "old_map25": 0.29761,
+        "new_map25": 0.30334,
+        "pseudo_sha256": [
+          "650f31f17429a0a2eeece5fffd2082239b2bea15f62f6d1d926fa735a39cb12c",
+          "9124e931627ea89d5590bd76dbfe643440a3c04babcec13c4e9c075e104fa65e"
+        ],
+        "old_scenes": 764,
+        "new_scenes": 755,
+        "old_detections": 2241,
+        "new_detections": 2141,
+        "aligned_box_delta_median": 0.21355216205120087,
+        "aligned_box_delta_max": 3.2133564949035645,
+        "aligned_score_delta_median": 0.06978771090507507,
+        "aligned_score_delta_max": 0.3607005476951599,
+        "teacher_paths": [
+          "/data3/ryan/ldmr_exploration/incremental_logs/week3_dose25_s201_sunrgbd40_s5_freqorder_20260923_230836/checkpoints/stage_3/latest.pth",
+          "/data3/ryan/ldmr_exploration/week5_audit/training_validation/object_dose25_s5_seed201_sunrgbd40_s5_freqorder_20261013_112650/checkpoints/stage_3/latest.pth"
+        ],
+        "count_changed_scenes": 299,
+        "label_or_order_changed_scenes": 101,
+        "differing_scene_key_count": 111
+      },
+      {
+        "stage": 5,
+        "old_map25": 0.24612,
+        "new_map25": 0.23102,
+        "pseudo_sha256": [
+          "28eb4a01600404d8f8829a20047e51f803e345cfc4b00d67243b26f52bd1adb5",
+          "baf1f7ee6f9afdbb2796c657aafd766dd1cc60b11b12c4134ea25aee98468007"
+        ],
+        "old_scenes": 475,
+        "new_scenes": 473,
+        "old_detections": 1230,
+        "new_detections": 1234,
+        "aligned_box_delta_median": 0.1484699845314026,
+        "aligned_box_delta_max": 3.0523576736450195,
+        "aligned_score_delta_median": 0.0736340582370758,
+        "aligned_score_delta_max": 0.34567171335220337,
+        "teacher_paths": [
+          "/data3/ryan/ldmr_exploration/incremental_logs/week3_dose25_s201_sunrgbd40_s5_freqorder_20260923_230836/checkpoints/stage_4/epoch_1.pth",
+          "/data3/ryan/ldmr_exploration/week5_audit/training_validation/object_dose25_s5_seed201_sunrgbd40_s5_freqorder_20261013_112650/checkpoints/stage_4/epoch_1.pth"
+        ],
+        "count_changed_scenes": 198,
+        "label_or_order_changed_scenes": 60,
+        "differing_scene_key_count": 80
+      }
+    ],
+    "conclusion": "First observed divergence precedes training in stage-2 pseudo labels. Both use the same released checkpoint; metadata seed controls scene subsampling only. This is not a controlled attribution of the final accuracy gap. Historical source is incomplete."
+  },
+  "sun_inference_probe": {
+    "scene": "data/sunrgbd/points/008218.bin",
+    "fixed_input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+    "rows": [
+      {
+        "mode": "identical_input",
+        "trial": 0,
+        "input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+        "detections_at_conf50": 3,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "identical_input",
+        "trial": 1,
+        "input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+        "detections_at_conf50": 3,
+        "same_label_layout": true,
+        "exact_arrays": false,
+        "max_box_delta": 5.208990097045898,
+        "max_score_delta": 0.0007251054048538208
+      },
+      {
+        "mode": "identical_input",
+        "trial": 2,
+        "input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+        "detections_at_conf50": 3,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "identical_input",
+        "trial": 3,
+        "input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+        "detections_at_conf50": 3,
+        "same_label_layout": true,
+        "exact_arrays": false,
+        "max_box_delta": 6.266746997833252,
+        "max_score_delta": 0.0007393211126327515
+      },
+      {
+        "mode": "identical_input",
+        "trial": 4,
+        "input_sha256": "05f2b2805b80d6b96c4271a3597a9e8180f4cbaa434c95f355fec8e0dfb4e7dc",
+        "detections_at_conf50": 3,
+        "same_label_layout": true,
+        "exact_arrays": false,
+        "max_box_delta": 4.686954975128174,
+        "max_score_delta": 0.0011113733053207397
+      },
+      {
+        "mode": "resampled_input",
+        "trial": 0,
+        "input_sha256": "a62c930a952322e94e0f7ead6986ca84806aea61cd0cbe3c1a2839d998638b1d",
+        "detections_at_conf50": 3,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "resampled_input",
+        "trial": 1,
+        "input_sha256": "ab0cd103cac12f3f6ff56022a8e5f8e65ca3ea69a48b751e1e421866f8c39e17",
+        "detections_at_conf50": 2,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "resampled_input",
+        "trial": 2,
+        "input_sha256": "0950b2e021513d73bed6b1bd4ca154f47da8f14b2853f20bdea7825880a8c93d",
+        "detections_at_conf50": 2,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "resampled_input",
+        "trial": 3,
+        "input_sha256": "23da3960060f40c635d9b56a353463b374e475b2ea177a876f624fd949cd58bf",
+        "detections_at_conf50": 2,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      },
+      {
+        "mode": "resampled_input",
+        "trial": 4,
+        "input_sha256": "34679cb406ee6a276f1a7d59d7b8363e3c1f466b85a835ba7b5cd289ffab8e6e",
+        "detections_at_conf50": 2,
+        "same_label_layout": false,
+        "exact_arrays": false,
+        "max_box_delta": null,
+        "max_score_delta": null
+      }
+    ],
+    "scope": "One real scene and released stage1 checkpoint; not final training-gap attribution"
+  },
+  "host_accuracy": {
+    "cohort_metrics": [
+      {
+        "stage": 1,
+        "map25": 0.07617602497339249,
+        "cohorts": [
+          {
+            "cohort": 1,
+            "map25": 0.07617602763431412
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "map25": 0.022075757384300232,
+        "cohorts": [
+          {
+            "cohort": 1,
+            "map25": 0.01564498765427353
+          },
+          {
+            "cohort": 2,
+            "map25": 0.028506529284641147
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "map25": 0.006156088811015555,
+        "cohorts": [
+          {
+            "cohort": 1,
+            "map25": 0.0015638881710141764
+          },
+          {
+            "cohort": 2,
+            "map25": 0.0012893415405414999
+          },
+          {
+            "cohort": 3,
+            "map25": 0.015615036721490989
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "map25": 0.012165097439459973,
+        "cohorts": [
+          {
+            "cohort": 1,
+            "map25": 0.0005702873854066379
+          },
+          {
+            "cohort": 2,
+            "map25": 0.0009012486386512007
+          },
+          {
+            "cohort": 3,
+            "map25": 0.0012221444132072584
+          },
+          {
+            "cohort": 4,
+            "map25": 0.0459667093205748
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "map25": 0.0031549233294624304,
+        "cohorts": [
+          {
+            "cohort": 1,
+            "map25": 5.05295507277229e-06
+          },
+          {
+            "cohort": 2,
+            "map25": 0.0002451878078448187
+          },
+          {
+            "cohort": 3,
+            "map25": 0.0
+          },
+          {
+            "cohort": 4,
+            "map25": 0.014115449955819972
+          },
+          {
+            "cohort": 5,
+            "map25": 0.0014089259285745876
+          }
+        ]
+      }
+    ],
+    "schedule": {
+      "run_epochs_per_stage": 1,
+      "run_batch_size": 1,
+      "run_initialization": "random",
+      "upstream_epochs": 1024,
+      "upstream_batch_size": 8,
+      "upstream_load_from": "work_dirs/tmp/oneformer3d_1xb4_scannet.pth"
+    },
+    "conclusion": "Later stages lose most earlier-cohort AP. The one-epoch execution schedule is radically shorter and uses a different initialization than the upstream accuracy schedule. Geometry audit and finite prediction repair do not establish a single causal explanation or accuracy parity."
+  },
+  "limitations": [
+    "Final SUN training gap not causally attributed.",
+    "Full host detector quality and method ranking not verified.",
+    "Existing original LDMR and queued host runs still pending.",
+    "Full host pseudo/LD/reviewing, within-stage resume and distributed validation remain outside verified baseline."
+  ],
+  "geometry": {
+    "scenes": 1513,
+    "objects": 27886,
+    "all_bijective_class_box_matches": true,
+    "maximum_coordinate_error": 7.079328634418403e-07,
+    "without_superpoint": 0,
+    "degenerate_boxes": 0,
+    "evidence": "week5_audit/anomaly_investigation/full_target_geometry_audit_v2.json"
+  },
+  "artifact_sha256": {
+    "week5_audit/anomaly_investigation/host_before/metrics.json": "85503601fd6e3299c0c3ed81cb791f0142dd4407cdad3c2a2a264ed007232226",
+    "week5_audit/anomaly_investigation/host_after/metrics.json": "76ebd9d878162dd5bfd2349b912c08da77011c5e5febcdbcba628d04a174439a",
+    "week5_audit/anomaly_investigation/full_target_geometry_audit_v2.json": "bde8b5dfa72242349c8024c4c482924675168a640f10ade3b1d2a5abf2556275",
+    "week5_audit/anomaly_investigation/sun_divergence.json": "b6155d645dedc4f7002ee8f9f0fc5495e781e6c15d3f37abd3e96d08142a5b2f",
+    "week5_audit/anomaly_investigation/sun_inference_repeatability.json": "304ebab0e6fbb4ca23cd2412c1fbeef29877e4a790a48e9ee7e262b4f1367f19",
+    "week5_audit/anomaly_investigation/legacy_tests.log": "dc08edb3b97fdb10ba06bdad341b1a4ef590a63dedec2633758bef880a3ddae1",
+    "week5_audit/anomaly_investigation/host_tests_final.log": "02c2fc60b3f4fdaa3b1ebfed60ce70f765934bc88f7ed97d06bd9747931bc4eb",
+    "week5_audit/anomaly_investigation/trim_regression_before.log": "f9015b8760c009ddf9b640e923cf134af37a30c7f67561a6637398eda93b0485",
+    "week5_audit/anomaly_investigation/historical_sun_reevaluation.json": "15f44488379fd6da60529e755d679ef93b334544cb476f767f41ed2482aef656",
+    "week5_audit/anomaly_investigation/sparse_quantization_repeatability.json": "b7ad142d4825659bf01bc1f5a545172aeab0a3352df31c4b442cfec3655a85e5",
+    "week5_audit/anomaly_investigation/sparse_quantization_seeded_repeatability.json": "cfd430870cd695b47df356803b4a0d76c40d8e31651e8de0d5b7fc71bfb7e360",
+    "week5_audit/anomaly_investigation/frozen_source_recheck.json": "16eacbff83ff759d6de4e79ee7e080720ccc2b581ec379927602125b9554db0a"
+  },
+  "historical_sun_reevaluation": {
+    "seed": 0,
+    "stage": 5,
+    "scene_count": 5050,
+    "checkpoint": {
+      "path": "/data3/ryan/ldmr_exploration/incremental_logs/week3_dose25_s201_sunrgbd40_s5_freqorder_20260923_230836/checkpoints/stage_5/epoch_1.pth",
+      "sha256": "480331b323b7569f5f00d6575c4fba99bbe9b1e252b9f395f6111f8aeb0c8ffc"
+    },
+    "annotations": [
+      {
+        "path": "/data3/ryan/ldmr_exploration/meta_data/sunrgbd/sunrgbd_infos_val_40class.pkl",
+        "sha256": "06919395eb2a90c781bfb87258e12e44fa128bd581f9bcf9e983481e76ce309e"
+      }
+    ],
+    "map25": 0.24579858779907227,
+    "map50": 0.1388862133026123,
+    "historical_map25": 0.24612,
+    "delta_percentage_points": -0.03214122009277398
+  },
+  "sparse_quantization_probe": {
+    "source": "/data3/ryan/ldmr_exploration/repo/data/sunrgbd/points/008218.bin",
+    "input_sha256": "07787e1a88bb850b84ff016696c2963efd9c6c59a11d595436758036343998cf",
+    "quantization_mode": "MinkowskiEngine SparseTensor default RANDOM_SUBSAMPLE",
+    "rows": [
+      {
+        "trial": 0,
+        "voxels": 41827,
+        "changed_feature_rows": 0,
+        "max_feature_delta": 0.0,
+        "sorted_feature_sha256": "81d7da8302e74deccdd5523edce5c0f4cbf76fb1b5c4286f5539c9b233426096"
+      },
+      {
+        "trial": 1,
+        "voxels": 41827,
+        "changed_feature_rows": 712,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "b8f0e2fd7eed9adeebf2237993379737f1d1c14a3fef1f4d20ad2af992eb2efe"
+      },
+      {
+        "trial": 2,
+        "voxels": 41827,
+        "changed_feature_rows": 702,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "1540d0b0d6cc0eb8dbe602f09a32ca9b41f5fbc6fb36dcf460482938385aba2c"
+      },
+      {
+        "trial": 3,
+        "voxels": 41827,
+        "changed_feature_rows": 707,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "ceee9ad9f3e4abb16ae3eb499d07d2ef8eecd09288ce743d0aac47fef1e4e032"
+      },
+      {
+        "trial": 4,
+        "voxels": 41827,
+        "changed_feature_rows": 699,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "a6832f5f4f2afa1c06ee2b62874327ad4303d3046bcb8a24ff84651193f93f19"
+      },
+      {
+        "trial": 5,
+        "voxels": 41827,
+        "changed_feature_rows": 657,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "cd8918e8092267be93f5f20917967c572d4b6b66c3faee0c80f3f561ade97a10"
+      },
+      {
+        "trial": 6,
+        "voxels": 41827,
+        "changed_feature_rows": 698,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "74ddd51139e29af5c2efb58de3064d57f9f717bc653d6a7546d06a4a9f696f3c"
+      },
+      {
+        "trial": 7,
+        "voxels": 41827,
+        "changed_feature_rows": 672,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "00cf1a6defff8b71416521247577cb6b7e30459de58108b8cb0b0b3cfde3ad0c"
+      },
+      {
+        "trial": 8,
+        "voxels": 41827,
+        "changed_feature_rows": 732,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "11f73b07a81ad737fdbe133e194413568c6ec4b0d00bd8dea63d77ce5fade51d"
+      },
+      {
+        "trial": 9,
+        "voxels": 41827,
+        "changed_feature_rows": 696,
+        "max_feature_delta": 0.545098066329956,
+        "sorted_feature_sha256": "59dbb09225e957acd5e94ac9d80db94b3e74a486cdd37dbe9a513e12003552d1"
+      }
+    ],
+    "scope": "Voxel feature selection only; fixed raw XYZRGB, no model or point resampling"
+  },
+  "sparse_quantization_seeded_probe": {
+    "source": "/data3/ryan/ldmr_exploration/repo/data/sunrgbd/points/008218.bin",
+    "input_sha256": "07787e1a88bb850b84ff016696c2963efd9c6c59a11d595436758036343998cf",
+    "quantization_mode": "MinkowskiEngine SparseTensor default RANDOM_SUBSAMPLE",
+    "seed_reset_before_each_trial": 201,
+    "rows": [
+      {
+        "trial": 0,
+        "voxels": 41827,
+        "changed_feature_rows": 0,
+        "max_feature_delta": 0.0,
+        "sorted_feature_sha256": "911eb586f20ecab90da939a1901658b4131ed9490917ba510983441f03f9cd07"
+      },
+      {
+        "trial": 1,
+        "voxels": 41827,
+        "changed_feature_rows": 664,
+        "max_feature_delta": 0.40392157435417175,
+        "sorted_feature_sha256": "d7fae9e10643f61acb44508f615e2a1701bcdc6939ec4bdea435c550387e9685"
+      },
+      {
+        "trial": 2,
+        "voxels": 41827,
+        "changed_feature_rows": 700,
+        "max_feature_delta": 0.32549020648002625,
+        "sorted_feature_sha256": "c1213fa2eea53a03dc48555b83772ddbeaa0cd86fd50007e244400d1c484ff52"
+      },
+      {
+        "trial": 3,
+        "voxels": 41827,
+        "changed_feature_rows": 689,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "6291dff3272da4e58e135490a78ae0fd19ac050f95253b43141eca5847dcd5c4"
+      },
+      {
+        "trial": 4,
+        "voxels": 41827,
+        "changed_feature_rows": 706,
+        "max_feature_delta": 0.40392157435417175,
+        "sorted_feature_sha256": "55eb923ded725f72d2a6668e76499322f54cbd6a8b111be3c700612447c2cc4a"
+      },
+      {
+        "trial": 5,
+        "voxels": 41827,
+        "changed_feature_rows": 665,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "4e9fbe46f1428392a39ee5ff8dfbf8b2e9c2d915251f51b7421f3231db3fa361"
+      },
+      {
+        "trial": 6,
+        "voxels": 41827,
+        "changed_feature_rows": 687,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "ac7dead159adf4ebe2d18ce0fd3178e4b2fa740dedcb7b9836fc65eb8b113b07"
+      },
+      {
+        "trial": 7,
+        "voxels": 41827,
+        "changed_feature_rows": 715,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "4c7ac4056273c15d95163b9be2466564f7be3b3b4f7313d6223321d054fd3976"
+      },
+      {
+        "trial": 8,
+        "voxels": 41827,
+        "changed_feature_rows": 700,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "a6cfb04e44a777344257ca669901e428cec3528aad53eb08a085ecf0cc1aeed1"
+      },
+      {
+        "trial": 9,
+        "voxels": 41827,
+        "changed_feature_rows": 648,
+        "max_feature_delta": 0.3803921937942505,
+        "sorted_feature_sha256": "4108f1d0f2a8a9344a7d42ca4ad6e56eb2fd4db4e78883853fa2435afe9e4c3e"
+      }
+    ],
+    "scope": "Voxel feature selection only; fixed raw XYZRGB, no model or point resampling"
+  },
+  "frozen_sources": {
+    "validation_source_20261013": {
+      "verified_files": 679,
+      "mismatches": []
+    },
+    "full_host_source_20261013": {
+      "verified_files": 678,
+      "mismatches": []
+    }
+  },
+  "validity_followup": {
+    "verified_at": "2026-10-13T08:48:16.663458+00:00",
+    "scope": "Existing implementation validation and repairs; no new experiment sequence",
+    "legacy_tests": {
+      "passed": 377,
+      "warnings": 16,
+      "seconds": 42.47,
+      "log": "week5_audit/validity_followup/verification_legacy_tests.log"
+    },
+    "config_followup": {
+      "passed": 24,
+      "seconds": 0.65,
+      "log": "week5_audit/validity_followup/verification_config_tests.log"
+    },
+    "host_tests": {
+      "passed": 35,
+      "warnings": 219,
+      "seconds": 89.04,
+      "skipped": 0,
+      "log": "week5_audit/validity_followup/verification_host_tests_final.log"
+    },
+    "repairs": [
+      "Reviewed existing bounded stable matcher and added invalid-topk/config-wiring checks.",
+      "Deep-copy host training samples to preserve masks and targets on success/failure.",
+      "Corrected host test guide to include matcher tests; reconciled stale memory and unrecorded diagnostics."
+    ],
+    "regression_history": [
+      "Two ownership regressions fail before repair.",
+      "Initial use of MMEngine clone still aliases nested fields: two failures, 33 passes.",
+      "Deepcopy fixes ownership; three CUDA test assertions initially assumed precomputed boxes that the mask-based fixture does not pack. Corrected assertions to compare all existing fields; final suite passes."
+    ],
+    "source_sha256": {
+      "repo/adapters/ldmr_unidet3d/host.py": "58a502f0125ab9a49e2206f7be310c3c48599acadcf70a817dd797daa7497ac0",
+      "repo/adapters/ldmr_unidet3d/configuration.py": "1c46b4c3f6d8f1ec2adf8219ec5c4ccfd539c6da8f22b22dd7949b013d6d3ae3",
+      "repo/adapters/tests/test_host_runtime.py": "6858b1858bd15d3d825991bb14fc5df2eb31104e28572bb23db89360eed7565d",
+      "repo/adapters/tests/test_host_matcher.py": "dda0768e71e560c724e40f21eca56a4de369a4ec736a0b7d0464ab01e408a5f0",
+      "repo/tests/test_unidet3d_data.py": "18f9d89fdf381a9ab1652034a8c29e5195830aa12af0d55f3944ef3bcbb35469"
+    },
+    "artifact_sha256": {
+      "week5_audit/validity_followup/verification_legacy_tests.log": "be7edaeb325806d9ab32d7cbf57e7df38f60998d0f75e3b0cabd10f5f05ec751",
+      "week5_audit/validity_followup/verification_config_tests.log": "08d90c9b00c26d5a20c4ffbd04e36953f3099261e2c08684b1b89c691d02ac6e",
+      "week5_audit/validity_followup/verification_host_tests_final.log": "776622c34bd60f2b8267dac8855dd4c4440038aa71c354969b0f97e5a5dce3c2",
+      "week5_audit/validity_followup/verification_host_tests.log": "63a3396c2cb38000dd4f82860eeee5a88078b0d027e0c3c8790a0f6adad0683d",
+      "week5_audit/validity_followup/verification_host_tests_v2.log": "97a53e0b82113de9e50f37be62f1f9b09e5137cdc7095003b6bea1465b05fa7d",
+      "week5_audit/validity_followup/loss_mutation_before.log": "8f13a26e62886f8455862bad859c017cf1c9acdcfdbfbea155d024b3d6c4bc2a",
+      "week5_audit/validity_followup/matcher_before.log": "ff3083b11c9d8660d4317bfa9190f2a85b8805594c2e69d21ec3c983c6112e1d",
+      "week5_audit/validity_followup/matcher_tests.log": "ca521436a097d10bf604e698fdc09564532a6ae201f60d7b8bbfb4036014d71a",
+      "week5_audit/validity_followup/host_learning/report.json": "4c455ee8d2625dffd5e91f79952232b040b0c220205489d0775969bbf50caa66",
+      "week5_audit/validity_followup/replay_exposure.json": "f1e686d9a4049c97e57a8da99836767ff9af361be6c0c06cd9599221b2754dab",
+      "week5_audit/validity_followup/replay_implementation_comparison_v3.json": "91b0588fac5f1951d5358757be608a11bf9f6932e2e8cadd5fad6efbb5cc6b98",
+      "week5_audit/validity_followup/frozen_source_recheck.json": "16eacbff83ff759d6de4e79ee7e080720ccc2b581ec379927602125b9554db0a"
+    },
+    "matcher_semantics": "At most topk supported queries per target, stable ties by query index. Distinct-cost fixture agrees with upstream; archived runs unchanged.",
+    "learning_diagnostic": {
+      "scope": "Single real training scene, fixed unaugmented sample, random initialization; overfit diagnostic only",
+      "scene": "scene0024_00",
+      "objects": 25,
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "observations": [
+        {
+          "step": 0,
+          "map25": 0.0,
+          "map50": 0.0
+        },
+        {
+          "step": 10,
+          "map25": 0.016412463571344103,
+          "map50": 0.011670258428369249
+        },
+        {
+          "step": 50,
+          "map25": 0.7948752045631409,
+          "map50": 0.6699863076210022
+        },
+        {
+          "step": 100,
+          "map25": 0.9464285969734192,
+          "map50": 0.9357143044471741
+        },
+        {
+          "step": 200,
+          "map25": 1.0,
+          "map50": 1.0
+        }
+      ],
+      "source_unchanged": true
+    },
+    "replay_exposure": {
+      "scenes": 331,
+      "inserted_old_objects": 323,
+      "hidden_natural_old_instances": 5737,
+      "supervised_new_objects": 544,
+      "without_query_support": 0
+    },
+    "historical_replay_comparison": {
+      "historical_commit": "49a338fce0984e466ac6909a7ac0724d27379615",
+      "rows": [
+        {
+          "stage": 2,
+          "carriers": 100,
+          "inserted_objects": 17,
+          "arrays_and_rng_states_identical": true
+        },
+        {
+          "stage": 3,
+          "carriers": 100,
+          "inserted_objects": 20,
+          "arrays_and_rng_states_identical": true
+        },
+        {
+          "stage": 4,
+          "carriers": 100,
+          "inserted_objects": 21,
+          "arrays_and_rng_states_identical": true
+        },
+        {
+          "stage": 5,
+          "carriers": 100,
+          "inserted_objects": 19,
+          "arrays_and_rng_states_identical": true
+        }
+      ],
+      "scope": "Historical bank, identical carrier/current GT and RNG; replay transform only, not full historical training reconstruction"
+    },
+    "frozen_sources": {
+      "validation_source_20261013": {
+        "verified_files": 679,
+        "mismatches": []
+      },
+      "full_host_source_20261013": {
+        "verified_files": 678,
+        "mismatches": []
+      }
+    },
+    "limits": [
+      "Full-data accuracy gap remains unresolved.",
+      "One-scene AP=1.0 measures fitting capacity only; no matcher ablation or validation-accuracy inference.",
+      "Frozen long jobs do not use the new repairs.",
+      "Full host pseudo/LD/reviewing, exact within-stage resume, DDP and clean-install validation remain open."
+    ]
+  },
+  "paired_matcher_learning": {
+    "scope": "Paired fixed training-scene diagnostic, 200 updates each; no validation-accuracy claim",
+    "matched_identity": {
+      "scene": "scene0024_00",
+      "objects": 25,
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "initial_weights_sha256": "17fc9f1b6fbb2ac2c7956046ec989038dc084d4d9c237406a842879c94f7f74e",
+      "points_sha256": "58e8fc8aa7e1842a93617f031fe560cc5932baf8b75b53589a03aec9079f6709",
+      "labels_sha256": "57dfe72a78af51b8d2ba4ebecf45398dd28a987e2b4a5f6bdeb4267999a2e647",
+      "instances_sha256": "15c497f291cfecb0064f335389698990adcd9a1a175ae6b77a020df06b44cb19"
+    },
+    "runs": {
+      "original": {
+        "observations": [
+          {
+            "step": 0,
+            "map25": 0.0,
+            "map50": 0.0
+          },
+          {
+            "step": 10,
+            "map25": 0.013323328324726649,
+            "map50": 0.0049149223736354285
+          },
+          {
+            "step": 50,
+            "map25": 0.8029958009719849,
+            "map50": 0.7149659395217896
+          },
+          {
+            "step": 100,
+            "map25": 0.9642857313156128,
+            "map50": 0.9071428179740906
+          },
+          {
+            "step": 200,
+            "map25": 1.0,
+            "map50": 1.0
+          }
+        ],
+        "matcher_stats": {
+          "calls": 1400,
+          "differing_assignments": 0,
+          "original_matches": 189000,
+          "repaired_matches": 189000
+        }
+      },
+      "repaired": {
+        "observations": [
+          {
+            "step": 0,
+            "map25": 0.0,
+            "map50": 0.0
+          },
+          {
+            "step": 10,
+            "map25": 0.01748559091772352,
+            "map50": 0.010304779878684453
+          },
+          {
+            "step": 50,
+            "map25": 0.7940405607223511,
+            "map50": 0.6944735646247864
+          },
+          {
+            "step": 100,
+            "map25": 0.9623016119003296,
+            "map50": 0.9357143044471741
+          },
+          {
+            "step": 200,
+            "map25": 1.0,
+            "map50": 1.0
+          }
+        ],
+        "matcher_stats": {
+          "calls": 1400,
+          "differing_assignments": 0,
+          "original_matches": 189000,
+          "repaired_matches": 189000
+        }
+      }
+    },
+    "source_sha256": {
+      "repo/adapters/ldmr_unidet3d/host.py": "58a502f0125ab9a49e2206f7be310c3c48599acadcf70a817dd797daa7497ac0",
+      "repo/adapters/ldmr_unidet3d/targets.py": "0dbf62e47e69c11538c4ee103254a910f053b8bea9fc3711699a853b237c4218",
+      "repo/adapters/ldmr_unidet3d/transforms.py": "6e9c7cc27c44e40395e1fcb384e1dc2bb6364ada224ded2b0d59bf36441c5531",
+      "repo/adapters/ldmr_unidet3d/configuration.py": "1c46b4c3f6d8f1ec2adf8219ec5c4ccfd539c6da8f22b22dd7949b013d6d3ae3",
+      "week5_audit/validity_followup/probe_matcher_learning.py": "7673576336bb2392206be0e9770fdfa440db6de405e32d09709434b5fbc2da2b",
+      "week5_audit/validity_followup/summarize_matcher_learning.py": "c93d544279b9fdec6734f47f53c078486e13d3c01cd61582c8dcf6517c7e89c6",
+      "reference/UniDet3D/unidet3d/criterion.py": "9ed21e5f3db7394ad10f2460fc46361418a8befbb1b8da233555280bfe1a19bc",
+      "reference/UniDet3D/unidet3d/unidet3d.py": "5b4e0869b4ea4a7bbe50880f72d9f9ba2e25afb6d027b8617d83aab7a91b5c1d",
+      "week5_audit/full_host_validation/object/stage_1/training/resolved_stage.py": "69d08136c4c9677dd3b49b916eee73273cad941c89dbc212d02bbd7214d7db36"
+    },
+    "limits": [
+      "One scene and seed; sparse training is not bitwise deterministic.",
+      "Both branches use the maintained training-input and prediction repairs.",
+      "Matcher assignments are compared on identical tensors at every loss call within each branch.",
+      "This does not attribute the full-data accuracy gap or establish held-out performance."
+    ]
+  },
+  "repaired_full_data_validation": {
+    "status": "complete",
+    "observed_at": "2026-10-13T15:00:38.711681+00:00",
+    "source_and_jobs": "week5_audit/repaired_full_host_20261013",
+    "modes": [
+      "object",
+      "scene",
+      "none"
+    ],
+    "gpu": 1,
+    "epochs_per_stage": 1,
+    "seed": 200,
+    "train_scenes": 1201,
+    "val_scenes": 312,
+    "scope": "Full-sequence validation of maintained repairs, not full-method or published-schedule accuracy parity",
+    "terminal_requirements": [
+      "sequence success",
+      "source/input/checkpoint integrity and exact stage transfers",
+      "bank reload and replay payload checks",
+      "finite metrics covering every seen class and 312 validation scenes"
+    ],
+    "terminal_results_available": true,
+    "completion_audit": "week5_audit/continuation_20261013_2255/summary.json",
+    "archive_files_verified": 716,
+    "final_metrics": {
+      "none": {
+        "dresser_AP_0.25": 0.0016549343708902597,
+        "shower_curtain_AP_0.25": 0.0048552704975008965,
+        "bathtub_AP_0.25": 0.005540648475289345,
+        "chair_AP_0.25": 0.0,
+        "sofa_AP_0.25": 0.0,
+        "table_AP_0.25": 0.0,
+        "otherfurniture_AP_0.25": 0.0,
+        "television_AP_0.25": 0.0,
+        "bookshelf_AP_0.25": 0.0,
+        "picture_AP_0.25": 0.0,
+        "shelves_AP_0.25": 0.0,
+        "curtain_AP_0.25": 0.0,
+        "floor_mat_AP_0.25": 0.0,
+        "box_AP_0.25": 0.0,
+        "door_AP_0.25": 0.0,
+        "cabinet_AP_0.25": 0.0,
+        "paper_AP_0.25": 0.0,
+        "refrigerator_AP_0.25": 0.0,
+        "counter_AP_0.25": 0.0,
+        "sink_AP_0.25": 0.0,
+        "window_AP_0.25": 0.0,
+        "desk_AP_0.25": 0.0,
+        "bed_AP_0.25": 0.0,
+        "lamp_AP_0.25": 0.0,
+        "pillow_AP_0.25": 0.0,
+        "whiteboard_AP_0.25": 0.0,
+        "clothes_AP_0.25": 0.0,
+        "books_AP_0.25": 0.0,
+        "bag_AP_0.25": 0.0,
+        "blinds_AP_0.25": 0.0,
+        "toilet_AP_0.25": 0.004310344811528921,
+        "mirror_AP_0.25": 0.0,
+        "person_AP_0.25": 0.0,
+        "nightstand_AP_0.25": 0.0,
+        "towel_AP_0.25": 0.0,
+        "mAP_0.25": 0.0004674628044345549,
+        "dresser_rec_0.25": 0.5853658536585366,
+        "shower_curtain_rec_0.25": 0.8571428571428571,
+        "bathtub_rec_0.25": 0.9354838709677419,
+        "chair_rec_0.25": 0.0,
+        "sofa_rec_0.25": 0.0,
+        "table_rec_0.25": 0.0,
+        "otherfurniture_rec_0.25": 0.0,
+        "television_rec_0.25": 0.0,
+        "bookshelf_rec_0.25": 0.0,
+        "picture_rec_0.25": 0.0,
+        "shelves_rec_0.25": 0.0,
+        "curtain_rec_0.25": 0.0,
+        "floor_mat_rec_0.25": 0.0,
+        "box_rec_0.25": 0.0,
+        "door_rec_0.25": 0.0,
+        "cabinet_rec_0.25": 0.0,
+        "paper_rec_0.25": 0.0,
+        "refrigerator_rec_0.25": 0.0,
+        "counter_rec_0.25": 0.0,
+        "sink_rec_0.25": 0.0,
+        "window_rec_0.25": 0.0,
+        "desk_rec_0.25": 0.0,
+        "bed_rec_0.25": 0.0,
+        "lamp_rec_0.25": 0.0,
+        "pillow_rec_0.25": 0.0,
+        "whiteboard_rec_0.25": 0.0,
+        "clothes_rec_0.25": 0.0,
+        "books_rec_0.25": 0.0,
+        "bag_rec_0.25": 0.0,
+        "blinds_rec_0.25": 0.0,
+        "toilet_rec_0.25": 0.017241379310344827,
+        "mirror_rec_0.25": 0.0,
+        "person_rec_0.25": 0.0,
+        "nightstand_rec_0.25": 0.0,
+        "towel_rec_0.25": 0.0,
+        "mAR_0.25": 0.06843525603084229,
+        "dresser_AP_0.50": 0.00012179541226942092,
+        "shower_curtain_AP_0.50": 0.0005124532617628574,
+        "bathtub_AP_0.50": 0.0010790507076308131,
+        "chair_AP_0.50": 0.0,
+        "sofa_AP_0.50": 0.0,
+        "table_AP_0.50": 0.0,
+        "otherfurniture_AP_0.50": 0.0,
+        "television_AP_0.50": 0.0,
+        "bookshelf_AP_0.50": 0.0,
+        "picture_AP_0.50": 0.0,
+        "shelves_AP_0.50": 0.0,
+        "curtain_AP_0.50": 0.0,
+        "floor_mat_AP_0.50": 0.0,
+        "box_AP_0.50": 0.0,
+        "door_AP_0.50": 0.0,
+        "cabinet_AP_0.50": 0.0,
+        "paper_AP_0.50": 0.0,
+        "refrigerator_AP_0.50": 0.0,
+        "counter_AP_0.50": 0.0,
+        "sink_AP_0.50": 0.0,
+        "window_AP_0.50": 0.0,
+        "desk_AP_0.50": 0.0,
+        "bed_AP_0.50": 0.0,
+        "lamp_AP_0.50": 0.0,
+        "pillow_AP_0.50": 0.0,
+        "whiteboard_AP_0.50": 0.0,
+        "clothes_AP_0.50": 0.0,
+        "books_AP_0.50": 0.0,
+        "bag_AP_0.50": 0.0,
+        "blinds_AP_0.50": 0.0,
+        "toilet_AP_0.50": 0.0,
+        "mirror_AP_0.50": 0.0,
+        "person_AP_0.50": 0.0,
+        "nightstand_AP_0.50": 0.0,
+        "towel_AP_0.50": 0.0,
+        "mAP_0.50": 4.895141090465976e-05,
+        "dresser_rec_0.50": 0.14634146341463414,
+        "shower_curtain_rec_0.50": 0.39285714285714285,
+        "bathtub_rec_0.50": 0.5161290322580645,
+        "chair_rec_0.50": 0.0,
+        "sofa_rec_0.50": 0.0,
+        "table_rec_0.50": 0.0,
+        "otherfurniture_rec_0.50": 0.0,
+        "television_rec_0.50": 0.0,
+        "bookshelf_rec_0.50": 0.0,
+        "picture_rec_0.50": 0.0,
+        "shelves_rec_0.50": 0.0,
+        "curtain_rec_0.50": 0.0,
+        "floor_mat_rec_0.50": 0.0,
+        "box_rec_0.50": 0.0,
+        "door_rec_0.50": 0.0,
+        "cabinet_rec_0.50": 0.0,
+        "paper_rec_0.50": 0.0,
+        "refrigerator_rec_0.50": 0.0,
+        "counter_rec_0.50": 0.0,
+        "sink_rec_0.50": 0.0,
+        "window_rec_0.50": 0.0,
+        "desk_rec_0.50": 0.0,
+        "bed_rec_0.50": 0.0,
+        "lamp_rec_0.50": 0.0,
+        "pillow_rec_0.50": 0.0,
+        "whiteboard_rec_0.50": 0.0,
+        "clothes_rec_0.50": 0.0,
+        "books_rec_0.50": 0.0,
+        "bag_rec_0.50": 0.0,
+        "blinds_rec_0.50": 0.0,
+        "toilet_rec_0.50": 0.0,
+        "mirror_rec_0.50": 0.0,
+        "person_rec_0.50": 0.0,
+        "nightstand_rec_0.50": 0.0,
+        "towel_rec_0.50": 0.0,
+        "mAR_0.50": 0.03015221824370976
+      },
+      "scene": {
+        "chair_AP_0.25": 0.12078537046909332,
+        "otherfurniture_AP_0.25": 0.005643478594720364,
+        "window_AP_0.25": 0.0027915898244827986,
+        "shower_curtain_AP_0.25": 0.005050426349043846,
+        "bathtub_AP_0.25": 0.06478175520896912,
+        "sofa_AP_0.25": 0.0,
+        "table_AP_0.25": 0.022366316989064217,
+        "television_AP_0.25": 0.0,
+        "bookshelf_AP_0.25": 0.0,
+        "picture_AP_0.25": 0.0,
+        "shelves_AP_0.25": 0.0,
+        "curtain_AP_0.25": 0.0,
+        "box_AP_0.25": 0.0,
+        "door_AP_0.25": 0.0022434184793382883,
+        "cabinet_AP_0.25": 0.001582828350365162,
+        "dresser_AP_0.25": 0.0005708571989089251,
+        "refrigerator_AP_0.25": 0.0,
+        "counter_AP_0.25": 0.0,
+        "sink_AP_0.25": 0.0,
+        "floor_mat_AP_0.25": 0.0,
+        "desk_AP_0.25": 0.0,
+        "bed_AP_0.25": 0.0,
+        "lamp_AP_0.25": 0.0,
+        "pillow_AP_0.25": 0.0,
+        "whiteboard_AP_0.25": 0.0,
+        "clothes_AP_0.25": 0.0,
+        "books_AP_0.25": 0.0,
+        "bag_AP_0.25": 0.0,
+        "blinds_AP_0.25": 0.0,
+        "toilet_AP_0.25": 0.0,
+        "mirror_AP_0.25": 0.0,
+        "nightstand_AP_0.25": 0.0,
+        "towel_AP_0.25": 0.0,
+        "person_AP_0.25": 0.0,
+        "paper_AP_0.25": 0.0,
+        "mAP_0.25": 0.00645188689897103,
+        "chair_rec_0.25": 0.9334795321637427,
+        "otherfurniture_rec_0.25": 0.3320754716981132,
+        "window_rec_0.25": 0.1595744680851064,
+        "shower_curtain_rec_0.25": 0.8571428571428571,
+        "bathtub_rec_0.25": 0.9354838709677419,
+        "sofa_rec_0.25": 0.0,
+        "table_rec_0.25": 0.18571428571428572,
+        "television_rec_0.25": 0.0,
+        "bookshelf_rec_0.25": 0.0,
+        "picture_rec_0.25": 0.0,
+        "shelves_rec_0.25": 0.0,
+        "curtain_rec_0.25": 0.0,
+        "box_rec_0.25": 0.0,
+        "door_rec_0.25": 0.10706638115631692,
+        "cabinet_rec_0.25": 0.04838709677419355,
+        "dresser_rec_0.25": 0.0975609756097561,
+        "refrigerator_rec_0.25": 0.0,
+        "counter_rec_0.25": 0.0,
+        "sink_rec_0.25": 0.0,
+        "floor_mat_rec_0.25": 0.0,
+        "desk_rec_0.25": 0.0,
+        "bed_rec_0.25": 0.0,
+        "lamp_rec_0.25": 0.0,
+        "pillow_rec_0.25": 0.0,
+        "whiteboard_rec_0.25": 0.0,
+        "clothes_rec_0.25": 0.0,
+        "books_rec_0.25": 0.0,
+        "bag_rec_0.25": 0.0,
+        "blinds_rec_0.25": 0.0,
+        "toilet_rec_0.25": 0.0,
+        "mirror_rec_0.25": 0.0,
+        "nightstand_rec_0.25": 0.0,
+        "towel_rec_0.25": 0.0,
+        "person_rec_0.25": 0.0,
+        "paper_rec_0.25": 0.0,
+        "mAR_0.25": 0.10447099826606038,
+        "chair_AP_0.50": 0.028468504548072815,
+        "otherfurniture_AP_0.50": 0.00031465452047996223,
+        "window_AP_0.50": 4.526515840552747e-05,
+        "shower_curtain_AP_0.50": 0.0009862378938123584,
+        "bathtub_AP_0.50": 0.00834808498620987,
+        "sofa_AP_0.50": 0.0,
+        "table_AP_0.50": 0.0007226910092867911,
+        "television_AP_0.50": 0.0,
+        "bookshelf_AP_0.50": 0.0,
+        "picture_AP_0.50": 0.0,
+        "shelves_AP_0.50": 0.0,
+        "curtain_AP_0.50": 0.0,
+        "box_AP_0.50": 0.0,
+        "door_AP_0.50": 6.86377243255265e-05,
+        "cabinet_AP_0.50": 4.476051253732294e-05,
+        "dresser_AP_0.50": 0.0003387533943168819,
+        "refrigerator_AP_0.50": 0.0,
+        "counter_AP_0.50": 0.0,
+        "sink_AP_0.50": 0.0,
+        "floor_mat_AP_0.50": 0.0,
+        "desk_AP_0.50": 0.0,
+        "bed_AP_0.50": 0.0,
+        "lamp_AP_0.50": 0.0,
+        "pillow_AP_0.50": 0.0,
+        "whiteboard_AP_0.50": 0.0,
+        "clothes_AP_0.50": 0.0,
+        "books_AP_0.50": 0.0,
+        "bag_AP_0.50": 0.0,
+        "blinds_AP_0.50": 0.0,
+        "toilet_AP_0.50": 0.0,
+        "mirror_AP_0.50": 0.0,
+        "nightstand_AP_0.50": 0.0,
+        "towel_AP_0.50": 0.0,
+        "person_AP_0.50": 0.0,
+        "paper_AP_0.50": 0.0,
+        "mAP_0.50": 0.0011239311356413444,
+        "chair_rec_0.50": 0.6191520467836257,
+        "otherfurniture_rec_0.50": 0.09622641509433963,
+        "window_rec_0.50": 0.01773049645390071,
+        "shower_curtain_rec_0.50": 0.39285714285714285,
+        "bathtub_rec_0.50": 0.6129032258064516,
+        "sofa_rec_0.50": 0.0,
+        "table_rec_0.50": 0.05714285714285714,
+        "television_rec_0.50": 0.0,
+        "bookshelf_rec_0.50": 0.0,
+        "picture_rec_0.50": 0.0,
+        "shelves_rec_0.50": 0.0,
+        "curtain_rec_0.50": 0.0,
+        "box_rec_0.50": 0.0,
+        "door_rec_0.50": 0.019271948608137045,
+        "cabinet_rec_0.50": 0.010752688172043012,
+        "dresser_rec_0.50": 0.024390243902439025,
+        "refrigerator_rec_0.50": 0.0,
+        "counter_rec_0.50": 0.0,
+        "sink_rec_0.50": 0.0,
+        "floor_mat_rec_0.50": 0.0,
+        "desk_rec_0.50": 0.0,
+        "bed_rec_0.50": 0.0,
+        "lamp_rec_0.50": 0.0,
+        "pillow_rec_0.50": 0.0,
+        "whiteboard_rec_0.50": 0.0,
+        "clothes_rec_0.50": 0.0,
+        "books_rec_0.50": 0.0,
+        "bag_rec_0.50": 0.0,
+        "blinds_rec_0.50": 0.0,
+        "toilet_rec_0.50": 0.0,
+        "mirror_rec_0.50": 0.0,
+        "nightstand_rec_0.50": 0.0,
+        "towel_rec_0.50": 0.0,
+        "person_rec_0.50": 0.0,
+        "paper_rec_0.50": 0.0,
+        "mAR_0.50": 0.05286934470916962
+      },
+      "object": {
+        "dresser_AP_0.25": 0.0009892800590023398,
+        "shower_curtain_AP_0.25": 0.007285668049007654,
+        "bathtub_AP_0.25": 0.0097683509811759,
+        "chair_AP_0.25": 0.0,
+        "sofa_AP_0.25": 9.287638386012986e-05,
+        "table_AP_0.25": 0.0,
+        "otherfurniture_AP_0.25": 0.0,
+        "television_AP_0.25": 0.0,
+        "bookshelf_AP_0.25": 0.0,
+        "picture_AP_0.25": 0.0,
+        "shelves_AP_0.25": 0.0,
+        "curtain_AP_0.25": 0.0,
+        "floor_mat_AP_0.25": 0.0,
+        "box_AP_0.25": 0.0,
+        "door_AP_0.25": 0.0,
+        "cabinet_AP_0.25": 4.556223939289339e-05,
+        "whiteboard_AP_0.25": 8.147187327267602e-05,
+        "counter_AP_0.25": 0.0009761640685610473,
+        "toilet_AP_0.25": 0.04164477065205574,
+        "paper_AP_0.25": 0.0,
+        "person_AP_0.25": 0.0,
+        "refrigerator_AP_0.25": 0.0,
+        "sink_AP_0.25": 0.0,
+        "desk_AP_0.25": 0.0028673913329839706,
+        "window_AP_0.25": 0.0,
+        "bed_AP_0.25": 0.0,
+        "lamp_AP_0.25": 0.0,
+        "pillow_AP_0.25": 0.0,
+        "clothes_AP_0.25": 0.0,
+        "books_AP_0.25": 0.0,
+        "bag_AP_0.25": 0.0,
+        "blinds_AP_0.25": 0.0,
+        "mirror_AP_0.25": 0.0,
+        "nightstand_AP_0.25": 0.0,
+        "towel_AP_0.25": 0.0,
+        "mAP_0.25": 0.0018214724468374958,
+        "dresser_rec_0.25": 0.6341463414634146,
+        "shower_curtain_rec_0.25": 0.8571428571428571,
+        "bathtub_rec_0.25": 0.9032258064516129,
+        "chair_rec_0.25": 0.0,
+        "sofa_rec_0.25": 0.010309278350515464,
+        "table_rec_0.25": 0.0,
+        "otherfurniture_rec_0.25": 0.0,
+        "television_rec_0.25": 0.0,
+        "bookshelf_rec_0.25": 0.0,
+        "picture_rec_0.25": 0.0,
+        "shelves_rec_0.25": 0.0,
+        "curtain_rec_0.25": 0.0,
+        "floor_mat_rec_0.25": 0.0,
+        "box_rec_0.25": 0.0,
+        "door_rec_0.25": 0.0,
+        "cabinet_rec_0.25": 0.002688172043010753,
+        "whiteboard_rec_0.25": 0.039473684210526314,
+        "counter_rec_0.25": 0.1346153846153846,
+        "toilet_rec_0.25": 0.5344827586206896,
+        "paper_rec_0.25": 0.0,
+        "person_rec_0.25": 0.0,
+        "refrigerator_rec_0.25": 0.0,
+        "sink_rec_0.25": 0.0,
+        "desk_rec_0.25": 0.031496062992125984,
+        "window_rec_0.25": 0.0,
+        "bed_rec_0.25": 0.0,
+        "lamp_rec_0.25": 0.0,
+        "pillow_rec_0.25": 0.0,
+        "clothes_rec_0.25": 0.0,
+        "books_rec_0.25": 0.0,
+        "bag_rec_0.25": 0.0,
+        "blinds_rec_0.25": 0.0,
+        "mirror_rec_0.25": 0.0,
+        "nightstand_rec_0.25": 0.0,
+        "towel_rec_0.25": 0.0,
+        "mAR_0.25": 0.0899308670254325,
+        "dresser_AP_0.50": 3.7840894947294146e-05,
+        "shower_curtain_AP_0.50": 0.00036013612407259643,
+        "bathtub_AP_0.50": 0.00022066575183998793,
+        "chair_AP_0.50": 0.0,
+        "sofa_AP_0.50": 0.0,
+        "table_AP_0.50": 0.0,
+        "otherfurniture_AP_0.50": 0.0,
+        "television_AP_0.50": 0.0,
+        "bookshelf_AP_0.50": 0.0,
+        "picture_AP_0.50": 0.0,
+        "shelves_AP_0.50": 0.0,
+        "curtain_AP_0.50": 0.0,
+        "floor_mat_AP_0.50": 0.0,
+        "box_AP_0.50": 0.0,
+        "door_AP_0.50": 0.0,
+        "cabinet_AP_0.50": 0.0,
+        "whiteboard_AP_0.50": 3.716919309226796e-05,
+        "counter_AP_0.50": 0.0,
+        "toilet_AP_0.50": 0.0016228473978117108,
+        "paper_AP_0.50": 0.0,
+        "person_AP_0.50": 0.0,
+        "refrigerator_AP_0.50": 0.0,
+        "sink_AP_0.50": 0.0,
+        "desk_AP_0.50": 0.0,
+        "window_AP_0.50": 0.0,
+        "bed_AP_0.50": 0.0,
+        "lamp_AP_0.50": 0.0,
+        "pillow_AP_0.50": 0.0,
+        "clothes_AP_0.50": 0.0,
+        "books_AP_0.50": 0.0,
+        "bag_AP_0.50": 0.0,
+        "blinds_AP_0.50": 0.0,
+        "mirror_AP_0.50": 0.0,
+        "nightstand_AP_0.50": 0.0,
+        "towel_AP_0.50": 0.0,
+        "mAP_0.50": 6.510455319325307e-05,
+        "dresser_rec_0.50": 0.14634146341463414,
+        "shower_curtain_rec_0.50": 0.17857142857142858,
+        "bathtub_rec_0.50": 0.2903225806451613,
+        "chair_rec_0.50": 0.0,
+        "sofa_rec_0.50": 0.0,
+        "table_rec_0.50": 0.0,
+        "otherfurniture_rec_0.50": 0.0,
+        "television_rec_0.50": 0.0,
+        "bookshelf_rec_0.50": 0.0,
+        "picture_rec_0.50": 0.0,
+        "shelves_rec_0.50": 0.0,
+        "curtain_rec_0.50": 0.0,
+        "floor_mat_rec_0.50": 0.0,
+        "box_rec_0.50": 0.0,
+        "door_rec_0.50": 0.0,
+        "cabinet_rec_0.50": 0.0,
+        "whiteboard_rec_0.50": 0.013157894736842105,
+        "counter_rec_0.50": 0.0,
+        "toilet_rec_0.50": 0.08620689655172414,
+        "paper_rec_0.50": 0.0,
+        "person_rec_0.50": 0.0,
+        "refrigerator_rec_0.50": 0.0,
+        "sink_rec_0.50": 0.0,
+        "desk_rec_0.50": 0.0,
+        "window_rec_0.50": 0.0,
+        "bed_rec_0.50": 0.0,
+        "lamp_rec_0.50": 0.0,
+        "pillow_rec_0.50": 0.0,
+        "clothes_rec_0.50": 0.0,
+        "books_rec_0.50": 0.0,
+        "bag_rec_0.50": 0.0,
+        "blinds_rec_0.50": 0.0,
+        "mirror_rec_0.50": 0.0,
+        "nightstand_rec_0.50": 0.0,
+        "towel_rec_0.50": 0.0,
+        "mAR_0.50": 0.020417150397708292
+      }
+    }
+  }
+}

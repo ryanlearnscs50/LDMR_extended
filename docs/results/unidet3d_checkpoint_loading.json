@@ -1,0 +1,307 @@
+{
+  "status": "historical_transfer_claims_withdrawn",
+  "cause": "Stage expansion discarded state_dict._metadata; host sparse loader applied legacy-layout conversion and skipped incompatible weights.",
+  "affected_logs": [
+    {
+      "log": "week5_audit/five_stage_sequences/none/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/none/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/none/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/none/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/scene/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/scene/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/scene/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/object/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/object/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/five_stage_sequences/object/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/paired_pseudo_20261014/pseudo.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/paired_pseudo_20261014/control.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/none/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/none/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/none/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/none/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/scene/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/scene/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/scene/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/object/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/object/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/repaired_full_host_20261013/object/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/none/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/none/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/none/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/none/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/scene/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/scene/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/scene/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/object/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/object/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/full_host_validation/object/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_five_stage_20261014/scene/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_five_stage_20261014/scene/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_five_stage_20261014/object/s4_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_five_stage_20261014/object/s5_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/paired_gpu0/none.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/paired_gpu0/scene.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/paired_gpu1/object.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/scene_straight/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/none_continued/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/object_continued/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/scene_continued/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/none_straight/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/stage_recovery_validation/object_straight/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_20261014/real_smoke/training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences/none/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/scene_nonempty/training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/object_nonempty/training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/scene/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/pseudo_sequences_20261014/object/s3_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences_final/none/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences_final/scene/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    },
+    {
+      "log": "week5_audit/real_sequences_final/object/s2_training.log",
+      "sparse_weight_mismatch_warnings": 49
+    }
+  ],
+  "scope": "Logs with concrete tensor-size warnings; prior saved-file equality audits did not establish runtime loading. Historical metrics remain observations of affected runs, not corrected incremental-method evidence.",
+  "repair": "Preserve native module metadata; reject missing/incompatible versions; compare actual loaded state before training; require a hashed loaded-initialization receipt in sequence audits.",
+  "verification_status": "Repaired real training and standalone collection accepted; both five-stage scene/object sequences passed with eight actual loaded-state transfers verified.556legacy and58CUDAhost tests pass.",
+  "acceptance": {
+    "status": "passed",
+    "loaded_tensors": 358,
+    "training_steps": 6,
+    "scenes": 6,
+    "complete_trajectory_steps": [
+      0,
+      1
+    ],
+    "snapshot_totals": [
+      {
+        "step": 0,
+        "gt": 29,
+        "detections": 1439,
+        "tp": 0
+      },
+      {
+        "step": 1,
+        "gt": 29,
+        "detections": 1452,
+        "tp": 4
+      }
+    ],
+    "checkpoint_optimizer_finite": true,
+    "source_input_checkpoint_hashes_verified": true,
+    "exact_reference_scores": true,
+    "scope": "Real repaired S2 initialization, six training updates, and fresh before/after inference. Not full-stage or accuracy validation."
+  },
+  "repaired_sequences": {
+    "modes": [
+      "scene",
+      "object"
+    ],
+    "stages_each": 5,
+    "epochs_each": 1,
+    "training_source_scenes": 9,
+    "validation_source_scenes": 7,
+    "finite_model_optimizer_checkpoints": 10,
+    "actual_loaded_transfers_verified": 8,
+    "tensors_per_loaded_transfer": 358,
+    "source_input_artifacts_verified": true
+  }
+}

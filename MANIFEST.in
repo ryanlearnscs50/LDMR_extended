@@ -1,0 +1,8 @@
+include LICENSE LICENSE.Apache-2.0 LICENSE.VoteNet LICENSE.RRPN NOTICE
+include mmdet3d/.mim/model-index.yml
+include requirements/*.txt
+recursive-include mmdet3d/.mim/ops *.cpp *.cu *.h *.cc
+recursive-include mmdet3d/.mim/configs *.py *.yml
+recursive-include mmdet3d/.mim/tools *.sh *.py
+exclude MinkowskiEngine/build_me_final.sh
+exclude MinkowskiEngine/*.whl

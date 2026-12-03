@@ -1,0 +1,1524 @@
+{
+  "base_commit": "ab67f3d7a3e6e98c6f66182832bb37e8656cceaa",
+  "note": "Cumulative working-tree inventory before snapshot documentation updates; modification times do not prove when a change was authored.",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 1884,
+      "sha256": "b4c8d9f832f0f08f0d4049540864e2691f0ed7e680bb59d5071c3925ef18ec70",
+      "modified_at": "2026-10-29T07:12:54.080734+08:00"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13974,
+      "sha256": "446e2f97a384d11b9b2a8bad4aa22ad6b1c5fa79da3201072be6ee643b33a26c",
+      "modified_at": "2026-10-26T23:59:56.212638+08:00"
+    },
+    {
+      "path": "adapters/environment/README.md",
+      "bytes": 4361,
+      "sha256": "7adda22f5fc5fff69aaadd4adc1c8cb7923ca337ea75b3bc73b161e048371db5",
+      "modified_at": "2026-10-14T08:27:16.261440+08:00"
+    },
+    {
+      "path": "adapters/environment/host-tested-freeze.txt",
+      "bytes": 2930,
+      "sha256": "66085e23f363fd50446a2c97b76a169eff5d9321ec4a36170892e56c3b8c986c",
+      "modified_at": "2026-10-13T10:08:57.055780+08:00"
+    },
+    {
+      "path": "adapters/environment/minkowski_cuda126_gcc9.patch",
+      "bytes": 1311,
+      "sha256": "2d25d9fa33307619dc737b90ef42d0eed2236d7c40e84283a82fbfcaff339799",
+      "modified_at": "2026-10-13T10:06:18.300374+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/__init__.py",
+      "bytes": 76,
+      "sha256": "45d3b16dc5a432b812b3021fc306f523dc79e635a5b31925583716a61a01060b",
+      "modified_at": "2026-10-20T07:36:54.765182+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/config_io.py",
+      "bytes": 1181,
+      "sha256": "05a66695a0fe8811f2d14126097a8de87a9bbc2bd6a8b5d7e1217b22c25ffa30",
+      "modified_at": "2026-10-20T12:53:16.404398+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/configuration.py",
+      "bytes": 4930,
+      "sha256": "6ec565888af41482ec9f083ff2c079eb0f5d1fb7d2c4d23dde75ae5c98cdb814",
+      "modified_at": "2026-10-20T12:49:29.638554+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset.py",
+      "bytes": 7433,
+      "sha256": "f940ed35b4f9130facc52288a882758de81355be79b235cc5146a7a703b73020",
+      "modified_at": "2026-10-22T08:05:56.003131+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_bank_state.py",
+      "bytes": 5673,
+      "sha256": "e042559c97277c2b66001b7481eebb908a6a2fbdad3592b55bae2be81a464dd4",
+      "modified_at": "2026-10-22T00:18:42.224185+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_ld_bank.py",
+      "bytes": 4596,
+      "sha256": "5c94542d0b419061149e3112799486fc3f88da0264542fd96a9b281de796e0b8",
+      "modified_at": "2026-10-20T12:17:49.381101+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_ldmr_configuration.py",
+      "bytes": 2476,
+      "sha256": "3670045c833e26adcc93cd0fa7d1e4df7216ab2154726422e4d9f38b0ea24522",
+      "modified_at": "2026-10-22T08:05:56.007131+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_online.py",
+      "bytes": 15851,
+      "sha256": "136a2e0677db1ce7064b2e12237f38add0f68928e0e132f02d8efb9e37caae86",
+      "modified_at": "2026-10-22T08:08:13.579512+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_pseudo.py",
+      "bytes": 2364,
+      "sha256": "79e529d5b85fc158ea03df708edc5d14f78718680022ff5813b71f57716eb6cd",
+      "modified_at": "2026-10-20T12:53:16.404398+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/dataset_sequence.py",
+      "bytes": 10943,
+      "sha256": "f8bd2c18ab6a1879aade6ae72b9d8f6ed50825e3a3038dcea41056953a4c23dc",
+      "modified_at": "2026-10-20T13:06:55.781950+08:00"
+    },
+    {
+      "path": "adapters/ldmr_tr3d/hooks.py",
+      "bytes": 1673,
+      "sha256": "7ece7beb82fb4e55cc9ff137e4d90534e9d5cba8a5115faee5b06f1af16725af",
+      "modified_at": "2026-10-20T07:43:58.997150+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/METHOD_PARITY.md",
+      "bytes": 5418,
+      "sha256": "b6a4b0fa2d6fc859c510d514882bc7d8f062becb0dca62f6d16dd2742e2d862f",
+      "modified_at": "2026-10-22T11:00:53.438747+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/README.md",
+      "bytes": 9624,
+      "sha256": "a3c16ffb78e9cb60f99877f06af6dac98b4a66a2474376494c4eb2e1a4b5d990",
+      "modified_at": "2026-10-22T12:52:46.968749+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/REFERENCE_DECISIONS.md",
+      "bytes": 4386,
+      "sha256": "0e62bc88f850e5098550f5660cb63f8d11043f52f32dd0622104468ce33971e0",
+      "modified_at": "2026-10-15T11:29:40.028934+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/__init__.py",
+      "bytes": 393,
+      "sha256": "e0c947d4bf614d39af040e7c71892ca6e0007a07703c9710c996bfcc71af0d1d",
+      "modified_at": "2026-10-13T07:19:27.762535+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/base_import.py",
+      "bytes": 11846,
+      "sha256": "72c0577f7ebad9b379df2d8b0c8c9d78780c1c924be1bea3a87e3d88ab80d991",
+      "modified_at": "2026-10-27T10:48:50.509171+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/checkpoints.py",
+      "bytes": 4814,
+      "sha256": "e13b08afad59c8211dbc71ab0c2add2dac90fce682df7ea24218ea0f222e3ea7",
+      "modified_at": "2026-10-14T20:20:28.039414+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/class_policies.py",
+      "bytes": 2101,
+      "sha256": "ca1e809bfe2f4f73b6aa8342ab8285f500dd488715957d90bf29aab15e55dd2a",
+      "modified_at": "2026-10-22T12:27:04.294081+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/class_results.py",
+      "bytes": 11374,
+      "sha256": "58609b259d5c41bf844467e20e5caaaf1d7665e019c98830b0d531eaa3624369",
+      "modified_at": "2026-10-28T23:35:59.125991+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/collection.py",
+      "bytes": 8622,
+      "sha256": "bcd0076755d84ef9fefccdd4b08e40cfab6a3b6b4d2c2faf858cb0ef5f794056",
+      "modified_at": "2026-10-14T21:20:45.532629+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/configuration.py",
+      "bytes": 7777,
+      "sha256": "464b045a43913855b8e9a8356d73958a18521899f739e63b2019357302119b3f",
+      "modified_at": "2026-10-22T12:30:07.009917+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/data.py",
+      "bytes": 9193,
+      "sha256": "96cd2d8d1380980e54be1d3dadf573a2e2ae6e08b37529a668d30daf01afa4c1",
+      "modified_at": "2026-10-22T12:28:08.427133+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_collection.py",
+      "bytes": 9612,
+      "sha256": "4f5548027c6dcaf9a5a3263c8687d6faffc45dd52a1d04b7224f2fa2be8c44cc",
+      "modified_at": "2026-10-22T00:25:06.702523+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_configuration.py",
+      "bytes": 8003,
+      "sha256": "21e5061b168caa738b99a2973e6df4016729229f0f9712baddd466c92e0094b2",
+      "modified_at": "2026-10-20T07:31:07.047832+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_geometry.py",
+      "bytes": 2378,
+      "sha256": "de0ef9875ffeae96b402270677f200f44ab3d945ca0067833a55e4f980b1ad16",
+      "modified_at": "2026-10-22T00:26:42.541220+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_host.py",
+      "bytes": 7757,
+      "sha256": "dffa1a2dccd02042393ccfa12aa6a98485b499a2a6960f25ea9494c1dbe2fdd4",
+      "modified_at": "2026-10-22T00:17:38.721216+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_ldmr_configuration.py",
+      "bytes": 3719,
+      "sha256": "524dce7ef39ae43532b563d30e3102f599d03d28afd8aaa8a350b8ce30726dcf",
+      "modified_at": "2026-10-22T08:02:45.732083+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_ldmr_sequence.py",
+      "bytes": 11668,
+      "sha256": "84f58dc9db200be76d09400d539c3fa2f136c968ed912cdea5a1432df374f666",
+      "modified_at": "2026-10-22T08:07:19.906340+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_learning_dynamics.py",
+      "bytes": 5862,
+      "sha256": "07a1b2fb11d656276cba024a064da9b78432cde9f4007fe16f1eef990ed09cc2",
+      "modified_at": "2026-10-20T11:31:02.951030+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_online.py",
+      "bytes": 15986,
+      "sha256": "82ee2369b1984fdda43f8bdbc58bead0821e06857130c865ad9be3618c295a3e",
+      "modified_at": "2026-10-22T08:02:45.732083+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_protocol.py",
+      "bytes": 2905,
+      "sha256": "27881b3a2f39ff9c3a597884ed007e867561fc0a843bafd50c19ce6f8cccd80a",
+      "modified_at": "2026-10-20T00:58:03.118500+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_pseudo.py",
+      "bytes": 7105,
+      "sha256": "280b19daf5b31bde1b1347d912b55c3e8575fff9e16e23488548770576797085",
+      "modified_at": "2026-10-20T12:49:29.618554+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_replay_host.py",
+      "bytes": 8709,
+      "sha256": "a7b2b9f1c83d8a6ffb163eb6780d03d07f5748000f61daab384505b7b8ec90a5",
+      "modified_at": "2026-10-22T08:02:45.732083+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/dataset_transforms.py",
+      "bytes": 4000,
+      "sha256": "c2bed88ea03f7a5152b56b047630a1514e2f78fd6d59d2f682c9c02c6562088c",
+      "modified_at": "2026-10-20T07:29:17.338962+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/host.py",
+      "bytes": 10890,
+      "sha256": "44fd1f41bcf0fec31161e116d58d211c49697d973465f0eccf2911080b6742e5",
+      "modified_at": "2026-10-22T12:30:07.009917+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/learning_dynamics.py",
+      "bytes": 2799,
+      "sha256": "13160b62a84eacd514aa13971c8781d5ac0ce017238425703e39fecab673a91a",
+      "modified_at": "2026-10-22T12:31:16.007187+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/metrics.py",
+      "bytes": 1074,
+      "sha256": "983a9dab06c0c8992d19024b3c58bdc3216aa5213ef41b45f2fde891c262d9e7",
+      "modified_at": "2026-10-13T12:52:35.624856+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/objects.py",
+      "bytes": 12837,
+      "sha256": "cc1268347e62055c938c67b05b22cea0a19ced5b7bb6016adb883fc6b6710fec",
+      "modified_at": "2026-10-15T09:20:57.756950+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/paired_audit.py",
+      "bytes": 3697,
+      "sha256": "10543874ed6146f61eb65ffb47febfda6d7b6a38366947ed35b63ca66dba1ff4",
+      "modified_at": "2026-10-14T15:24:23.191040+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/processes.py",
+      "bytes": 2675,
+      "sha256": "55e292685df9f6b49f845622c379efaf44dec7bb88981871bee4cb01a5a03357",
+      "modified_at": "2026-10-14T22:30:48.740334+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/protocol.py",
+      "bytes": 4905,
+      "sha256": "243b09d5781593e000a0c7130b71f0e04a6711745b765ebf7fe8c9959a87db5c",
+      "modified_at": "2026-10-22T12:27:04.194083+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/pseudo.py",
+      "bytes": 10541,
+      "sha256": "1bd15f6298ca55540b7f0064273d77609138f24fcf50ee3e61a8755bee48e405",
+      "modified_at": "2026-10-22T12:31:15.963184+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/recipes.py",
+      "bytes": 4990,
+      "sha256": "e40e7e5880b293efb0d91e6900880a06b554150314096653acd85038701433dd",
+      "modified_at": "2026-10-28T00:22:48.769379+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/recovered_base.py",
+      "bytes": 7080,
+      "sha256": "f1844a008c6d1fe6023ed680bc9005c40eb32f007848e2938fbe95b0accf4bc4",
+      "modified_at": "2026-10-28T23:38:36.285074+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/reviewing.py",
+      "bytes": 4722,
+      "sha256": "2910d39d745868f80b4de921a6cdac45927e404cd2535c5359e0048512bed3d2",
+      "modified_at": "2026-10-22T12:31:16.007187+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/reviewing_host.py",
+      "bytes": 9111,
+      "sha256": "94a24734aaa622d3977bce1728c22f886ffc797f791f98b9df6c18583949c280",
+      "modified_at": "2026-10-22T12:32:34.980458+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/scene.py",
+      "bytes": 3640,
+      "sha256": "79ff9973b62f92c488f049f1086a7281c2c84acf5563ead9636856bf65c94441",
+      "modified_at": "2026-10-22T12:27:04.278082+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/selection.py",
+      "bytes": 5269,
+      "sha256": "2831c49dff70550555bc08dbbf2b256183ff4040c83a3034af2dd6be9be67f93",
+      "modified_at": "2026-10-22T12:32:34.980458+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/sequence.py",
+      "bytes": 9698,
+      "sha256": "08dfe162781e74402ef4a427627e4a541629cb6556d893f03d4f708261a02d7a",
+      "modified_at": "2026-10-28T00:21:21.324512+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/stage_schedule.py",
+      "bytes": 1580,
+      "sha256": "d0905488fd683361425873868ad16cc5ef9a11c3f60b4320b5d222fd1cc66abb",
+      "modified_at": "2026-10-28T00:21:21.320512+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/sunrgbd.py",
+      "bytes": 6200,
+      "sha256": "b60a926bd8752f20a0f3d2e0c1e742e2a86650a1672f6e779412c22b97d6d057",
+      "modified_at": "2026-10-22T12:38:44.933305+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/sunrgbd_configuration.py",
+      "bytes": 5577,
+      "sha256": "99d65dc389a145b2f4a192276250b1a57320feb833853525dcaf70ab2215ed2c",
+      "modified_at": "2026-10-22T12:50:11.127040+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/sunrgbd_host.py",
+      "bytes": 2074,
+      "sha256": "d4bc0b9dc5496cefb8008cf3180e213ab82b800b24f76e034a630edff977411a",
+      "modified_at": "2026-10-22T12:49:02.002177+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/targets.py",
+      "bytes": 3870,
+      "sha256": "0dbf62e47e69c11538c4ee103254a910f053b8bea9fc3711699a853b237c4218",
+      "modified_at": "2026-10-13T07:44:24.613997+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/trajectories.py",
+      "bytes": 9598,
+      "sha256": "db558d408beb0ee7be1c5a98f8ae7af2fc75c3e847cde198731c072b584592ec",
+      "modified_at": "2026-10-14T15:46:11.289829+08:00"
+    },
+    {
+      "path": "adapters/ldmr_unidet3d/transforms.py",
+      "bytes": 16907,
+      "sha256": "fde261301c9928c68a80a5f64c6d4c9f6d68b262a4f6856f270a7c84da65d12e",
+      "modified_at": "2026-10-22T12:31:15.967184+08:00"
+    },
+    {
+      "path": "adapters/tests/test_dataset_incremental_host.py",
+      "bytes": 9954,
+      "sha256": "6efba349efa855330f91131c7e9cc30b237c6162709ca38740796c873b45ba3c",
+      "modified_at": "2026-10-20T11:26:26.996871+08:00"
+    },
+    {
+      "path": "adapters/tests/test_dataset_online.py",
+      "bytes": 7270,
+      "sha256": "cef00305a79cbc09a509651ce067f9b4e012b9c550bd1afcd31ecf924d14b32d",
+      "modified_at": "2026-10-22T00:25:06.702523+08:00"
+    },
+    {
+      "path": "adapters/tests/test_dataset_replay_host.py",
+      "bytes": 5315,
+      "sha256": "72489df2b630baa732d17a0ce71288de49db5626a75321bdba27051b9e9d0acc",
+      "modified_at": "2026-10-21T23:53:38.992608+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_checkpoint_loading.py",
+      "bytes": 2113,
+      "sha256": "0a02718475445c6a499d6ece9a50efec09173cd7a38cac3d960ed8b1928629ab",
+      "modified_at": "2026-10-14T20:20:28.051414+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_learning_dynamics.py",
+      "bytes": 844,
+      "sha256": "4bfc4c6ebd1c7eeb84e22e7568961c1f694bbdf3280a0123789635e496ee5d60",
+      "modified_at": "2026-10-14T15:36:55.509980+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_matcher.py",
+      "bytes": 2005,
+      "sha256": "dda0768e71e560c724e40f21eca56a4de369a4ec736a0b7d0464ab01e408a5f0",
+      "modified_at": "2026-10-13T16:41:47.113213+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_pseudo.py",
+      "bytes": 10371,
+      "sha256": "0a4a2f3f251a0d36db420b9ba5923ed8532734bb5562cb371ad9e1b1c38047e5",
+      "modified_at": "2026-10-14T01:14:11.912348+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_reviewing.py",
+      "bytes": 5543,
+      "sha256": "96ae4b13b70fcc01a01f0397535cd6d2288b1ec964b2474a20725e813d2f19a0",
+      "modified_at": "2026-10-14T21:34:11.350080+08:00"
+    },
+    {
+      "path": "adapters/tests/test_host_runtime.py",
+      "bytes": 19135,
+      "sha256": "bcdc23f7923a160e3d78f096e4ac543958dd99c81b41f4e89189a1dc5881f898",
+      "modified_at": "2026-10-14T00:33:04.307790+08:00"
+    },
+    {
+      "path": "adapters/tests/test_paired_config_loading.py",
+      "bytes": 548,
+      "sha256": "adbde5227e52a086562bf1572cc9b25eefe40c1888f39db12f87f45d32ba234d",
+      "modified_at": "2026-10-14T15:24:23.191040+08:00"
+    },
+    {
+      "path": "adapters/tests/test_reference_object_pipeline.py",
+      "bytes": 2596,
+      "sha256": "0f32be44892dd92bf1392973e3235d0339b8139531e7c6ca8c4899b9984c091a",
+      "modified_at": "2026-10-15T07:47:29.354255+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_checkpoints.py",
+      "bytes": 7686,
+      "sha256": "4d6237dd68460a0aad9b974ed99b3ae0fe4c991c0e58c38afd391ddda8f5dd87",
+      "modified_at": "2026-10-28T23:35:59.125991+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_dataset_inputs.py",
+      "bytes": 4309,
+      "sha256": "5eb5b894945105634e8b6ef49c81ba821a7c5e848a2efbe2928a458e2c0f7ea6",
+      "modified_at": "2026-10-20T01:03:09.911447+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_dataset_ldmr_stage.py",
+      "bytes": 4084,
+      "sha256": "ad24690c72c363f8150cf9a0321d17ec045866f45791ef589dddd623f3be5758",
+      "modified_at": "2026-10-22T08:01:27.982423+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_dataset_sequence.py",
+      "bytes": 4041,
+      "sha256": "9d6549f34297f3bb988acbc33f1d10d64e864643f33c4510f713cd3e5d89a62e",
+      "modified_at": "2026-10-20T07:38:45.265302+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_metrics.py",
+      "bytes": 8205,
+      "sha256": "98ea397c09ac8b357a8321fa1052b02b8f8d2122e8ad697b03471249fe3fc24d",
+      "modified_at": "2026-10-28T23:35:59.125991+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_paired_configs.py",
+      "bytes": 1428,
+      "sha256": "3f17d0b5ad9c7153eb5884d185a54c5156667941b1750c228457e8aa66d90eec",
+      "modified_at": "2026-10-14T15:25:08.471589+08:00"
+    },
+    {
+      "path": "adapters/tools/audit_tr3d_dataset_sequence.py",
+      "bytes": 3296,
+      "sha256": "cc1121af2fe899978bc4a07337ba5d1f85675f4cc32bc8cebe73fdfbdce1c5a1",
+      "modified_at": "2026-10-20T13:04:45.377388+08:00"
+    },
+    {
+      "path": "adapters/tools/collect_dataset_ld.py",
+      "bytes": 12404,
+      "sha256": "aa33cad0ca151d8f6cdeeaa998de748b79f14d81dabebabe5d3b31f214010e3c",
+      "modified_at": "2026-10-22T00:17:38.713216+08:00"
+    },
+    {
+      "path": "adapters/tools/collect_ld.py",
+      "bytes": 13137,
+      "sha256": "19dcbd0fecd5c39895e0429ff4e0cf6dd58d9d7fdb371d0ab3958b6764e592be",
+      "modified_at": "2026-10-22T12:32:34.980458+08:00"
+    },
+    {
+      "path": "adapters/tools/collect_tr3d_dataset_ld.py",
+      "bytes": 4266,
+      "sha256": "c596d62632018bdbf63153a1f89cfce8a05106d6b415115a26612fb3a09ed1a7",
+      "modified_at": "2026-10-22T08:06:56.375636+08:00"
+    },
+    {
+      "path": "adapters/tools/evaluate_stage.py",
+      "bytes": 4870,
+      "sha256": "ee08b7851755cb4a8aa6daaeabd955e14ed35c2cac8eb23ed02187502b34d27b",
+      "modified_at": "2026-10-22T12:35:07.332734+08:00"
+    },
+    {
+      "path": "adapters/tools/evaluate_tr3d_dataset_stage.py",
+      "bytes": 2747,
+      "sha256": "9fd81a98c1479d6939d59836d73ef4a20965eb2232d612edfd418579f778c076",
+      "modified_at": "2026-10-22T08:06:56.395635+08:00"
+    },
+    {
+      "path": "adapters/tools/export_dataset_infos.py",
+      "bytes": 4453,
+      "sha256": "cda4fbde75698ce36e3992097d1ced7aabc0e55422f919f44d322b7f1d376b3e",
+      "modified_at": "2026-10-20T07:39:54.609323+08:00"
+    },
+    {
+      "path": "adapters/tools/export_memory.py",
+      "bytes": 12643,
+      "sha256": "5434eb7d98977dfb95e7dd8ffa9345aebd600a5e069951464a39cfca8f30a23f",
+      "modified_at": "2026-10-22T12:32:34.980458+08:00"
+    },
+    {
+      "path": "adapters/tools/generate_dataset_pseudo.py",
+      "bytes": 8026,
+      "sha256": "29a971d41d8a801ea3ac089a46bfeb55c38b6a0f28fa43183880bc250f66fbc9",
+      "modified_at": "2026-10-22T00:20:52.994162+08:00"
+    },
+    {
+      "path": "adapters/tools/generate_pseudo.py",
+      "bytes": 7220,
+      "sha256": "74e4a7b3b0a6e9f0f2885cb460c89679cdb43f3a5936909a4b7ec91c228618e0",
+      "modified_at": "2026-10-28T22:42:49.427952+08:00"
+    },
+    {
+      "path": "adapters/tools/generate_tr3d_dataset_pseudo.py",
+      "bytes": 7397,
+      "sha256": "e4534a33c9164b34479768787820ceda2f1c19eaaf07d0018e2f190cc3ad323f",
+      "modified_at": "2026-10-20T12:53:16.404398+08:00"
+    },
+    {
+      "path": "adapters/tools/import_superpoints.py",
+      "bytes": 7083,
+      "sha256": "0c17d2e58ffc1f055120f97ae09b6cc12a83c040cee58388af6b148898bbe469",
+      "modified_at": "2026-10-13T11:09:07.809141+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_dataset_ldmr_stage.py",
+      "bytes": 1486,
+      "sha256": "92fd917655c0443f3e2ce4173ae373d1b1c139345da0fa0ebb77542e32086d25",
+      "modified_at": "2026-10-22T07:44:32.409862+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_scannet_scene.py",
+      "bytes": 5354,
+      "sha256": "6953e7c886d950cb4b498e65858debab0eb3c399dc9c801e517f21b1aa01b734",
+      "modified_at": "2026-10-13T07:40:17.624482+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_stage_infos.py",
+      "bytes": 3145,
+      "sha256": "54b37414c718ab077902c912355bba9083d423519a36b0f557fd2bb073aa0090",
+      "modified_at": "2026-10-22T12:30:06.797899+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_sunrgbd_host.py",
+      "bytes": 4861,
+      "sha256": "9d4abade9f5a0a0b755f2e07ce208fac6d8046a26829ec149794f62ca53de9ff",
+      "modified_at": "2026-10-22T12:28:08.463136+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_superpoints.py",
+      "bytes": 5720,
+      "sha256": "04424aa6245243736300d09ad3e984da1ef9ea73f22f4a375447202239b28fec",
+      "modified_at": "2026-10-13T09:58:59.892252+08:00"
+    },
+    {
+      "path": "adapters/tools/prepare_tr3d_dataset_ldmr_stage.py",
+      "bytes": 1770,
+      "sha256": "696f9f5a08e6b252cafe7f2c95e0c28d107da2989f172bdf37032d22b9ecd450",
+      "modified_at": "2026-10-22T08:06:56.375636+08:00"
+    },
+    {
+      "path": "adapters/tools/run_dataset_ldmr_sequence.py",
+      "bytes": 8246,
+      "sha256": "fc3d39948d2932b883b6627e0a657e5d19489866fc1de13b278043f61c7e446b",
+      "modified_at": "2026-10-22T08:07:19.906340+08:00"
+    },
+    {
+      "path": "adapters/tools/run_dataset_sequence.py",
+      "bytes": 7427,
+      "sha256": "7238aaa7c3d277c1848d044e4eda26b7b0a38d89b443f63e0c5c12c5f9f1134f",
+      "modified_at": "2026-10-20T11:26:06.724716+08:00"
+    },
+    {
+      "path": "adapters/tools/run_sequence.py",
+      "bytes": 17353,
+      "sha256": "8482f3c22bff5d3f17fb8afa8b38652b852b12f1e3d90e129ef7cf2b49b27da7",
+      "modified_at": "2026-10-28T23:35:59.125991+08:00"
+    },
+    {
+      "path": "adapters/tools/run_tr3d_dataset_sequence.py",
+      "bytes": 5142,
+      "sha256": "b11a87eef6343d2c76dc38a947fb555b75fb862f8f856d27c1f9fad44b90a97c",
+      "modified_at": "2026-10-20T13:06:55.781950+08:00"
+    },
+    {
+      "path": "adapters/tools/seal_class_result.py",
+      "bytes": 1025,
+      "sha256": "bda464f7cf44d05372a0e951e9a96be6f7d3543135ba1ecdd6b8e014cf758839",
+      "modified_at": "2026-10-22T11:18:52.452476+08:00"
+    },
+    {
+      "path": "adapters/tools/train_dataset_ldmr_stage.py",
+      "bytes": 6191,
+      "sha256": "90dee8367ea65d9446417541cc7ba25e5e84d56b4fba0d3789cdcc284a298a37",
+      "modified_at": "2026-10-22T08:01:27.978423+08:00"
+    },
+    {
+      "path": "adapters/tools/train_dataset_stage.py",
+      "bytes": 5831,
+      "sha256": "c0b6e4e366bf1b4aed1ee5a9b7b1256e16006e84ae4a84ebb9fcd94384251bb8",
+      "modified_at": "2026-10-20T11:26:06.636715+08:00"
+    },
+    {
+      "path": "adapters/tools/train_stage.py",
+      "bytes": 10295,
+      "sha256": "ba2d5aafd310d4821a3e2e31fef369d05fe22a571b4de28bbfe1f7ea3e131e4b",
+      "modified_at": "2026-10-22T12:32:34.980458+08:00"
+    },
+    {
+      "path": "adapters/tools/train_tr3d_dataset_stage.py",
+      "bytes": 6306,
+      "sha256": "4cce6c3377b120442f908b6896d4db2ff61551d54dfe50278166add81e1e20bd",
+      "modified_at": "2026-10-22T08:06:56.375636+08:00"
+    },
+    {
+      "path": "adapters/tools/update_dataset_bank.py",
+      "bytes": 2968,
+      "sha256": "2dedc387a70580a0ea2132db6afee257767ba915c2d45fc28bbc94409aa66d7f",
+      "modified_at": "2026-10-22T00:30:38.192827+08:00"
+    },
+    {
+      "path": "configs/_base_/class_mappings/scannet_dynamic_head_mappings.py",
+      "bytes": 15526,
+      "sha256": "299da31ea8006eea994d0b0e27590e23570a6d7472cefd6530c6e51ea25341ae",
+      "modified_at": "2026-10-22T12:13:11.220749+08:00"
+    },
+    {
+      "path": "configs/incremental/scannet/tr3d_dynamic_head_joint.py",
+      "bytes": 868,
+      "sha256": "9ef53b58eb58643327cc2c217350fcc4a7211fb60c0ac5c851badc90c49900e0",
+      "modified_at": "2026-10-22T12:13:11.220749+08:00"
+    },
+    {
+      "path": "configs/incremental/scannet/tr3d_dynamic_head_s10_4444433333_pseudo_only.py",
+      "bytes": 517,
+      "sha256": "89b033763cfcfbe71d4463247ac88c932fe0cb99254fb709ec2e163f03a0e8da",
+      "modified_at": "2026-10-22T11:02:22.284990+08:00"
+    },
+    {
+      "path": "configs/incremental/scannet/tr3d_dynamic_head_s3_15_10_10_pseudo_only.py",
+      "bytes": 514,
+      "sha256": "bb6acbe3919db32d0c6d36e10f93df985ab62f06cbb55a91e89bad2024679c91",
+      "modified_at": "2026-10-22T11:02:22.284990+08:00"
+    },
+    {
+      "path": "configs/incremental/scannet/tr3d_dynamic_head_s5_object_memory_random.py",
+      "bytes": 1032,
+      "sha256": "cdcd1ca5cad77767613df663fffd44edbe645ac469fda44c807435d39c38bec8",
+      "modified_at": "2026-09-08T11:07:18.514248+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_20x10x10_pseudo_only_521.py",
+      "bytes": 515,
+      "sha256": "8344850d613100715b3bcda5b9f1ddd0e5b01238136de36be9e2bad0ca1e6ac0",
+      "modified_at": "2026-10-22T11:02:22.284990+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_4x10_pseudo_only_6111111111.py",
+      "bytes": 518,
+      "sha256": "6c1de7e0463f225462c5c0e1aeeb8759ccc8930cf915efee5da5f236e6c76306",
+      "modified_at": "2026-10-22T11:02:22.284990+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_ld_design2_52211.py",
+      "bytes": 1637,
+      "sha256": "6dff2c99998a7b4794be1fec7cde9ed601365809795c07ab0ea28aa05de9f23f",
+      "modified_at": "2026-09-09T22:45:52.188890+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_ld_design2_reviewing_52211.py",
+      "bytes": 905,
+      "sha256": "48d708400b667e81c4626fd0197d89a1074deb066eee006e850bc7fd0f68e30c",
+      "modified_at": "2026-09-10T01:08:20.996805+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_ld_design2_reviewing_pseudo_52211.py",
+      "bytes": 887,
+      "sha256": "ae5a075cacff374b83936f44cd05f563cc81c062c7c4eea2cb23e30acbdb2a33",
+      "modified_at": "2026-09-10T08:12:50.176216+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_pseudo_dose25_52211.py",
+      "bytes": 218,
+      "sha256": "61ca674aa65703613ce5d1c3210372832d391040db195ea3e9ce4c30bd7266cf",
+      "modified_at": "2026-09-23T23:07:00.779761+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_pseudo_dose25_cosine_52211.py",
+      "bytes": 341,
+      "sha256": "1c9a10def996a3d4b133b0d8e4a855bbd52339a8dc496d7567579fd1b66feb81",
+      "modified_at": "2026-09-24T09:11:18.059598+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_pseudo_dose50_52211.py",
+      "bytes": 218,
+      "sha256": "eaf53fe8c1d53b4b2ff79a4ccf69cdda9f327fc846ca5197184c3e245bf3c5dc",
+      "modified_at": "2026-09-23T23:07:00.871760+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_random_52211.py",
+      "bytes": 1205,
+      "sha256": "01ede1a7020286e3028efe09c85b0d0c8b5ec64da614e986340f0af1dc50ad00",
+      "modified_at": "2026-09-09T22:14:28.983804+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_object_memory_random_pseudo_52211.py",
+      "bytes": 428,
+      "sha256": "840b8cf3f3016376b92dcd06553dc3783b091712cd924b39b4f6f5fa5762a303",
+      "modified_at": "2026-09-23T13:12:16.042817+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_pseudo_only_cosine_52211.py",
+      "bytes": 333,
+      "sha256": "6b97b77cd2d57355db6fb626a3ca71844b9b8a34afb73131139da06ca821cb75",
+      "modified_at": "2026-09-24T09:11:18.059598+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_pseudo_only_matched_52211.py",
+      "bytes": 207,
+      "sha256": "721ff53a859ace5535a14a3cd7acf598aec0d6b4f02e5fa112ce97830f17a642",
+      "modified_at": "2026-09-23T13:11:11.278738+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/week4_s10_object100_pseudo.py",
+      "bytes": 1609,
+      "sha256": "d55620ffc6d7e8ac25f0dbeb90f9ffef38c7e83492cb6e0bbb2b6416444097e2",
+      "modified_at": "2026-09-30T02:34:09.842749+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/week4_s10_object20_largest_pseudo.py",
+      "bytes": 189,
+      "sha256": "22490321ea14e31b035dd2700286bf67d5d84bc254fde6ebbc529625ee1b56af",
+      "modified_at": "2026-10-01T00:47:08.263228+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/week4_s10_object20_pseudo.py",
+      "bytes": 196,
+      "sha256": "24808615066b835da508560ba8f5b7851d90532cb86f9b6ffe036c0582b70241",
+      "modified_at": "2026-09-30T11:06:10.721882+08:00"
+    },
+    {
+      "path": "configs/incremental/sunrgbd/week4_s10_object50_pseudo.py",
+      "bytes": 203,
+      "sha256": "0d7d1abc74046f379a0e7bfa75841add0ef9d57ab985013cad348a7c9f7b4c56",
+      "modified_at": "2026-09-30T10:59:39.723357+08:00"
+    },
+    {
+      "path": "configs/memory/scannet_s5_ldmr.py",
+      "bytes": 200,
+      "sha256": "5773243997df8911a8d7531abf41ed64d3dcaea88e762ac0c7b942d33b99c087",
+      "modified_at": "2026-10-15T07:44:03.057873+08:00"
+    },
+    {
+      "path": "configs/memory/scannet_s5_random.py",
+      "bytes": 711,
+      "sha256": "984ab3d584b507204a92b19b3f3859ee3b56a7af3661a51484197a625e45849e",
+      "modified_at": "2026-10-13T00:27:46.879237+08:00"
+    },
+    {
+      "path": "configs/memory/scannet_s5_tr3d_obj.py",
+      "bytes": 1320,
+      "sha256": "87bb3081b3dcd6ff5b4da1120063d9f5ce1e9feb8ef7f7795b25f382579654cb",
+      "modified_at": "2026-10-15T09:19:34.705114+08:00"
+    },
+    {
+      "path": "configs/memory/sunrgbd_s5_ldmr.py",
+      "bytes": 200,
+      "sha256": "0fce4024f95c007182df4e88a7c39ab1c5c8c55975feeca7a8d69207d9ea0ce5",
+      "modified_at": "2026-10-15T07:44:03.057873+08:00"
+    },
+    {
+      "path": "configs/memory/sunrgbd_s5_random.py",
+      "bytes": 914,
+      "sha256": "c6d7cfc41814bb8b2cf2bac57440f5c4203349456a169f930fe55f84d9217f0a",
+      "modified_at": "2026-10-13T00:26:14.926468+08:00"
+    },
+    {
+      "path": "configs/memory/sunrgbd_s5_tr3d_obj.py",
+      "bytes": 1333,
+      "sha256": "0b51a873a192b2452cd62e6848c1c283ba06db7643a3a604dc1f4196db605074",
+      "modified_at": "2026-10-15T09:19:34.789109+08:00"
+    },
+    {
+      "path": "docs/checkpoint_validation.md",
+      "bytes": 8831,
+      "sha256": "6bab12c228b2c97e311966a69bef0bd9609fccc96835db9f7b480329f04cda0d",
+      "modified_at": "2026-10-13T23:00:38.710386+08:00"
+    },
+    {
+      "path": "docs/codebase_validation.md",
+      "bytes": 3970,
+      "sha256": "6e9e7b82ca5eb9fa62dd571fcf4a41265422bb3e37e69981d277af412af95243",
+      "modified_at": "2026-10-20T12:18:54.336393+08:00"
+    },
+    {
+      "path": "docs/correctness_investigation.md",
+      "bytes": 13139,
+      "sha256": "b17e4c5c7974c19a8682b5fe1e9029e5e34d3c2c73a3ae13fe6bda993bc1e830",
+      "modified_at": "2026-10-14T20:22:24.888611+08:00"
+    },
+    {
+      "path": "docs/dataset_incremental.md",
+      "bytes": 13033,
+      "sha256": "4fd090dfdb3d76a14a440103603b4e6d488003f04018bbec9bf99380b98e81b1",
+      "modified_at": "2026-10-20T13:12:00.761263+08:00"
+    },
+    {
+      "path": "docs/dataset_method_lineage.md",
+      "bytes": 11121,
+      "sha256": "767d9d860c8474118de132c7dab41f1329a004ea0b03924badb6888241ecedfe",
+      "modified_at": "2026-10-22T08:13:58.484609+08:00"
+    },
+    {
+      "path": "docs/legacy_install.md",
+      "bytes": 5559,
+      "sha256": "ea8d970824a1cfdbf9c9c530254ac4c957dafde59b8e73dbfa70f297dcc2aba0",
+      "modified_at": "2026-10-14T01:17:18.009581+08:00"
+    },
+    {
+      "path": "docs/memory_banks.md",
+      "bytes": 13970,
+      "sha256": "07a0f756588bcd8453aa6ff31594cd95c76f3305e2ca3ce471949d5cf344e18e",
+      "modified_at": "2026-10-15T11:30:30.748167+08:00"
+    },
+    {
+      "path": "docs/memory_methods_and_results.md",
+      "bytes": 628,
+      "sha256": "e16288eb0a1f643bff6dac1d6d8d75a088f9dd0db6179e0488d771fc86dcc4f8",
+      "modified_at": "2026-10-15T11:29:40.028934+08:00"
+    },
+    {
+      "path": "docs/reference_methods.md",
+      "bytes": 13558,
+      "sha256": "0db9d505d2362b22d5f72cb72bd55f3911271851c5c0d3fcc6cd8531b983ef1c",
+      "modified_at": "2026-10-26T23:59:56.232638+08:00"
+    },
+    {
+      "path": "docs/researcher_handoff.md",
+      "bytes": 8736,
+      "sha256": "f23a41d4711c068d51cce521175891acd78a8a363bf3eccc94a76c3a3faec04e",
+      "modified_at": "2026-10-28T23:43:19.467366+08:00"
+    },
+    {
+      "path": "docs/researcher_handoff_history_20261014.md",
+      "bytes": 22100,
+      "sha256": "40f9ba2b9b9eeabd1d35f16501d75c6f6584f37ad3337d9bee5b692fffe41a5b",
+      "modified_at": "2026-10-14T22:40:20.497621+08:00"
+    },
+    {
+      "path": "docs/results/checkpoint_validation.json",
+      "bytes": 14486,
+      "sha256": "d8300d0ea0f34732b97a82e7becaf157a24b5bfecf494819db769ce47f20a442",
+      "modified_at": "2026-10-13T23:00:38.706386+08:00"
+    },
+    {
+      "path": "docs/results/correctness_investigation.json",
+      "bytes": 48510,
+      "sha256": "7ff266e8bae9e5f8e7d96d9dec7bef72a92cc3c07d607aed12c32a9ec9963336",
+      "modified_at": "2026-10-13T23:00:38.710386+08:00"
+    },
+    {
+      "path": "docs/results/current_validation.json",
+      "bytes": 3828,
+      "sha256": "4069c2b66aeefe7c1882b6a2ffbc1b1b5dad7b0368b131897f3d84cf87d58707",
+      "modified_at": "2026-10-15T11:29:40.028934+08:00"
+    },
+    {
+      "path": "docs/results/legacy_install.json",
+      "bytes": 23525,
+      "sha256": "20c042f6ad8a652019314b30f5e93a3328013279a7eee4e26c4bcaf4e63dcca2",
+      "modified_at": "2026-10-14T01:17:17.521588+08:00"
+    },
+    {
+      "path": "docs/results/memory_evidence.json",
+      "bytes": 14364,
+      "sha256": "e9a45b8507e747a36a9ddb58ddf0cf5b65f93fd5f29ccaafff91c567290330c2",
+      "modified_at": "2026-10-13T00:52:52.386018+08:00"
+    },
+    {
+      "path": "docs/results/reference_alignment.json",
+      "bytes": 25415,
+      "sha256": "7c165d5f1d691d83173f09828dec70a16b45daa93389fc8f72c3082c9f0984b6",
+      "modified_at": "2026-10-15T08:16:10.794579+08:00"
+    },
+    {
+      "path": "docs/results/reference_correctness.json",
+      "bytes": 13394,
+      "sha256": "f593c229006ec927da4994211beb4c0674c3accbec1476a20f443a4c29c525d4",
+      "modified_at": "2026-10-15T09:47:59.289797+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_checkpoint_loading.json",
+      "bytes": 10322,
+      "sha256": "54cecd02df26b48146149b00b484b2f8066dac5cc53119a6f388cad88609b60c",
+      "modified_at": "2026-10-14T20:29:51.831944+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_integration.json",
+      "bytes": 120489,
+      "sha256": "07304f20ad66e480c51f8d0caf0a48c3f0353ee32ea6e05ac37fde68a54d2a70",
+      "modified_at": "2026-10-13T23:38:31.640065+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_object_design2_integration.json",
+      "bytes": 2022,
+      "sha256": "522680ee7354b2364fb1e53346ca78d4e072a212a49761f5ddb161f814a9e3d4",
+      "modified_at": "2026-10-14T21:30:44.369694+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_object_reviewing_integration.json",
+      "bytes": 3322,
+      "sha256": "a00f0cede851bd319cb59c4ca308aa58020524d9a74c4c8b847296fd12f7c83a",
+      "modified_at": "2026-10-14T21:48:31.062392+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_paired_pseudo.json",
+      "bytes": 8069,
+      "sha256": "6617ee9b262bf70922d2c24f4a72197ea3b765dd6b455e79acc8eaca25e1838d",
+      "modified_at": "2026-10-14T15:29:09.042140+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_pseudo.json",
+      "bytes": 3830,
+      "sha256": "45b3f6c3b89dd488701b13dee867f1fe8b03eedc596a668f30bc55fa0afb6cf1",
+      "modified_at": "2026-10-14T01:17:18.009581+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_pseudo_five_stage.json",
+      "bytes": 859,
+      "sha256": "a613ab325506d24eb2e2adc7ae90eb2ed27d25fedbc695bd07fed1ac9a69b71e",
+      "modified_at": "2026-10-14T08:35:53.009085+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_pseudo_sequences.json",
+      "bytes": 2465,
+      "sha256": "d158927dbeeb301f5f093c7d13b013a9e148d3269cd16b0982bcc3535c67bdb5",
+      "modified_at": "2026-10-14T08:29:31.283410+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_scene_design2_integration.json",
+      "bytes": 5309,
+      "sha256": "e1fb2d6c5e158d51885091399b4795f597e3e3ef384804e5e359a3b465972b68",
+      "modified_at": "2026-10-14T20:54:01.534698+08:00"
+    },
+    {
+      "path": "docs/results/unidet3d_scene_reviewing_integration.json",
+      "bytes": 8656,
+      "sha256": "21edfe1936f1d9455bfe1f8ff95fbf8c28e1368eef29728dea2c37c5a4dc051f",
+      "modified_at": "2026-10-14T21:13:17.579630+08:00"
+    },
+    {
+      "path": "docs/results/week5_full_data_snapshot.json",
+      "bytes": 58859,
+      "sha256": "79f623bb55f069d558dbe8a767c2ce38f085bd2914197d1c005e1027a0645c3d",
+      "modified_at": "2026-10-15T07:26:18.827642+08:00"
+    },
+    {
+      "path": "docs/unidet3d_paired_pseudo_validation.md",
+      "bytes": 3757,
+      "sha256": "e794ce0f3a150f5aaaf85d159c65e67328b7a68912af7d48fa396d419bb278ba",
+      "modified_at": "2026-10-14T20:22:24.888611+08:00"
+    },
+    {
+      "path": "docs/unidet3d_port.md",
+      "bytes": 8356,
+      "sha256": "261069caa72a818b5f53adec1c8e073a6d5ede5a674e8c8bb1c0beb5a1bcbb35",
+      "modified_at": "2026-10-13T11:41:54.326182+08:00"
+    },
+    {
+      "path": "docs/unidet3d_validation.md",
+      "bytes": 2355,
+      "sha256": "59b2564a8cbd4eeff683c210b5875579afc1dd680849eeee4115d90effdeb968",
+      "modified_at": "2026-10-15T11:29:40.028934+08:00"
+    },
+    {
+      "path": "mmdet3d/core/evaluation/scene_class_stats.py",
+      "bytes": 12122,
+      "sha256": "e26ca3d11732976876694001e09719f509542e79fbae3198266f23b4e8937553",
+      "modified_at": "2026-10-15T09:29:49.468028+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/__init__.py",
+      "bytes": 2836,
+      "sha256": "4dbd9df7297552e798a711400975a81c0cd7ce62be6509f1050dd4f2353ea69f",
+      "modified_at": "2026-09-07T11:57:08.992973+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/incremental_scannet.py",
+      "bytes": 170916,
+      "sha256": "3cb447745a706372e36ba2749f273f504cf79011dc14e7254a721d2c030f383d",
+      "modified_at": "2026-10-14T20:58:00.340933+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/incremental_sunrgbd.py",
+      "bytes": 54151,
+      "sha256": "ae184a418435750659b550b6a8f530022e99633ab3da55810d4c5b7c74099492",
+      "modified_at": "2026-10-15T09:19:57.755899+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/memory_bank/scene_checkpoint.py",
+      "bytes": 4745,
+      "sha256": "171ec9633f1e23f471bb4e53c07ed12c6145c2cc7d4facf2f5343e5494a25c8e",
+      "modified_at": "2026-10-13T00:47:55.733159+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/memory_bank/source_cache.py",
+      "bytes": 1659,
+      "sha256": "ed561e76029a130137f91ecb96d2b880f1520a778faf22bd4a2c9f642b47b9f9",
+      "modified_at": "2026-10-13T00:45:55.916037+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/memory_bank/state_io.py",
+      "bytes": 670,
+      "sha256": "fc9dacb587f296eadf11dcefa1aafcab5157dec00c65d81b48ab7c8cdcd17bd1",
+      "modified_at": "2026-10-13T00:39:42.377771+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/object_memory_bank.py",
+      "bytes": 40815,
+      "sha256": "dcfbe74d409a0c830be120a55471aa099704ab6e887aacbef5f68f08367c7dba",
+      "modified_at": "2026-10-15T09:20:57.676954+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/object_memory_bank_handler.py",
+      "bytes": 18570,
+      "sha256": "b8f0f6f98b17f5b49dd2c5bd8f7a71b08f113bd52d824a9d42e54d605f42543a",
+      "modified_at": "2026-10-13T00:50:31.145039+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/pipelines/exemplar_insertion.py",
+      "bytes": 24239,
+      "sha256": "563169dc787f3fa7e2513a20bd180c9ce1df479d9aaba508f78900a2ea9a90cb",
+      "modified_at": "2026-10-15T08:00:30.102577+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/scene_memory_bank.py",
+      "bytes": 238307,
+      "sha256": "d409f9bf8ffb581bdf3c1ade1555e11c7a30d87cb8eea0ca41b2d218e2a8f1f5",
+      "modified_at": "2026-10-13T00:39:42.381772+08:00"
+    },
+    {
+      "path": "mmdet3d/datasets/sunrgbd_dataset.py",
+      "bytes": 17285,
+      "sha256": "b2ff1d5fad52cd9192a927e0bc364672f3cd586c32d733b1f955b753990c90dc",
+      "modified_at": "2026-10-13T11:17:32.191000+08:00"
+    },
+    {
+      "path": "mmdet3d/utils/learning_dynamics_scoring.py",
+      "bytes": 47341,
+      "sha256": "54fc16650ba5f6b806c25eea121c67d79c02872d5e8ceacb396bcf5a00c46e01",
+      "modified_at": "2026-10-14T15:49:08.251371+08:00"
+    },
+    {
+      "path": "mmdet3d/utils/reviewing_sampling.py",
+      "bytes": 8478,
+      "sha256": "64ade7d4155d52830c7c3bc7a92966b4a248e662703f210f962bb14cfc9d8c89",
+      "modified_at": "2026-10-14T20:58:00.336933+08:00"
+    },
+    {
+      "path": "mmdet3d/utils/tr3d_checkpoint.py",
+      "bytes": 1874,
+      "sha256": "519bbe71365a6da5e8c2430268a05a1f8e9c27e5619804b5377531b50d47b3ca",
+      "modified_at": "2026-10-13T11:12:08.919862+08:00"
+    },
+    {
+      "path": "requirements/legacy-cu113-tested.txt",
+      "bytes": 3467,
+      "sha256": "8cc05e247fae51b5af144f59a65e59796e3e4446724c14a4ffb467b3b2b1e220",
+      "modified_at": "2026-10-14T01:09:21.960189+08:00"
+    },
+    {
+      "path": "requirements/legacy-cu113.txt",
+      "bytes": 585,
+      "sha256": "1d8aacd4a8f6aaf6b5bd30ef251d23b7e6cd9b7204b8f4020bc06bca6e8e219b",
+      "modified_at": "2026-10-14T00:18:01.220331+08:00"
+    },
+    {
+      "path": "requirements/runtime.txt",
+      "bytes": 390,
+      "sha256": "e1e9fb0fc514c78fc4565b56fe8b58aca9d40d079b0d05fb9f827a393d74ca59",
+      "modified_at": "2026-10-14T00:18:01.220331+08:00"
+    },
+    {
+      "path": "tests/reference_fixtures/sun_zero_height_gt.json",
+      "bytes": 4338,
+      "sha256": "e594779b27c37903e7f93c7651b9c6c947a34f17daa67e7ca310ce517583a3da",
+      "modified_at": "2026-10-15T09:32:20.161108+08:00"
+    },
+    {
+      "path": "tests/reference_fixtures/tr3d_obj_bank.json",
+      "bytes": 2277,
+      "sha256": "ca3b7474b5056729896c7fbc61cdfcd78dbe3daf204260103c75b216143e1b83",
+      "modified_at": "2026-10-15T07:50:14.126778+08:00"
+    },
+    {
+      "path": "tests/reference_fixtures/tr3d_obj_real_crop.json",
+      "bytes": 10217,
+      "sha256": "44c2ca0df24e412bdd7d82154a79321438bc7cb80cd1045737d7b66a82d26ccb",
+      "modified_at": "2026-10-15T09:27:01.696022+08:00"
+    },
+    {
+      "path": "tests/test_dataset_bank_state.py",
+      "bytes": 5447,
+      "sha256": "728d6056e6f4ab1aacc1dddecb8d401ef952c971d900da722f6225782319dce8",
+      "modified_at": "2026-10-22T00:20:22.354625+08:00"
+    },
+    {
+      "path": "tests/test_dataset_collection.py",
+      "bytes": 3142,
+      "sha256": "ba196e900778a4baf6ff05ebd4299ca1fe185d444d69b25c7261e0e14767ddac",
+      "modified_at": "2026-10-20T11:25:16.280331+08:00"
+    },
+    {
+      "path": "tests/test_dataset_incremental_protocol.py",
+      "bytes": 3321,
+      "sha256": "e5b603d22b8fcf5918fda9ba7a3785f5afca8a346732f052c9dec6704ba816ca",
+      "modified_at": "2026-10-20T00:58:58.105996+08:00"
+    },
+    {
+      "path": "tests/test_dataset_ldmr_sequence.py",
+      "bytes": 9953,
+      "sha256": "b39c861af3ff60c21c703689743ae27e6f976d12f98767576d135d9f8da7bf14",
+      "modified_at": "2026-10-22T08:02:45.732083+08:00"
+    },
+    {
+      "path": "tests/test_dataset_learning_dynamics.py",
+      "bytes": 8186,
+      "sha256": "6ff030822546ac9b8a841e5e457b1ca6573e11455bcc06a5900d9a29c1fa2138",
+      "modified_at": "2026-10-20T12:18:23.372729+08:00"
+    },
+    {
+      "path": "tests/test_dataset_pseudo.py",
+      "bytes": 1927,
+      "sha256": "4ce13d7db41dccbdf94bcc5e19d8dc5d1058a953290ab88ee293d57bdd1c98d3",
+      "modified_at": "2026-10-20T07:31:48.484094+08:00"
+    },
+    {
+      "path": "tests/test_eval_incremental_stage_detection.py",
+      "bytes": 6240,
+      "sha256": "14ea9813571057946ca41d31501d40110dbcf0c7981eeb8d32613be469d376d0",
+      "modified_at": "2026-10-13T11:28:47.350065+08:00"
+    },
+    {
+      "path": "tests/test_evaluation_artifacts.py",
+      "bytes": 1896,
+      "sha256": "42feaa58d2979c2d6043c30719bb2f17b099fea93603501c286b2a246915b83b",
+      "modified_at": "2026-10-13T11:22:23.884696+08:00"
+    },
+    {
+      "path": "tests/test_exemplar_insertion.py",
+      "bytes": 4626,
+      "sha256": "37a0eeec10a7e5aff932b330d3207952c5b09f40ceb2f179667432ed8fa86d95",
+      "modified_at": "2026-10-13T14:19:15.447425+08:00"
+    },
+    {
+      "path": "tests/test_import_superpoints.py",
+      "bytes": 4073,
+      "sha256": "0232c110c9ddd791f4f0ae67c8ba4bf82c2457001c4060d9ec73236783207731",
+      "modified_at": "2026-10-13T11:09:48.341830+08:00"
+    },
+    {
+      "path": "tests/test_incremental_stage_lr_config.py",
+      "bytes": 3950,
+      "sha256": "7e94e47fd08c8e7aa29e68631aac25b10b341eff749293d00ec8fb35b800258f",
+      "modified_at": "2026-10-15T08:04:53.419862+08:00"
+    },
+    {
+      "path": "tests/test_ld_snapshot_loading.py",
+      "bytes": 3410,
+      "sha256": "3d7d9b8d87f88134ea6067327a7386f80d929b08cd65680e2685ceb0ebf55737",
+      "modified_at": "2026-10-14T20:06:16.418973+08:00"
+    },
+    {
+      "path": "tests/test_memory_mode_config.py",
+      "bytes": 5425,
+      "sha256": "3747f6ab78c3755bbeb02e80ee58b765c5b99a68af5ed4f93f8cbf0ee7a2821a",
+      "modified_at": "2026-10-13T07:25:59.655321+08:00"
+    },
+    {
+      "path": "tests/test_memory_population_cache.py",
+      "bytes": 3035,
+      "sha256": "b54e2c1d14334a0539bccb05f70a10eaea7721a787b74b2cfe0d24561c8ab3da",
+      "modified_at": "2026-10-13T00:47:07.756318+08:00"
+    },
+    {
+      "path": "tests/test_object_memory_bank.py",
+      "bytes": 10741,
+      "sha256": "2e2d22e65bd72f65a72aea5b33403c210d5f3f4f3d4cf478b3be97bbc25f7416",
+      "modified_at": "2026-10-14T23:36:36.418287+08:00"
+    },
+    {
+      "path": "tests/test_object_memory_pipeline_wiring.py",
+      "bytes": 4034,
+      "sha256": "32923517e9de0c3361e67741a92c42f418c8e22041dae8261752c17c01f17134",
+      "modified_at": "2026-09-10T08:05:25.580949+08:00"
+    },
+    {
+      "path": "tests/test_object_memory_state_validation.py",
+      "bytes": 5268,
+      "sha256": "6426d4e8ed9143791c9f874ced8eb5cc2f8d6cfd088d0769949644f90df11d2e",
+      "modified_at": "2026-10-13T00:53:52.808341+08:00"
+    },
+    {
+      "path": "tests/test_object_memory_visualizer.py",
+      "bytes": 2361,
+      "sha256": "95bc68c049eb3ea21bf7ecd646e60adf1b5be7f26a43c69df90e744ccb089ab8",
+      "modified_at": "2026-09-10T15:51:44.846516+08:00"
+    },
+    {
+      "path": "tests/test_pseudo_checkpoint_selection.py",
+      "bytes": 1319,
+      "sha256": "d1e911b2fdcf65ff0e8ea93af90eb1950e940985f7ea2867fc1d314fadb3872b",
+      "modified_at": "2026-10-13T15:59:06.625081+08:00"
+    },
+    {
+      "path": "tests/test_reference_object_policy.py",
+      "bytes": 5812,
+      "sha256": "de621f44b78e8227c96667dbc8ca94199a606df9732371a7f3a99e2d0d279bad",
+      "modified_at": "2026-10-15T09:27:01.824018+08:00"
+    },
+    {
+      "path": "tests/test_scene_class_stats_reference.py",
+      "bytes": 1026,
+      "sha256": "f87dd571b34122fad658c26013c81550cd9a36d888af3714e7afea049a5b3e2e",
+      "modified_at": "2026-10-15T09:32:20.669100+08:00"
+    },
+    {
+      "path": "tests/test_scene_memory_checkpoint.py",
+      "bytes": 5158,
+      "sha256": "c9256cea2d3b24ea21439c1b43259a53479688b5bd0cde3c032f6c61feb2795a",
+      "modified_at": "2026-10-13T00:41:56.326139+08:00"
+    },
+    {
+      "path": "tests/test_sunrgbd_evaluation_scope.py",
+      "bytes": 1869,
+      "sha256": "123518b1394e7f70a12a03e6b9c08551d290b0ac4bb5595777e0629aff3f1793",
+      "modified_at": "2026-10-13T11:17:32.203000+08:00"
+    },
+    {
+      "path": "tests/test_sunrgbd_object_point_selection.py",
+      "bytes": 1949,
+      "sha256": "b2d585076d85ad3462f1adeb84accc0886f732b331d2e1350f9f35dc7dd5c075",
+      "modified_at": "2026-10-01T10:18:58.502402+08:00"
+    },
+    {
+      "path": "tests/test_tr3d_checkpoint.py",
+      "bytes": 2116,
+      "sha256": "5c172c270c4baf45b4154f9bf3eacdfdb33c2d8f1ea9ed9a482856029186cab4",
+      "modified_at": "2026-10-13T11:12:08.919862+08:00"
+    },
+    {
+      "path": "tests/test_tr3d_dataset_incremental.py",
+      "bytes": 10765,
+      "sha256": "fd65fbd68eb89980903850981b472f6bccc686bb5780240f8e6f5ebb510ebf3b",
+      "modified_at": "2026-10-20T12:54:21.910676+08:00"
+    },
+    {
+      "path": "tests/test_tr3d_dataset_sequence.py",
+      "bytes": 8243,
+      "sha256": "603c4ba67ab8142603cde4c4de7b874a3a6ed72551b9ee2e4eb3934c528f6a95",
+      "modified_at": "2026-10-20T13:06:55.781950+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_base_import.py",
+      "bytes": 5561,
+      "sha256": "9b82a3466db935d44338ec98ffff6aed93ccdb16186e71c53d8f3c559d39c310",
+      "modified_at": "2026-10-27T10:48:50.509171+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_checkpoint_audit.py",
+      "bytes": 6656,
+      "sha256": "47f128f5b2d5e2436cf847fb2b3cbdbe4c31d606735f3669a01b65ac6378ed58",
+      "modified_at": "2026-10-14T20:20:57.082689+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_checkpoints.py",
+      "bytes": 4653,
+      "sha256": "5ab530792a6c4b0bb7d619469d287f7b0cddc7e3059e42febb67c539e17fa6ea",
+      "modified_at": "2026-10-14T20:20:28.047414+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_class_policies.py",
+      "bytes": 3025,
+      "sha256": "9805b6daa1fe8270aae2d8b43f6ba58b103a575386d4d09bd58d095512d6dd29",
+      "modified_at": "2026-10-22T10:56:14.516912+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_class_results.py",
+      "bytes": 9550,
+      "sha256": "6c9b6e40cfe913f90765346903f48ff3aa0486de8651ad897f640df5ad69e583",
+      "modified_at": "2026-10-27T10:50:06.732485+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_collection.py",
+      "bytes": 5564,
+      "sha256": "5b5b10075977a8a2bb515ff447cd6b2eae7ab59365d65d22575e40c04315d07f",
+      "modified_at": "2026-10-14T21:05:57.763350+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_data.py",
+      "bytes": 13050,
+      "sha256": "886b7395cae70f5688db9513142b281b52cf2dbceeb830ca2af23f2018c78c84",
+      "modified_at": "2026-10-15T09:32:20.753098+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_joint_recipe.py",
+      "bytes": 1865,
+      "sha256": "892fc20dfca7ef2ebb4b06179d090f4c5b1e01b604a5c11dd6cf57eba89eab04",
+      "modified_at": "2026-10-22T12:14:18.076040+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_learning_dynamics.py",
+      "bytes": 6339,
+      "sha256": "9f03a1103baf92f6892bbacd366020267f57cf5aea9905546dc2971cddb6fb23",
+      "modified_at": "2026-10-14T20:06:16.418973+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_memory_export.py",
+      "bytes": 6217,
+      "sha256": "0c208708864c14bbbbc834fa70bd5e7669313a7399526ecf99ff8c230918acf8",
+      "modified_at": "2026-10-13T10:49:36.892870+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_metric_audit.py",
+      "bytes": 7377,
+      "sha256": "6bba9c57cf80620f5e487064b04bd4df7f9e6f6dcb1c62774a469d903fde001a",
+      "modified_at": "2026-10-22T11:16:11.834947+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_metrics.py",
+      "bytes": 1017,
+      "sha256": "c92bcc24280d7731e7b34703b67fe6eccfdbb10146fd91ed573d7ac00e47dde8",
+      "modified_at": "2026-10-13T12:52:35.708860+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_objects.py",
+      "bytes": 6282,
+      "sha256": "eb149c7c097ae8fc6accea8ee06e876702c70d4a8be86da2a828faa8acd00ee5",
+      "modified_at": "2026-10-13T07:33:17.746505+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_paired_audit.py",
+      "bytes": 2688,
+      "sha256": "cac0b6d948b7a43013cbd815c60dd9d8bcc5b9b312daac48823148fa4898fa98",
+      "modified_at": "2026-10-14T15:24:23.191040+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_processes.py",
+      "bytes": 3837,
+      "sha256": "0a1530323a8ae35a3dfb00319195d1baf3f6fc0a3bcc182a4b7b154f83fc578d",
+      "modified_at": "2026-10-14T22:31:38.016774+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_protocol.py",
+      "bytes": 7430,
+      "sha256": "d600064cbb6483fe1b9f82c23decbdae0ae930dbf8245a37d3ada59d43ce5573",
+      "modified_at": "2026-10-22T12:14:18.072040+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_pseudo.py",
+      "bytes": 6930,
+      "sha256": "baa727f45e85ba5fc66f94210a7ea9c6ae13eae332476978f1c1ce9d63236fe7",
+      "modified_at": "2026-10-28T22:47:03.392182+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_recovered_base.py",
+      "bytes": 2502,
+      "sha256": "bf4a8b3f759df2c8ac40e97e88db83a91a81789bd1c635b7743a6aad04f438e0",
+      "modified_at": "2026-10-28T23:37:22.307824+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_reviewing.py",
+      "bytes": 5652,
+      "sha256": "db4b25987ea8e91ce1eebfc1f1b3bf258d4137be9c66ac8e21b15c7018e1837d",
+      "modified_at": "2026-10-22T11:15:40.043441+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_selection.py",
+      "bytes": 10653,
+      "sha256": "3d974b68e35a00ef7c37ac695fce5dad418ec17d0eb86a1ad990246fa846ad94",
+      "modified_at": "2026-10-22T12:35:07.328733+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_sequence.py",
+      "bytes": 9477,
+      "sha256": "cd31072bfb09a255e13ee4b26a6e3b4f927cfeda1a549dacb87a79850d6632b6",
+      "modified_at": "2026-10-14T20:44:19.739182+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_stage_schedule.py",
+      "bytes": 7381,
+      "sha256": "566e21db587b03d788ca3083dd0d3408250456b226fcbcf73b99c3b5d49b5447",
+      "modified_at": "2026-10-28T00:23:47.051321+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_sunrgbd.py",
+      "bytes": 4619,
+      "sha256": "5743512a5475dc6ea22ff83ea63180a58a3521d33f8255061497cb22d88db0bd",
+      "modified_at": "2026-10-22T12:36:54.833369+08:00"
+    },
+    {
+      "path": "tests/test_unidet3d_trajectories.py",
+      "bytes": 6456,
+      "sha256": "8c9919a6cbb7620ea1dff04189e5132fc78b454842bd004084332bc0173827b7",
+      "modified_at": "2026-10-14T15:46:11.329825+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/audit_object_replay_support.py",
+      "bytes": 5008,
+      "sha256": "a40dc3635322fbfc86887637bf949c14f248a9e225571417144f2edac1431c88",
+      "modified_at": "2026-09-23T13:13:57.430602+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/audit_sunrgbd_pseudo_coverage.py",
+      "bytes": 4926,
+      "sha256": "0eea96d41b73ceb1a89a115a23b2fa9da9e697c5ca65957954ec6f36e966e049",
+      "modified_at": "2026-09-23T13:18:16.244616+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/visualize_object_memory_bank.py",
+      "bytes": 11181,
+      "sha256": "e10c4071cfb0e590bca67ad8c6cca1de833928658cf22738c8191dc78bdf19b4",
+      "modified_at": "2026-09-10T12:11:50.934200+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/visualize_object_memory_bank_comparison.py",
+      "bytes": 6991,
+      "sha256": "32bac43109bd4b15fad30c3544d0e40a0acc96c6bd0efe142a3b5d04a8f05543",
+      "modified_at": "2026-09-10T16:13:12.083885+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/visualize_object_memory_insertions.py",
+      "bytes": 9781,
+      "sha256": "4538d72df8ee4b55f38fa5bdcfd3ae4044b765e43bb42a79b16ddd82fe8c7bf2",
+      "modified_at": "2026-09-10T14:23:59.379480+08:00"
+    },
+    {
+      "path": "tools/analysis_tools/visualize_object_memory_progress.py",
+      "bytes": 2473,
+      "sha256": "63ea87fc7e2e18d5b8a7287b3300a026e933a7f3db98f524ee84ab4d41790a53",
+      "modified_at": "2026-09-10T16:13:12.347881+08:00"
+    },
+    {
+      "path": "tools/check_legacy_install.py",
+      "bytes": 4125,
+      "sha256": "9b2b14a34a616f4ceb6285dadce3bdddabd45e9fdcd69638d2f8448b5216f768",
+      "modified_at": "2026-10-14T00:24:27.690696+08:00"
+    },
+    {
+      "path": "tools/convert_tr3d_checkpoint.py",
+      "bytes": 2296,
+      "sha256": "626315e842f181a04644ce5e7903900e33f5264f574a17cf319ff15062334f81",
+      "modified_at": "2026-10-13T11:23:59.341106+08:00"
+    },
+    {
+      "path": "tools/eval_incremental.py",
+      "bytes": 25823,
+      "sha256": "82cec8738b882c93ccc95d982bbe759b7e7b2ad00fc58ce738d2ae745cfec105",
+      "modified_at": "2026-10-13T11:28:47.350065+08:00"
+    },
+    {
+      "path": "tools/evaluation_artifacts.py",
+      "bytes": 2676,
+      "sha256": "36a8356ee8059ad434464062677974c676a8901b48fac4cb69cdb811032f8d29",
+      "modified_at": "2026-10-13T11:22:23.884696+08:00"
+    },
+    {
+      "path": "tools/incremental_scene/cfg_utils.py",
+      "bytes": 4825,
+      "sha256": "cd3a63615a798509d0a813685babdd4f25f48a7e9890ae8fcc4f3689eef36388",
+      "modified_at": "2026-10-15T08:04:33.896339+08:00"
+    },
+    {
+      "path": "tools/incremental_scene/memory_config.py",
+      "bytes": 3799,
+      "sha256": "8b5a81201ca29224c8b9da6fac634690aa10b3eefb77a2932264fd0b36296d2e",
+      "modified_at": "2026-10-13T00:28:05.027392+08:00"
+    },
+    {
+      "path": "tools/incremental_scene/pseudo_pipeline.py",
+      "bytes": 4832,
+      "sha256": "fb1e5a18150eb1c66bb8c40ceb50e2a126f8366c9920414f5c4d22b48e4b70cd",
+      "modified_at": "2026-10-13T15:59:06.617081+08:00"
+    },
+    {
+      "path": "tools/test.py",
+      "bytes": 12305,
+      "sha256": "781f5b551f8bf34f7fd029515f829bab5b57025bdb09450194a460787f86bb29",
+      "modified_at": "2026-10-13T11:22:23.884696+08:00"
+    },
+    {
+      "path": "tools/train_incremental.py",
+      "bytes": 408,
+      "sha256": "ba718ce6d9fd7f93125327bc680603e59d52142ce36a6f6d3c4874d6112337bb",
+      "modified_at": "2026-10-13T00:26:14.902468+08:00"
+    },
+    {
+      "path": "tools/train_incremental_scene.py",
+      "bytes": 447665,
+      "sha256": "a8c9993af47ad9b7ce43b7c1207efe8dba50a8a53f5151631afbf94d65a19e70",
+      "modified_at": "2026-10-15T08:04:33.988337+08:00"
+    }
+  ]
+}

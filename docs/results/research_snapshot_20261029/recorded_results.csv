@@ -1,0 +1,39 @@
+table,backbone,method,result,column,value,kind,source
+1A,TR3D,LDMR,Reproduced,SUN 5-stg,23.90482872724533,fresh full training and final checkpoint re-evaluation,week6_runs/tr3d_sun40_s5_ldmr_seed200_evaluation.json
+1B,TR3D,LDMR,Reproduced,SUN 5-stg,14.108134806156158,fresh full training and final checkpoint re-evaluation,week6_runs/tr3d_sun40_s5_ldmr_seed200_evaluation.json
+1A,UniDet3D,LDMR,New,ScanNetV2 5-stg,38.815730810165405,full-schedule training and metric/checkpoint audits,week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json
+1B,UniDet3D,LDMR,New,ScanNetV2 5-stg,24.941082298755646,full-schedule training and metric/checkpoint audits,week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json
+2A,UniDet3D,Fine-tuning,New,ScanNet,23.872682452201843,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,ARKitScenes,5.621334537863731,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,S3DIS,39.241257309913635,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,MultiScan,41.68312847614288,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,3RScan,31.610041856765747,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,ScanNet++,23.470845818519592,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Fine-tuning,New,Avg,27.583215075234573,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,ScanNet,14.896906912326813,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,ARKitScenes,0.9537207894027233,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,S3DIS,29.305946826934814,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,MultiScan,32.1769654750824,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,3RScan,18.57188194990158,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,ScanNet++,14.73507434129715,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Fine-tuning,New,Avg,18.440082715824246,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,ScanNet,26.53679847717285,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,ARKitScenes,9.880763885345967,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,S3DIS,41.694074869155884,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,MultiScan,48.49293231964111,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,3RScan,38.24615180492401,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,ScanNet++,21.39321267604828,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2A,UniDet3D,Pseudo labeling,New,Avg,31.04065567204802,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,ScanNet,14.939798414707184,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,ARKitScenes,1.1872270416691824,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,S3DIS,30.685150623321533,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,MultiScan,33.88781547546387,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,3RScan,24.875852465629578,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,ScanNet++,12.80064582824707,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+2B,UniDet3D,Pseudo labeling,New,Avg,19.729414974839738,full six-dataset final-stage evaluation,week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json
+1A,UniDet3D,LDMR,New,ScanNetV2 3-stg,40.5789315700531,audited full class-incremental training,week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_result.json
+1B,UniDet3D,LDMR,New,ScanNetV2 3-stg,25.689193606376648,audited full class-incremental training,week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_result.json
+1A,UniDet3D,Fine-tuning,New,ScanNetV2 5-stg,6.7842338839545855,audited full class-incremental training,week7_runs/scannet_s5_ft_shared_base/unidet3d_scannet35_s5_ft_shared_base_seed201_result.json
+1B,UniDet3D,Fine-tuning,New,ScanNetV2 5-stg,5.23732890690943,audited full class-incremental training,week7_runs/scannet_s5_ft_shared_base/unidet3d_scannet35_s5_ft_shared_base_seed201_result.json
+1A,TR3D,LDMR,Reproduced,SUN 3-stg,27.967697381973267,sealed TR3D S3 training and final evaluation,week7_runs/tr3d_s3_admission/result.json
+1B,TR3D,LDMR,Reproduced,SUN 3-stg,17.295880615711212,sealed TR3D S3 training and final evaluation,week7_runs/tr3d_s3_admission/result.json

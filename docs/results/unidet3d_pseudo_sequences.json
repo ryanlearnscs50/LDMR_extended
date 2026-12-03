@@ -1,0 +1,77 @@
+{
+  "scope": "Bounded three-stage S5 orchestration and real S2 scene/object pseudo target integrity; not accuracy or full method parity",
+  "sequences": {
+    "scene": {
+      "stages": 3,
+      "finite_checkpoints": true,
+      "exact_transfers": 2,
+      "pseudo": {
+        "2": {
+          "raw_predictions": 1386,
+          "above_confidence": 0
+        },
+        "3": {
+          "raw_predictions": 1525,
+          "above_confidence": 0
+        }
+      }
+    },
+    "object": {
+      "stages": 3,
+      "finite_checkpoints": true,
+      "exact_transfers": 2,
+      "pseudo": {
+        "2": {
+          "raw_predictions": 1380,
+          "above_confidence": 0
+        },
+        "3": {
+          "raw_predictions": 1335,
+          "above_confidence": 0
+        }
+      }
+    }
+  },
+  "nonempty_smokes": {
+    "scene": {
+      "train_steps": 9,
+      "accepted_pseudo_boxes": 280,
+      "inserted_objects": 0,
+      "finite_gradient_hooks": 2007,
+      "finite_checkpoint": true,
+      "teacher": "existing full-data mask-trained S1; interoperability only"
+    },
+    "object": {
+      "train_steps": 9,
+      "accepted_pseudo_boxes": 297,
+      "inserted_objects": 8,
+      "finite_gradient_hooks": 2007,
+      "finite_checkpoint": true,
+      "teacher": "existing full-data mask-trained S1; interoperability only"
+    }
+  },
+  "archived_source_files_verified": 688,
+  "legacy_tests": {
+    "passed": 426,
+    "skipped": 0,
+    "warnings": 17
+  },
+  "host_tests_log": "host_tests_final.log",
+  "host_tests": {
+    "passed": 53,
+    "skipped": 0,
+    "warnings": 263,
+    "seconds": 119.56
+  },
+  "evidence_directory": "week5_audit/pseudo_sequences_20261014",
+  "evidence_sha256": {
+    "summary.json": "29984e9d76f0a79b579d08bdea62f4d12dd8fa7f7306820fc4d69a35a4f47eb4",
+    "source_hashes.json": "2b0a9400c43fa15df9b1fda79bc7266677f44b88a582e8ee4d7da53fe98b41fe",
+    "scene_audit.json": "629ebd4cab5a267c50eaabc24fedf385c7c12fe74903428b9a866d09cbb119d0",
+    "object_audit.json": "86c3b31f8f5d3e4adbb9a97126c3d2c90af6506406ad57775811ceda03ea6efe",
+    "legacy_tests.log": "8234acab227e42059204cc3e9ca720a266d5150158c99f79c458ad29e6f39783",
+    "host_tests_final.log": "a89a7e6cf8fb0471f23edd27d2cda65badac75efb78a787f1215673489349207",
+    "scene_nonempty/smoke_status.json": "e3212953439dc4cbeceb1ce89319781746eaaf45feca798cbd86ee3e00195be5",
+    "object_nonempty/smoke_status.json": "6cef1d208dc36e9053f270090b83d4c811c5fe3c362e0b62d24c3c166291cb0b"
+  }
+}

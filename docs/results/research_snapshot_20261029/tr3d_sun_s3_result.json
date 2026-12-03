@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "kind": "sealed TR3D S3 training and final evaluation",
+  "evaluation_plan": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/plan.json",
+  "evaluation_status": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/status.json",
+  "evaluation": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/evaluation.json",
+  "training_audit": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/training_audit.json",
+  "training_plan": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_preparation/queued_plan.json",
+  "training_status": "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_preparation/queue_status.json",
+  "artifacts": {
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/plan.json": "aed4dfad4cb92bd72dc3922c8acc4c578cce82c5b06db079c81ffb2d6e293d1b",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/status.json": "825adb4bb99c3fa64a89bcb512632cd7eeb56f68ae2de6f3d8d208987b620802",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/evaluation.json": "f73e7824ad2f42af869d12fc8dd0e0dbaf8e904314d42d841118ad13f61ee23c",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/training_audit.json": "59723eda7921e4383abb0da2268cdf94b901a167b72ea403242f19d5991334bd",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_preparation/queued_plan.json": "365c76b73fe807d416536f59b0647f74f424524cda51795ad669f888e70e6959",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_preparation/queue_status.json": "32f8235ee77e7df406c11c757db75c425480476714e4b963aa0e71f391a49873",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_preparation/frozen_source_hashes.json": "b4b60ad54966eeaa7c2f9249d40b708017ea82399da7c4917946fab9ff7ab5ed",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun40_s3_ldmr_seed200_sunrgbd40_s3_20_10_10_freqorder_20261027_134447/incremental_training_explicit_20261027_134447.log": "59a525503740f978b54dd1e63365b10d34cc075074187e55c58e06e5052eb4b7",
+    "/data3/ryan/ldmr_exploration/week7_runs/tr3d_sun_s3_evaluation/evaluation.log": "bcb23dab55db17687f651ee472381b61c7cb8e98ac7094e87d4e567f8e799853"
+  }
+}

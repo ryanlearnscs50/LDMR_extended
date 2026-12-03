@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "scope": "small-data object Design-2 and online reviewing integration; no accuracy or flawlessness claim",
+  "protocol": "original ScanNet-35 S5 frequency order",
+  "training_scenes": 9,
+  "validation_scenes": 7,
+  "seed": 200,
+  "epochs_per_stage": 2,
+  "stages": 5,
+  "original_object_selector_matches": 5,
+  "measurement_count": 15,
+  "actual_runtime_transfers_verified": 4,
+  "exact_capture_pairs": 9,
+  "model_and_optimizer_finite": true,
+  "original_source_carrier_seats_complete": true,
+  "retained_objects": [
+    14,
+    28,
+    42,
+    56,
+    70
+  ],
+  "measurement_seats": [
+    9,
+    16,
+    22,
+    30,
+    37
+  ],
+  "policy": {
+    "q_metric": "f1",
+    "iou_thr": 0.25,
+    "redundancy_lambda": 0.3,
+    "description": "explicit ScanNet adaptation; not SUN object recall/.50 lambda .5 parity"
+  },
+  "review_comparisons": 8,
+  "epoch_sampling_receipts": 15,
+  "actual_crop_draws": 113,
+  "accepted_placements": 108,
+  "boosted_real_reviews": 4,
+  "actual_boosted_crop_draws": 6,
+  "maximum_consumed_weight": 1.1904761904390022,
+  "last_consumed_weights_persisted_to_next_stage": true,
+  "tests": {
+    "legacy": 584,
+    "host": 62,
+    "host_cuda": true,
+    "persistent_workers": [
+      "fork",
+      "spawn"
+    ]
+  },
+  "remaining": [
+    "corrected full-stage matched-seed accuracy",
+    "exact within-stage resume",
+    "distributed validation",
+    "fresh-machine installation"
+  ],
+  "evidence": {
+    "week5_audit/object_reviewing_20261014/selection_audit.json": "7bc73bb6edef42129d46eaae325d78a0dc4ca0ab5d251167cadaf1c27a89146f",
+    "week5_audit/object_reviewing_20261014/checkpoint_audit.json": "19abdeb16ea7ae6b401a1f4a9e5fadbce205a9ccc95183551613fcfd5b90968f",
+    "week5_audit/object_reviewing_20261014/capture_audit.json": "47a356605e667fb00008045305b754c44ae6865370f2ca1ce274f1fe0a0fdf95",
+    "week5_audit/object_reviewing_20261014/legacy_tests_final.log": "b54660d214a0e6c8ed969836b971070cddce1dbd50dae052ce58cc5b084243f5",
+    "week5_audit/object_reviewing_20261014/host_tests.log": "c2f195d421d260b454c2038fe455f1778b5a5f8b54b07dba1086f716245e97d0",
+    "week5_audit/object_reviewing_20261014/audit_selection.py": "22b60a057381bbd6251e879efe0f00cc7933bbfff29676dc3524ca71cf08f67a",
+    "week5_audit/object_reviewing_20261014/audit_captures.py": "65c16906368dd0aabbe32aeb5e3d611821b537b2d4523ef23cb405a00dacc20f",
+    "week5_audit/object_reviewing_20261014/audit_reviewing.py": "97c632a6a1b41988b06a30ead83ad470a438ccbee1620e5cfc25e21752b4b7b3",
+    "week5_audit/object_reviewing_20261014/review_stage2_persistent.json": "c43d8acf68db77147c3b31a502cf0940f2bae29f74cb569a39db3e54219a936f",
+    "week5_audit/object_reviewing_20261014/review_stage_1.json": "3dca9b576a41da2b76fc73aacf8b007f2dec73d12aab396ea98e187e560f8c28",
+    "week5_audit/object_reviewing_20261014/review_stage_2.json": "d6433cdbde09a6757230e5732f19a5c691095d10d176e8097a7366881476996f",
+    "week5_audit/object_reviewing_20261014/review_stage_3.json": "39a8077ca34cc9ed5f09ff6d4ec58aee53712078048837a471c9d9f1b8edf737",
+    "week5_audit/object_reviewing_20261014/review_stage_4.json": "66892aaf0b76a07b7dbd8a48ae96f81cc3e3a7b2ec7bfe4b1faacaebbf9ea635",
+    "week5_audit/object_reviewing_20261014/review_stage_5.json": "41f0cd49269ed177e6661acefc7363c9f7a3c65f9cfcb8063559ba5991612e10"
+  }
+}

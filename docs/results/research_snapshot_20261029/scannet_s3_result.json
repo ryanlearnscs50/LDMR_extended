@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "status": "complete",
+  "task": "class_incremental",
+  "backbone": "UniDet3D",
+  "dataset": "ScanNet35",
+  "method": "LDMR",
+  "stage_setting": "scannet35_s3_freqorder_15_10_10",
+  "stage_count": 3,
+  "protocol_id": "5f95cfb0b03427fc80d189f920b13437aea758bdf25572edd8c371e7f352f9f5",
+  "epochs": 180,
+  "batch_size": 8,
+  "seed": 201,
+  "train_scenes": 1201,
+  "val_scenes": 312,
+  "validation_scenes_by_stage": [
+    312,
+    312,
+    312
+  ],
+  "final_metrics": {
+    "mAP_0.25": 0.405789315700531,
+    "mAP_0.50": 0.2568919360637665
+  },
+  "run": "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201",
+  "checkpoint_audit": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_checkpoints.json",
+  "metric_audit": "/data3/ryan/ldmr_exploration/week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_metrics.json",
+  "evidence_sha256": {
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_1/val.pkl": "eea23e2338f70571b44861e777f33aaf2bfeeb138fa52ab9751ffb381ca5551d",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_1/training/20261026_165320/20261026_165320.log": "d00bc22232796202eca048c804ad628e83b2795a3aeb0e52cad3567c0fa6f5a3",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_1/training/20261026_165320/vis_data/scalars.json": "95f752b3d784358f96a5c892352a7cb306d38fbdafb740f3ffa42bbafeb6ec76",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_2/val.pkl": "b1f9a9d9cedaeb984445a0613e27c71ce5f8662b671912c5559c0d668c16b831",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_2/training/20261027_013428/20261027_013428.log": "253db36f9616db56d0ed6e0205a3e849a0828b0ed1f607d6f0b340b7428f3e7c",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_2/training/20261027_013428/vis_data/scalars.json": "51bc4b82cc61676d3b387006d02c062c9a598096396f5a0016b18d1f3a43cc8f",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_3/val.pkl": "cdcca40704921b23231be4b0ccd009ac01451a7e51869d532b01516b174fe74d",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_3/training/20261027_084536/20261027_084536.log": "0ad4a107727bee043c58c646d86d525a9d39592a46757d58725157b9731128d2",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/stage_3/training/20261027_084536/vis_data/scalars.json": "86b7e2cf98430cef0ed42f96016efee136f0f67dd9c2a3b6b706d0433d186fce",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/arguments.json": "40a82d60dbfc0e0f221de44ac0950c0ffedbc78accfe2a35b0d338417662ee2f",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/status.json": "10e717e05363d0b6abfa08d8523733c36264483883d2cadf1e05db087b3ef167",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/source_hashes.json": "ae1baf64f649abebfb8d9dd5e3e00886dd1d22f01ac0b3a2bfd93532960faf71",
+    "/data3/ryan/ldmr_exploration/week6_runs/unidet3d_scannet35_s3_ldmr_seed201/input_hashes.json": "1b0ee3c7a78e75f7fd02f0000ab5bcd5f8fc81597d6225c0fabee5dd31b61dfb",
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_checkpoints.json": "94b826a3d6639edb43013ad240d4244cfe7654c37b8967a565ce8c9611df235c",
+    "/data3/ryan/ldmr_exploration/week7_runs/scannet_s3/unidet3d_scannet35_s3_ldmr_seed201_metrics.json": "d4d9ac9d4e8397ebb52422ec2440027396cf624f2c632039b4a42318040a6c2c",
+    "/data3/ryan/ldmr_exploration/week6_audit/continuation_20261022_1050/s3/train_full.pkl": "4ea379967225251f8d8a14d34122feb2df7049cff2167103625029b3913cb97a",
+    "/data3/ryan/ldmr_exploration/week6_audit/continuation_20261022_1050/s3/val_full.pkl": "5928f604841b26439a1cb0ad50299e33c30b66e78b54d01dbd11a06a063818ca"
+  }
+}
