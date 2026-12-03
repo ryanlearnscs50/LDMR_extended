@@ -66,7 +66,9 @@ The class fixtures load persisted banks and inspect later packed training sample
 
 ## Standalone verification
 
-On December 3, 2026, all **1,336 tests** passed in three fresh processes on the standalone checkout. The legacy environment ran 970 tests, the modern environment ran 276 tests under `tests/`, and a separate modern process ran the 90 adapter tests, including worker-process and cross-runtime cases. All 122 test modules ran with zero skips.
+On December 3, 2026, all **1,339 tests** passed in three fresh processes on the standalone checkout at `0714932d`. The legacy environment ran 973 tests, the modern environment ran 276 tests under `tests/`, and a separate modern process ran the 90 adapter tests, including worker-process and cross-runtime cases. All 123 test modules ran with zero skips.
+
+The ScanNet regression exercises the public raw extraction and index preparation commands for train, validation and test inputs. A separate check against the historical ScanNet train and validation indices converted all 48,706 boxes to one-based NYU40 labels. Reprocessing those labels preserved every ID.
 
 Run the complete suite from the repository root with a visible CUDA GPU for the modern tests. Use absolute paths to the virtual environments’ Python entry points. Set `TMPDIR` to a writable, executable filesystem outside the checkout. Two tests create executable fixture drivers there. The runner selects the test modules for each environment and preloads native MMDetection3D before collecting the modern root tests.
 
