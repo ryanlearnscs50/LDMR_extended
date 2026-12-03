@@ -31,7 +31,7 @@ silently substitute either.
 a random existing entry after capacity. It is **not unbiased reservoir sampling**;
 that naming error in the reference must not be mistaken for a different algorithm.
 The implementation keeps bounded authoritative crop storage and versioned state.
-The host reads bank, insertion and pseudo settings from the same ScanNet object
+The host reads bank, insertion and pseudo settings from the same dataset-specific object
 profile used by TR3D; only transform argument names and host-specific geometry
 are adapted. Scene selectors and reviewing reuse the original LDMR functions.
 
@@ -145,11 +145,11 @@ UniDet3D `940a730a09711b0bf266fd972504da29a83b91f6`.
 
 ## Validation status
 
-The [current validation report](unidet3d_validation.md) records reference-source
+The [October 15 validation report](unidet3d_validation.md) records reference-source
 comparisons, complete real-data bank population, and native CUDA loss/backward.
-Full-sequence ScanNet35 S5 scene-LDMR accuracy has been recorded for one
-UniDet3D source snapshot. Other recipes require their own full-run evidence;
-see the [result scope](researcher_handoff.md#recorded-local-results).
+The [ScanNet35 S3 and S5 results](WEEK_7_STATUS.md#results-and-findings) record
+completed UniDet3D scene-LDMR runs. The [standalone verification](researcher_handoff.md#standalone-verification)
+describes the replay checks and their scope.
 Matching method components and training exposure does not establish equal
 accuracy across detectors with different architectures and optimizers.
 

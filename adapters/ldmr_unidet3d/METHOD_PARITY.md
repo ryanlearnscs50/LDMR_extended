@@ -3,12 +3,13 @@
 Use the [four-path guide](../../docs/reference_methods.md) for training commands.
 Original LDMR defines scene memory; the teammate TR3D_OBJ `objbank_pseudo` branch
 defines the named object recipe. UniDet3D supplies its own detector and optimizer.
-The host class method now implements ScanNet-35 S3/S5/S10, including protocol
-specific pseudo thresholds, LD collection, Design-2 export and online reviewing.
-Full S5 LDMR training completed; S3/S10 full-run accuracy remains pending.
-The named TR3D_OBJ host recipe remains limited to S5.
+Both host recipes support ScanNet35 and SUN40 in three or five stages.
+Scene LDMR also supports the historical ten-stage configurations.
+The [handoff selector table](../../docs/researcher_handoff.md#select-a-replay-unit)
+lists the S3/S5 stage settings. The [ScanNet results](../../docs/WEEK_7_STATUS.md#results-and-findings)
+include completed S3 and S5 scene-LDMR runs.
 
-## Method components
+## ScanNet35 S5 method components
 
 | Component | Scene: `--recipe ldmr` | Object: `--recipe tr3d_obj` |
 |---|---|---|
@@ -32,7 +33,8 @@ Object Design-2 and source-scene reviewing remain available under `--recipe cust
 They are research extensions, not replacements for the teammate object method.
 Their weighted draws without replacement and source-height placement are distinct
 from `tr3d_obj`. The legacy SUN profile retains 5/2/2/1/1 nominal epochs and random
-yaw. The UniDet3D adapter has no SUN dataset implementation.
+yaw. On SUN40 the host uses oriented boxes and rebuilds geometry-based
+superpoints after object insertion. See [SUN40 host experiments](README.md#sun40-host-experiments).
 
 ## Source-to-port map
 
@@ -74,7 +76,7 @@ initialized model before training.
 
 ## Validation status
 
-See the [current validation report](../../docs/unidet3d_validation.md).
-Reference-source decisions and real-data supervision have been checked.
-Full-schedule accuracy, exact interrupted-stage resume, distributed execution,
-and fresh-machine installation remain unverified.
+The [standalone verification](../../docs/researcher_handoff.md#standalone-verification)
+records the tested environments, replay fixtures, training subsets and evaluation
+scope. The [October 15 report](../../docs/unidet3d_validation.md) preserves the
+earlier reference comparisons and real-data checks.

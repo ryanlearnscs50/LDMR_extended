@@ -8,7 +8,7 @@ separate environments and share memory-bank policies and the original class maps
 
 Start with the [method guide](reference_methods.md), which defines the four
 detector/memory paths, named recipes, training exposure and explicit adaptations.
-The [validation report](unidet3d_validation.md) describes the evidence and limits.
+The [standalone verification](#standalone-verification) describes the current checks and their limits.
 
 ## Select a replay unit
 

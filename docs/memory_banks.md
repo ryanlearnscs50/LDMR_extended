@@ -115,8 +115,8 @@ choices. Do not enable or disable one implicitly when comparing the others.
 | UniDet3D ScanNet-35 S5 | Scene/object adapters implemented; pseudo, Design-2, reviewing and native loss/backward checked |
 
 This table describes implementation and test coverage, not a guarantee of every
-configuration combination. The [current validation report](unidet3d_validation.md)
-records additional requirements.
+configuration combination. The [October 15 report](unidet3d_validation.md) records the original checks.
+The [standalone verification](researcher_handoff.md#standalone-verification) covers later integrations.
 
 ## State, resume, and current limitations
 

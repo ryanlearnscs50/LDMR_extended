@@ -163,7 +163,7 @@ The latest October 13 continuation passed 377 legacy tests and 35 separately run
 host tests (no skips), including CUDA and two spawned data-loader workers. Real
 stage-boundary recovery passes for all three modes; initialized weights match
 direct continuation, while final training tensors are not bitwise reproducible.
-See [recovery evidence and limits](unidet3d_validation.md#stage-boundary-recovery-and-worker-validation).
+See [recovery evidence and limits](results/unidet3d_integration.json#L1381).
 The earlier artifact auditor also passed all 15 saved five-stage model/optimizer
 checkpoints and 12 learned-weight transfers. The
 original source paths now differ in five files, which the audit records; these
@@ -175,14 +175,14 @@ warnings remain, and finite test coverage is not a zero-defect guarantee.
 Full original ScanNet data is now ready: official genuine superpoints were
 joined after exact point-row and file-hash verification for all 1,201 train and
 312 validation scenes. Original 35-class labels and splits are preserved; see
-the [data recovery evidence](unidet3d_validation.md#full-scannet-data-recovery).
+the [data recovery evidence](results/unidet3d_integration.json#L1183).
 The full-data object sequence has completed all five stages with finite
 checkpoints, exact stage transfers and validated replay banks. Its final
 mAP@0.25 is only 0.3155% on the one-epoch-per-stage execution schedule; detector
 quality and method comparisons remain unverified. The older no-memory/scene sequences and all three subsequent repaired-source
 sequences have now completed and passed their artifact audits. Repaired final
 AP25 is 0.046746% / 0.645189% / 0.182147% for none / scene / object.
-See the [completed-run report](unidet3d_validation.md#completed-repaired-source-full-split-runs)
+See the [completed-run report](results/unidet3d_integration.json#L1841)
 for all stage scores and the limits on comparisons.
 
 The subsequent [correctness investigation](correctness_investigation.md) repairs
@@ -299,7 +299,7 @@ finite CUDA supervision checks pass across all three synthetic memory modes.
 A real no-memory S2 smoke run passes on eight training scenes and two validation
 scenes: 102 accepted teacher boxes preserve geometry/labels at the criterion,
 1,784 gradient checks pass, and model/optimizer checkpoint tensors are finite.
-See [usage and limits](../adapters/ldmr_unidet3d/README.md#experimental-pseudo-supervision)
+See [usage and limits](../adapters/tools/generate_pseudo.py)
 and [evidence](results/unidet3d_pseudo.json). The real smoke uses a mask-trained
 teacher and a partial validation split, so it establishes no accuracy comparison.
 The sequence supervisor remains a random baseline; full pseudo sequences, real
@@ -313,7 +313,7 @@ measurement history through final Design-2 selection. A fresh five-stage run
 and a five-epoch persistent-worker stage-2 run passed original-policy and
 runtime-transfer audits. Optimizer state continues across review boundaries.
 See [reviewing evidence](results/unidet3d_scene_reviewing_integration.json) and
-[usage](../adapters/ldmr_unidet3d/README.md#online-scene-reviewing). Tiny-data
+[usage](../adapters/tools/run_sequence.py#L59). Tiny-data
 weight increases rounded to zero extra visits; the persistent-worker DataLoader
 fixture separately verifies weighted extra visits. Object method integration,
 matched full-data accuracy and broader reliability gates remain open.
@@ -328,7 +328,7 @@ All 582 legacy and 59 CUDA host tests passed. This adapts the ScanNet F1/.25,
 lambda .3 policy, not the older SUN object recall/.50 configuration. Online
 object reviewing, corrected matched full-data accuracy and broader reliability
 checks remain open. See [evidence](results/unidet3d_object_design2_integration.json)
-and [usage](../adapters/ldmr_unidet3d/README.md#object-design-2-training-and-selection).
+and [usage](../adapters/tools/run_sequence.py#L58).
 
 
 ### Online object reviewing acceptance
@@ -345,7 +345,7 @@ weights, four loaded transfers and nine captured checkpoint pairs passed audits.
 All 584 legacy and 62 CUDA host tests passed. The first sequence trial was stopped
 to correct weight persistence and is excluded from acceptance.
 See [evidence](results/unidet3d_object_reviewing_integration.json) and
-[usage](../adapters/ldmr_unidet3d/README.md#online-object-reviewing).
+[usage](../adapters/tools/run_sequence.py#L59).
 
 Next is corrected full-stage, matched-seed accuracy validation, followed by exact
 within-stage resume, distributed behavior and fresh-machine installation checks.

@@ -100,8 +100,8 @@ Source checks run both before and after each child. A stage is marked completed
 only after its required artifacts have been hashed. The checkpoint auditor
 resolves inherited paths and verifies these hashes and recorded input bytes.
 
-Detailed verification scope, reproduction commands and benchmark limitations:
-[validation report](../../docs/unidet3d_validation.md).
+See the [standalone verification](../../docs/researcher_handoff.md#standalone-verification)
+for reproduction commands and benchmark limitations.
 
 
 ## Importing existing genuine superpoints

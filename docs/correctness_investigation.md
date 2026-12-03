@@ -172,7 +172,7 @@ then no memory. Full splits remain 1,201 training and 312 validation scenes;
 seed200, one epoch/stage, batch1, scene budget120 and object budget20/class.
 All three modes have now completed with passing source/input/checkpoint, bank
 and validation-result audits. Final AP25: object 0.182147%, scene 0.645189%,
-none 0.046746%. See the [completed-run report](unidet3d_validation.md#completed-repaired-source-full-split-runs).
+none 0.046746%. See the [completed-run report](results/unidet3d_integration.json#L1841).
 This short schedule checks execution and produces qualified measurements; it
 cannot establish published-schedule accuracy parity or full LDMR method support.
 

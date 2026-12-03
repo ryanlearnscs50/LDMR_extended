@@ -1,4 +1,6 @@
-# Current implementation validation
+# October 15 implementation validation
+
+For current protocol coverage and checks, see the [standalone handoff](researcher_handoff.md#standalone-verification).
 
 October 15, 2026. Scope: LDMR scene memory and the TR3D_OBJ-style object-memory
 extension, with a UniDet3D adapter for the original ScanNet-35 S5 protocol.
@@ -23,7 +25,7 @@ The [portable evidence summary](results/current_validation.json) records the
 source revisions and checks. Release checks and source hashes are recorded at
 the Week 5 package root.
 
-## Remaining acceptance work
+## Remaining acceptance work as of October 15
 
 Full-sequence detection accuracy for the current named recipes is not yet measured.
 That is the principal remaining acceptance gate. Original-detector baseline
