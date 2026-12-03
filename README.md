@@ -92,7 +92,7 @@ their respective terms of use.
 - SUN RGB-D: <https://rgbd.cs.princeton.edu/>
 
 Preparation has three steps: extract the raw scans into per-scene arrays, build
-the annotation indices, then fix the ScanNet class ids.
+the annotation indices, then validate and save the ScanNet indices under the filenames used by training.
 [`data/scannet/README.md`](data/scannet/README.md) and
 [`data/sunrgbd/README.md`](data/sunrgbd/README.md) cover the first step in full.
 
@@ -107,9 +107,13 @@ python tools/create_data.py scannet --root-path ./data/scannet \
     --out-dir ./data/scannet --extra-tag scannet --use-40-classes
 ```
 
-`create_data.py` writes `annos['class']` as 0-based indices, whereas the class
-mappings and `valid_cat_ids` throughout this codebase treat a class id as the
-NYU40 id itself, which is 1-based. Shift them:
+The current converter writes one-based NYU40 box IDs. The next command checks the
+IDs against the box names and writes the `*_40class_corrected.pkl` files that
+training expects. It also accepts older zero-based indices when their class names
+or range establish the numbering. For older indices containing ambiguous IDs
+and no names, supply the known `--source-label-space nyu40_zero_based` or
+`--source-label-space nyu40`. To rebuild files produced by an earlier correction
+script, preserve the old outputs and rerun from the original indices in a fresh directory.
 
 ```bash
 python tools/data_converter/scannet_correct_class_ids.py --data-root ./data/scannet

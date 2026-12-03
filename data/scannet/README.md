@@ -44,6 +44,13 @@ cd ../..
 python tools/create_data.py scannet --root-path ./data/scannet --out-dir ./data/scannet --extra-tag scannet --use-40-classes
 ```
 
+For incremental ScanNet35 training, validate the 40-class indices and publish
+the one-based NYU40 files expected by the configs. From the project root run:
+
+```bash
+python tools/data_converter/scannet_correct_class_ids.py --data-root ./data/scannet
+```
+
 The directory structure after pre-processing should be as below
 
 **For 18 classes (default):**

@@ -12,6 +12,10 @@ We follow the procedure in [votenet](https://github.com/facebookresearch/votenet
 python tools/create_data.py sunrgbd --root-path ./data/sunrgbd --out-dir ./data/sunrgbd --extra-tag sunrgbd --use-40-classes
 ```
 
+The published SUN40 recipe uses the V2 labels in `sunrgbd_trainval/label/` and assigns class IDs 0–39 in the training-frequency order. Its MATLAB extractor pairs each 3D box with the 2D box at the same array position. If the class names differ, it stops writing labels for that scene. In training scene `005051`, the ninth 3D annotation is a table and the ninth 2D annotation is a chair. The extracted labels and published training index therefore omit that table.
+
+For checkpoint comparisons, use the published train and validation indices with the corresponding point files. The optional UniDet3D `--official-3d` preparation restores 1,369 training boxes across 512 scenes and 1,542 validation boxes across 528 scenes. Report results on these expanded targets as a separate dataset variant. [Published SUN40 annotation indices](https://huggingface.co/datasets/Peisheng/LDMR-data/tree/main/sunrgbd) · [UniDet3D SUN40 preparation](../../adapters/ldmr_unidet3d/README.md#sun40-host-experiments)
+
 The overall process could be achieved through the following script
 
 ```bash

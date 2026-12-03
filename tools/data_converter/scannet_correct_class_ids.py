@@ -1,31 +1,25 @@
 #!/usr/bin/env python
-"""Convert ScanNet 40-class info files to the 1-based NYU40 class ids the
-incremental configs expect.
+"""Prepare the one-based NYU40 box labels expected by the incremental configs.
 
-``tools/create_data.py scannet --use-40-classes`` writes ``annos['class']`` as
-0-based indices into the NYU40 table, while the rest of this codebase — the class
-mappings in ``configs/_base_/class_mappings/`` and ``valid_cat_ids`` in
-``mmdet3d/datasets/scannet/label_maps.py`` — treats a class id as the NYU40 id
-itself, which is 1-based. This script shifts ``annos['class']`` by +1 and leaves
-every other field untouched, producing the ``*_40class_corrected.pkl`` files the
-configs reference.
-
-Usage:
-
-    python tools/data_converter/scannet_correct_class_ids.py --data-root data/scannet
-
-Run ``tools/validate_scannet_alignment_contract.py`` afterwards to check the
-result against the aligned bounding boxes on disk.
+The current 40-class converter already emits raw NYU40 IDs. Older index files
+may use zero-based positions in the class table. Check class names and ranges
+before preserving or shifting the labels. For a legacy file with ambiguous IDs
+and no names, specify its known --source-label-space. Other fields are retained.
 """
-
 import argparse
+import os
 import pickle
+import runpy
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
 SPLITS = ('train', 'val', 'test')
-NYU40_MAX = 40
+MAPPING = (Path(__file__).resolve().parents[2] / 'configs' / '_base_' /
+           'class_mappings' / 'scannet_nyu40_mapping.py')
+CLASS_NAMES = np.asarray(runpy.run_path(str(MAPPING))['NYU40_CLASSES'])
+SOURCE_OFFSETS = {'nyu40': 0, 'nyu40_zero_based': 1}
 
 
 def parse_args():
@@ -34,31 +28,65 @@ def parse_args():
     p.add_argument('--data-root', type=Path, default=Path('data/scannet'),
                    help='Directory holding scannet_infos_<split>_40class.pkl')
     p.add_argument('--splits', nargs='+', default=list(SPLITS), choices=SPLITS)
+    p.add_argument('--source-label-space', choices=SOURCE_OFFSETS,
+                   help='Known input numbering when names and ranges are ambiguous')
     p.add_argument('--overwrite', action='store_true',
                    help='Rewrite an existing *_corrected.pkl')
     return p.parse_args()
 
 
-def correct(infos):
-    """Shift annos['class'] from 0-based to 1-based NYU40 ids."""
-    n_scenes = n_boxes = 0
+def correct(infos, source_label_space=None):
+    """Validate one split, then normalize its box labels to raw NYU40 IDs."""
+    possible = ({SOURCE_OFFSETS[source_label_space]} if source_label_space
+                else set(SOURCE_OFFSETS.values()))
+    annotated = []
     for info in infos:
-        annos = info.get('annos')
+        annos = info.get('annos', {})
         if not annos or 'class' not in annos:
             continue
-        cls = np.asarray(annos['class'])
-        if cls.size == 0:
+        labels = np.asarray(annos['class'])
+        if labels.size == 0:
             continue
-        if cls.min() < 0:
-            raise ValueError(f'negative class id {cls.min()} - unexpected input')
-        if cls.max() >= NYU40_MAX:
-            raise ValueError(
-                f'class id {cls.max()} >= {NYU40_MAX}; these infos look like they '
-                'already use 1-based NYU40 ids. Nothing to correct.')
-        annos['class'] = cls + 1
-        n_scenes += 1
-        n_boxes += cls.size
-    return n_scenes, n_boxes
+        if labels.ndim != 1 or labels.dtype.kind not in 'iu':
+            raise ValueError('Expected a one-dimensional array of integer NYU40 IDs')
+        names = None
+        if 'name' in annos:
+            # Older exports spell floor_mat and shower_curtain with spaces.
+            names = np.char.replace(np.asarray(annos['name']).astype(str), ' ', '_')
+        # Compare in the stored integer range before adding an offset.
+        possible = {
+            offset for offset in possible
+            if labels.min() >= 1 - offset and labels.max() <= len(CLASS_NAMES) - offset
+            and (names is None or
+                 np.array_equal(names, CLASS_NAMES[labels.astype(np.int64) + offset - 1]))
+        }
+        if not possible:
+            raise ValueError('Inconsistent NYU40 class IDs, class names or declared label space')
+        annotated.append((annos, labels))
+    if not annotated:
+        return 0, 0
+    if len(possible) != 1:
+        raise ValueError('Ambiguous NYU40 IDs: supply the known --source-label-space')
+    offset = possible.pop()
+    if offset:
+        for annos, labels in annotated:
+            annos['class'] = labels.astype(np.int64) + offset
+    return len(annotated), sum(labels.size for _, labels in annotated)
+
+
+def write_index(path, infos, overwrite):
+    """Publish a complete index while respecting an existing destination."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            pickle.dump(infos, stream)
+            stream.close()
+            if overwrite:
+                os.replace(temporary, path)
+            else:
+                os.link(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def main():
@@ -75,11 +103,10 @@ def main():
 
         with open(src, 'rb') as f:
             infos = pickle.load(f)
-        n_scenes, n_boxes = correct(infos)
-        with open(dst, 'wb') as f:
-            pickle.dump(infos, f)
+        n_scenes, n_boxes = correct(infos, args.source_label_space)
+        write_index(dst, infos, args.overwrite)
         print(f'{split:<6} {len(infos):>5} scenes -> {dst.name}  '
-              f'({n_scenes} annotated, {n_boxes} boxes shifted)')
+              f'({n_scenes} annotated, {n_boxes} boxes in NYU40 numbering)')
 
 
 if __name__ == '__main__':
