@@ -25,8 +25,9 @@ Use the prepared archives linked from the [official UniDet3D repository](https:/
 at [the authors' dataset repository](https://huggingface.co/datasets/maksimko123/UniDet3D).
 Week 6 downloads pin revision `45363ba262aefff6c0e1baa48146ec452de5fa4c`, verify
 LFS SHA256 and size, then safely extract into separate directories. Existing
-shared data is unchanged. ScanNet++ may require its nested `bins` directory as
-the dataset root. Each root path must contain its native dataset name, as the
+shared data is unchanged. Set each root to the directory containing its native
+annotation pickles. In the pinned archives, MultiScan and ScanNet++ keep theirs
+under `bins/`. Each root path must contain its native dataset name, as the
 upstream model and evaluator route data by that path component.
 
 A roots JSON maps `scannet`, `arkitscenes`, `s3dis`, `multiscan`, `3rscan` and
@@ -42,7 +43,7 @@ Prepare a JSON file with absolute paths to each extracted dataset. For example, 
   "scannet": "/datasets/scannet",
   "arkitscenes": "/datasets/arkitscenes",
   "s3dis": "/datasets/s3dis",
-  "multiscan": "/datasets/multiscan",
+  "multiscan": "/datasets/multiscan/bins",
   "3rscan": "/datasets/3rscan",
   "scannetpp": "/datasets/scannetpp/bins"
 }
