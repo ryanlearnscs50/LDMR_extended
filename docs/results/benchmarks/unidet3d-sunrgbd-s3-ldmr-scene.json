@@ -1,0 +1,31 @@
+{
+  "id": "unidet3d-sunrgbd-s3-ldmr-scene",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.1634151190519333,
+    "mAP@0.50": 0.08423099666833878
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R05_unidet3d_sun_s3_ldmr_fresh_seed201/result.json",
+    "receipt_sha256": "e71b259fea0f8f1838b7f8133029c172c4aed514abcf779452c20bf201ade067",
+    "supporting_receipt": "week8_runs/remaining_campaign/jobs/R05_unidet3d_sun_s3_ldmr_fresh_seed201/checkpoints.json",
+    "supporting_receipt_sha256": "93afe87c23290fbf129d634aa2425ca8e0305bb4a0547fd337cdcd6e2ee07cf5"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s3-ldmr-scene",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "c668882411d9c07b87b1efa811806140329457a9bc56d8d04d1d743939f27a80",
+    "original_filename": "epoch_30.pth",
+    "original_workspace_path": "week8_runs/remaining_campaign/runs/R05_unidet3d_sun_s3_ldmr_fresh_seed201/stage_3/training/epoch_30.pth"
+  },
+  "memory_mode": "scene",
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 3
+}

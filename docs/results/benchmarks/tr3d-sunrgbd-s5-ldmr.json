@@ -20,7 +20,8 @@
   "checkpoint": {
     "filename": "checkpoint.pth",
     "sha256": "9c4690cfeb50adc855c9de19c34afc082fadbd14f754029abdaa393d1a521e17",
-    "original_filename": "epoch_1.pth"
+    "original_filename": "epoch_1.pth",
+    "original_workspace_path": "week12_runs/TR3D_sunrgbd_s5/run_sunrgbd40_s5_freqorder_20261208_072522/checkpoints/stage_5/epoch_1.pth"
   },
   "memory_mode": "object",
   "seed": 200,

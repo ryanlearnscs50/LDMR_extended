@@ -1,6 +1,6 @@
 # Reusable scene and object memory codebase
 
-The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each project result links to its evaluation record and shared-workspace checkpoint location.
+The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each score links to a record, or shares its row’s record in the six-dataset tables. Each record gives the evaluation command, workspace checkpoint path and SHA-256 digest. The class tables identify scene and object replay separately. The dataset tables identify the vocabulary used for each incremental run.
 
 This implementation supports LDMR scene replay and a TR3D_OBJ-style object-memory
 extension in one maintained codebase. The TR3D runtime and UniDet3D runtime use
@@ -47,7 +47,9 @@ host() (
 )
 ```
 
-Use absolute paths for inputs and outputs. Set `CKPT` to the checkpoint being evaluated and `OUT` to a fresh output path under an existing directory. Commands writing `$OUT.json` create a file. The others create a work directory.
+For a published result, use its JSON record. Set `WORKSPACE` to the shared experiment root and `RUN="$WORKSPACE/<workspace_directory>"`, substituting the record’s directory. On the shared machine, `WORKSPACE=/data3/ryan/ldmr_exploration`. Check `sha256sum "$RUN/checkpoint.pth"` against `checkpoint.sha256`, then use the record’s `evaluate` command with a fresh `OUT`. The workspace also holds the validation indices and data referenced by those commands. The measurement field identifies whether the reported value came from training validation or a separate checkpoint evaluation.
+
+For the generic commands above, use absolute paths for inputs and outputs. Set `CKPT` to the checkpoint being evaluated and `OUT` to a fresh output path under an existing directory. Commands writing `$OUT.json` create a file. The others create a work directory.
 
 - **Class increments.** Set `SEED` to the evaluation seed. For TR3D, use the matching `configs/memory/` training recipe as `CFG` and point its validation dataset at your prepared data. For UniDet3D, use that stage’s `training/resolved_stage.py` as `CFG` and its validation manifest (`val.pkl`) as `VAL`.
 - **Growing vocabulary.** Use the stage-6 checkpoint. Set `METHOD` to `ldmr` for scene replay or `tr3d_obj` for object replay. TR3D uses the run’s `EXPORTS` JSON and writes two prediction files before scoring them. UniDet3D uses the six-domain `ROOTS` JSON and runs both evaluation passes in one command.
@@ -118,16 +120,16 @@ Upstream pins are LDMR `ab67f3d7a3e6e98c6f66182832bb37e8656cceaa`, TR3D_OBJ `cd6
 
 ## Archived October 30 research status
 
-The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes the dated status below. ScanNet S3 LDMR, SUN TR3D S3 LDMR, ScanNet S5 FT and pseudo-only have completed. Shared-base S5 AP25/AP50: FT 6.7842/5.2373, pseudo 36.0918/21.6427, LDMR 38.8157/24.9411. Pseudo training/audits/sealing succeeded; only the original post-result comparison failed, and its replacement completed. Recovered SUN S5 still has no final result after stage-2 validation file-descriptor exhaustion. See the status for receipts, cohort analysis and next priorities.
+The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes the dated status below. ScanNet S3 LDMR, SUN TR3D S3 LDMR, ScanNet S5 FT and pseudo-only have completed. Shared-base S5 AP25/AP50: FT 6.7842/5.2373, pseudo 36.0918/21.6427, LDMR 38.8157/24.9411. Pseudo training/audits/sealing succeeded; only the original post-result comparison failed, and its replacement completed. At the October cutoff the recovered SUN S5 run had stopped during stage-2 validation. Its later completion is documented under [SUN base recovery](#sun-base-recovery-after-failed-post-training-collection). See the status for receipts, cohort analysis and next priorities.
 
 ## Recorded local results
 
-The [four benchmark tables](benchmark_results.md) are the current score reference. These two October 26 measurements remain available for comparison with the original handoff. For each command, set `RUN` to the record’s directory on the shared workspace and use the [evaluation setup](#evaluation-setup).
+The [four benchmark tables](benchmark_results.md) are the current score reference. The original October handoff recorded these two scene-replay measurements. For each command, set `RUN` to the record’s directory on the shared workspace and use the [evaluation setup](#evaluation-setup).
 
 | Detector | Dataset/protocol | Method | Seed | Final AP25 (%) | Final AP50 (%) | Checkpoint record | Evaluation command |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
-| TR3D | SUN40 S5 | LDMR | 200 | 23.9048 | 14.1081 | [October run record](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$RUN/checkpoint.pth" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$RUN/data" "data.val.ann_file=$RUN/val.pkl"` |
-| UniDet3D | ScanNet35 S5 | LDMR | 201 | 38.8157 | 24.9411 | [Run record](results/benchmarks/unidet3d-scannet-s5-ldmr.json) | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$RUN/resolved_stage.py" --checkpoint "$RUN/checkpoint.pth" --val-info "$RUN/val.pkl" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
+| TR3D | SUN40 S5 | LDMR (scene) | 200 | 23.9048 | 14.1081 | [October run record](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$RUN/checkpoint.pth" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$RUN/data" "data.val.ann_file=$RUN/val.pkl"` |
+| UniDet3D | ScanNet35 S5 | LDMR (scene) | 201 | 38.8157 | 24.9411 | [Run record](results/benchmarks/unidet3d-scannet-s5-ldmr.json) | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$RUN/resolved_stage.py" --checkpoint "$RUN/checkpoint.pth" --val-info "$RUN/val.pkl" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
 
 ## Shared ScanNet base branches (October 27, 2026)
 
@@ -136,9 +138,9 @@ stage 1 read-only for ScanNet35 S3/S5 fine-tuning or pseudo-labeling branches.
 Use a new output directory, `--recipe custom --memory-mode none --target-mode boxes`,
 and the donor's exact stage setting, full input paths, upstream root, seed, epochs,
 batch size, workers and validation interval. Add `--pseudo` for the pseudo branch.
-For the completed S5 seed201 donor, those settings are 180 passes, batch8,
-2 workers and validation every15 passes. `--epochs` is already in host passes for
-`custom`; do not use12 here. Subsequent stages use fresh optimizers and the existing
+For the completed S5 seed201 donor, those settings are 180 passes, batch size 8,
+2 workers and validation every 15 passes. `--epochs` is already in host passes for
+`custom`; do not use 12 here. Subsequent stages use fresh optimizers and the existing
 strict checkpoint expansion and actual-loaded-tensor hook.
 
 Import checks stopped donor status, successful base commands, original source/input
@@ -156,29 +158,27 @@ Continuation of an imported-base branch is currently rejected rather than losing
 its provenance. The donor directory, source snapshot and inputs must remain
 available for final verification. A running donor is not eligible.
 
-Local validation: `week7_runs/base_import_validation/final/real_base_report.json`
-records real S5 base import plus CPU loading of all358 expanded next-stage tensors.
+The workspace receipt `week7_runs/base_import_validation/final/real_base_report.json`
+records real S5 base import plus CPU loading of all 358 expanded next-stage tensors.
 The accompanying `loaded_initialization.json` is produced by the same host hook
-used before training. This is import/loading evidence only; no new FT/pseudo GPU
-training, optimization step, or final branch accuracy is implied. Existing frozen
-training runs do not contain this new importer.
+used before training. The fixture checked initialization. The later shared-base fine-tuning and pseudo-labeling runs have separate final validation and checkpoint records in the benchmark tables.
 
 ### SUN stage-exposure correction (2026-10-28)
 
 The named SUN LDMR host recipe now reads the original SUN config's `epoch_map`
 and converts each nominal epoch count to 15 full passes. SUN S5 therefore uses
-75/30/30/15/15 passes, with validation every15passes. `arguments.json` records
+75/30/30/15/15 passes, with validation every 15 passes. `arguments.json` records
 `stage_epochs`; scalar `epochs` is the first-stage duration for compatibility.
 Training, PolyLR horizons, teacher checkpoint selection, LD/review boundaries,
 stage seals and final audits use each stage's actual duration. ScanNet schedules
 and historical scalar-schedule receipts retain their previous behavior.
 
-The earlier uniform180pass SUN run was intentionally stopped and superseded;
+The earlier uniform 180-pass SUN run was intentionally stopped and superseded;
 its artifacts are retained and must not be admitted as the corrected experiment.
-Even its epoch75checkpoint has a different LR trajectory (PolyLR end180), so the
+Even its epoch-75 checkpoint has a different LR trajectory (PolyLR end 180), so the
 replacement starts from scratch. This matches original SUN data-pass exposure,
 not TR3D architecture/optimizer/batch-size parity: UniDet3D's native detector and
-optimizer, batch8 and the documented geometry grouping remain explicit differences.
+optimizer, batch size 8 and the documented geometry grouping remain explicit differences.
 
 
 ## SUN base recovery after failed post-training collection
@@ -205,10 +205,9 @@ This is not a general mechanism for bypassing failed runs or changing recipes.
 
 The concrete Week7 receipt builder and queue are in the workspace under
 `week7_runs/sun_s5_recovered_continuation/`. The original failed run and repaired
-LD/bank outputs remain separately preserved. Full accuracy is pending until all
-incremental stages, transfer checks and result admission finish.
+LD/bank outputs remain separately preserved. The Week 8 continuation subsequently completed all five stages. Final training validation measured 10.9456% mAP@0.25 and 5.3761% mAP@0.50 on SUN40. The benchmark tables use the later repaired-annotation run for the UniDet3D S5 scene-replay cell. [Recovered-run checkpoint, evidence and command](results/benchmarks/unidet3d-sunrgbd-s5-ldmr-recovered.json)
 
-If that recovered branch completes further stages and then stops, the explicit
+For a stopped recovered branch with additional completed stages, the explicit
 `--continue-recovered /absolute/receipt.json --continue-recovered-sha256 HASH`
 path can inherit its completed prefix into a new work directory. It is mutually
 exclusive with the other import/recovery options. The receipt pins the stopped

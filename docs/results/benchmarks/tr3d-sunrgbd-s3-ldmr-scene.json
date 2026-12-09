@@ -1,0 +1,29 @@
+{
+  "id": "tr3d-sunrgbd-s3-ldmr-scene",
+  "backbone": "TR3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.27967697381973267,
+    "mAP@0.50": 0.17295880615711212
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week7_runs/tr3d_sun_s3_evaluation/evaluation.json",
+    "receipt_sha256": "f73e7824ad2f42af869d12fc8dd0e0dbaf8e904314d42d841118ad13f61ee23c"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-sunrgbd-s3-ldmr-scene",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "d93051e7f7cd34131fedf248856a3a9628827f47bc65cbd848d6ba12816904c8",
+    "original_filename": "epoch_7.pth",
+    "original_workspace_path": "week7_runs/tr3d_sun40_s3_ldmr_seed200_sunrgbd40_s3_20_10_10_freqorder_20261027_134447/checkpoints/stage_3/epoch_7.pth"
+  },
+  "memory_mode": "scene",
+  "seed": 200,
+  "evaluate": "legacy tools/eval_incremental.py configs/incremental/sunrgbd/tr3d_dynamic_head_20x10x10_pseudo_memory_ld_design2_reviewing_521.py \"$RUN/checkpoint.pth\" --eval mAP --seed 200 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 3
+}

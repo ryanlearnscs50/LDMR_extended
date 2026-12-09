@@ -34,7 +34,9 @@
   "source": {
     "run_family": "Archived project run",
     "receipt": "week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json",
-    "receipt_sha256": "182e3c3c1c2f16703bb6feed76d3dd2ceeb9f7fea0268ac9768fa1f3820e2158"
+    "receipt_sha256": "182e3c3c1c2f16703bb6feed76d3dd2ceeb9f7fea0268ac9768fa1f3820e2158",
+    "supporting_receipt": "week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4_audit.json",
+    "supporting_receipt_sha256": "0ea8b22273b5adb5765db3861b5e50b82e500ac4501bcd967887a448c8270e26"
   },
   "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-pseudo-labeling",
   "checkpoint": {

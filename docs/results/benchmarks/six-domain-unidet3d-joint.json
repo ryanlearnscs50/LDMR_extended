@@ -1,7 +1,7 @@
 {
   "id": "six-domain-unidet3d-joint",
   "backbone": "UniDet3D",
-  "method": "Joint Training (Upper Bound)",
+  "method": "Joint Training",
   "protocol": "Six-domain joint training",
   "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
   "metric_units": "fraction",

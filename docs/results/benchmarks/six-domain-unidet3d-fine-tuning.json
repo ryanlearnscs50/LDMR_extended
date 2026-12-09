@@ -34,7 +34,9 @@
   "source": {
     "run_family": "Archived project run",
     "receipt": "week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json",
-    "receipt_sha256": "da220e91665b8564d359b2249da601511484ec174a7763938e0d354b1ad02ccb"
+    "receipt_sha256": "da220e91665b8564d359b2249da601511484ec174a7763938e0d354b1ad02ccb",
+    "supporting_receipt": "week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4_audit.json",
+    "supporting_receipt_sha256": "b9087f08e5b0e199f9dc11a6170cdc254b4f4f2472ee37ed06edffc9f7891f9f"
   },
   "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-fine-tuning",
   "checkpoint": {

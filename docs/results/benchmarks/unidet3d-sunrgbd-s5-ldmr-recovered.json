@@ -1,0 +1,32 @@
+{
+  "id": "unidet3d-sunrgbd-s5-ldmr-recovered",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.10945573412827798,
+    "mAP@0.50": 0.0537612152864142
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/sun_recovered_prefix/unidet3d_sun40_s5_ldmr_stage3_continued_seed201_result.json",
+    "receipt_sha256": "3db826d0b27e3d62898b6cf95df3b9c50d97f220a0f7ea1d816c67761a77e300",
+    "supporting_receipt": "week8_runs/sun_recovered_prefix/unidet3d_sun40_s5_ldmr_stage3_continued_seed201_checkpoints.json",
+    "supporting_receipt_sha256": "3b941b61e5d6e7e7305a5337c1ff7a14cb2070bcebd4a3e5c72074b7f4717b69"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s5-ldmr-recovered",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "a55f1cc1b3fb667cdb79b7c958ca8459e6e874d95f15b7d22c5fd68152c67869",
+    "original_filename": "epoch_15.pth",
+    "original_workspace_path": "week8_runs/unidet3d_sun40_s5_ldmr_stage3_continued_seed201/stage_5/training/epoch_15.pth"
+  },
+  "memory_mode": "scene",
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "note": "Week 8 continuation from the recovered SUN40 base, before the SUN cuboid repair.",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 5
+}

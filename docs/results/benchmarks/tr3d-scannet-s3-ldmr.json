@@ -20,7 +20,8 @@
   "checkpoint": {
     "filename": "checkpoint.pth",
     "sha256": "5cd04f89368ffa0ac7dd3e114a7dbd7f39adaacc07568975da0f8072b40a69f0",
-    "original_filename": "epoch_12.pth"
+    "original_filename": "epoch_12.pth",
+    "original_workspace_path": "week12_runs/TR3D_scannet_s3/run_scannet35_s3_freqorder_15_10_10_20261207_154104/checkpoints/stage_3/epoch_12.pth"
   },
   "memory_mode": "object",
   "seed": 200,

@@ -100,5 +100,8 @@ nohup.out
 /venv
 !docs/*.md
 !docs/results/*.json
+!docs/results/benchmarks/
+docs/results/benchmarks/*
+!docs/results/benchmarks/*.json
 !docs/results/research_snapshot_20261029/
 !docs/results/research_update_20261030/

@@ -1,7 +1,7 @@
 {
   "id": "unidet3d-sunrgbd-joint",
   "backbone": "UniDet3D",
-  "method": "Joint Training (Upper Bound)",
+  "method": "Joint Training",
   "protocol": "sunrgbd40_joint_freqorder",
   "measurement": "Audited final training validation",
   "metric_units": "fraction",
