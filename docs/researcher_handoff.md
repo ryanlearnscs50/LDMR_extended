@@ -1,6 +1,6 @@
 # Reusable scene and object memory codebase
 
-The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each score links to a record, or shares its row’s record in the six-dataset tables. Each record gives the evaluation command, workspace checkpoint path and SHA-256 digest. For each detector, dataset and stage setting, the class tables use the completed object-replay result when available and otherwise retain the previous completed scene-replay result. The dataset tables identify the vocabulary used for each incremental run.
+The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each score links to a record, or shares its row’s record in the six-dataset tables. Each record gives the evaluation command, workspace checkpoint path and SHA-256 digest. The class tables give final LDMR scores for all eight detector, dataset and stage combinations. The dataset tables identify the vocabulary used for each incremental run.
 
 This implementation supports LDMR scene replay and a TR3D_OBJ-style object-memory
 extension in one maintained codebase. The TR3D runtime and UniDet3D runtime use
@@ -114,7 +114,7 @@ A fresh modern Python 3.9 environment on the same host used 142 dependency wheel
 
 The preceding Chapter 12 checks compared 312 object crops from 18 scenes across the six domains with the reference extractor. They exercised every earlier-to-later domain pair and all five bank transfers. Each growing-vocabulary detector also took a real stage-2 optimization step with its own teacher and pasted ScanNet crops on an ARKitScenes example. Both teachers produced predictions and the configured filter accepted zero teacher targets in those examples.
 
-These subset checks establish training, replay and evaluation behavior at the stated boundaries. The [benchmark tables](benchmark_results.md) include five completed full-schedule class-incremental object-replay runs. Distributed training, exact within-stage resume and installation on other hardware remain unverified by these checks.
+These subset checks establish training, replay and evaluation behavior at the stated boundaries. The [benchmark tables](benchmark_results.md) report the completed full-schedule class-incremental runs. Distributed training, exact within-stage resume and installation on other hardware remain unverified by these checks.
 
 Upstream pins are LDMR `ab67f3d7a3e6e98c6f66182832bb37e8656cceaa`, TR3D_OBJ `cd667a180c3cbf4eae29cf779ea907592400266f` and UniDet3D `940a730a09711b0bf266fd972504da29a83b91f6`.
 
@@ -124,12 +124,12 @@ The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes t
 
 ## Recorded local results
 
-The [four benchmark tables](benchmark_results.md) are the current score reference. The original October handoff recorded these two scene-replay measurements. For each command, set `RUN` to the record’s directory on the shared workspace and use the [evaluation setup](#evaluation-setup).
+The [four benchmark tables](benchmark_results.md) are the current score reference. The original October handoff recorded these two LDMR measurements. For each command, set `RUN` to the record’s directory on the shared workspace and use the [evaluation setup](#evaluation-setup).
 
 | Detector | Dataset/protocol | Method | Seed | Final AP25 (%) | Final AP50 (%) | Checkpoint record | Evaluation command |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
-| TR3D | SUN40 S5 | LDMR (scene) | 200 | 23.9048 | 14.1081 | [October run record](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$RUN/checkpoint.pth" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$RUN/data" "data.val.ann_file=$RUN/val.pkl"` |
-| UniDet3D | ScanNet35 S5 | LDMR (scene) | 201 | 38.8157 | 24.9411 | [Run record](results/benchmarks/unidet3d-scannet-s5-ldmr.json) | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$RUN/resolved_stage.py" --checkpoint "$RUN/checkpoint.pth" --val-info "$RUN/val.pkl" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
+| TR3D | SUN40 S5 | LDMR | 200 | 23.9048 | 14.1081 | [October run record](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$RUN/checkpoint.pth" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$RUN/data" "data.val.ann_file=$RUN/val.pkl"` |
+| UniDet3D | ScanNet35 S5 | LDMR | 201 | 38.8157 | 24.9411 | [Run record](results/benchmarks/unidet3d-scannet-s5-ldmr.json) | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$RUN/resolved_stage.py" --checkpoint "$RUN/checkpoint.pth" --val-info "$RUN/val.pkl" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
 
 ## Shared ScanNet base branches (October 27, 2026)
 
@@ -205,7 +205,7 @@ This is not a general mechanism for bypassing failed runs or changing recipes.
 
 The concrete Week7 receipt builder and queue are in the workspace under
 `week7_runs/sun_s5_recovered_continuation/`. The original failed run and repaired
-LD/bank outputs remain separately preserved. The Week 8 continuation subsequently completed all five stages. Final training validation measured 10.9456% mAP@0.25 and 5.3761% mAP@0.50 on SUN40. The benchmark tables use the later repaired-annotation run for the UniDet3D S5 scene-replay cell. [Recovered-run checkpoint, evidence and command](results/benchmarks/unidet3d-sunrgbd-s5-ldmr-recovered.json)
+LD/bank outputs remain separately preserved. The Week 8 continuation subsequently completed all five stages. Final training validation measured 10.9456% mAP@0.25 and 5.3761% mAP@0.50 on SUN40. The benchmark tables use the later repaired-annotation run for the UniDet3D S5 LDMR cell. [Recovered-run checkpoint, evidence and command](results/benchmarks/unidet3d-sunrgbd-s5-ldmr-recovered.json)
 
 For a stopped recovered branch with additional completed stages, the explicit
 `--continue-recovered /absolute/receipt.json --continue-recovered-sha256 HASH`
