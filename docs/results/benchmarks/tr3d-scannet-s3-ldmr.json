@@ -1,0 +1,30 @@
+{
+  "id": "tr3d-scannet-s3-ldmr",
+  "backbone": "TR3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.35856,
+    "mAP@0.50": 0.14919
+  },
+  "source": {
+    "run_family": "LDMR_extended at 5be2e9d3eeb8863745e2049d4c19f5c6252da7d7",
+    "receipt": "week12_runs/TR3D_scannet_s3/run_scannet35_s3_freqorder_15_10_10_20261207_154104/checkpoints/stage_3/20261207_154104.log.json",
+    "receipt_sha256": "71263140d8789edb74514e06b3e65c5403f7a201855e6abb9e25ad935b6f624d",
+    "supporting_receipt": "week12_runs/TR3D_scannet_s3/state.json",
+    "supporting_receipt_sha256": "23be2ee60c2d9810423cf58227a0c3c7629849f71c62cb6b319dcae2240734e7"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-scannet-s3-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "5cd04f89368ffa0ac7dd3e114a7dbd7f39adaacc07568975da0f8072b40a69f0",
+    "original_filename": "epoch_12.pth"
+  },
+  "memory_mode": "object",
+  "seed": 200,
+  "evaluate": "legacy tools/eval_incremental.py configs/memory/scannet_s3_tr3d_obj.py \"$RUN/checkpoint.pth\" --eval mAP --seed 200 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 3
+}

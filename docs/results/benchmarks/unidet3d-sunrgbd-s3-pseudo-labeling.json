@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-sunrgbd-s3-pseudo-labeling",
+  "backbone": "UniDet3D",
+  "method": "Pseudo labeling",
+  "protocol": "sunrgbd40_s3_20_10_10_freqorder",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.14950519816484303,
+    "mAP@0.50": 0.0771596575548756
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R03_unidet3d_sun_s3_pseudo_fresh_seed201/result.json",
+    "receipt_sha256": "2f465dd5075473bc965f73ebb3386787decc9a7fc9d4ff5b30dcf67ad9218b1c",
+    "supporting_receipt": "week8_runs/remaining_campaign/jobs/R03_unidet3d_sun_s3_pseudo_fresh_seed201/checkpoints.json",
+    "supporting_receipt_sha256": "98bdb9ad9369182e632839e01ee756c10a9e2d5b4896ce4b3c4d232cdceecc7b"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s3-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "7c3ab5284d2fbfcd37407f0e30ee0515a3c11bc472cf3e031a2a318a34033be9",
+    "original_filename": "epoch_30.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 3
+}

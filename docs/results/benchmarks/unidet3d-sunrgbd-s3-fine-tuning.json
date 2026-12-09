@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-sunrgbd-s3-fine-tuning",
+  "backbone": "UniDet3D",
+  "method": "Fine-tuning",
+  "protocol": "sunrgbd40_s3_20_10_10_freqorder",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.01679509491659701,
+    "mAP@0.50": 0.006323563262139942
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R01_unidet3d_sun_s3_fine_tuning_fresh_seed201/result.json",
+    "receipt_sha256": "198d3b387d8429a1c845f616eda683b43ae0d13e1ac3dd1bed4b4959a6283364",
+    "supporting_receipt": "week8_runs/remaining_campaign/jobs/R01_unidet3d_sun_s3_fine_tuning_fresh_seed201/checkpoints.json",
+    "supporting_receipt_sha256": "424307859c2ee3187c341eb39296926444d89d8afef07a678374758730510197"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s3-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "a9f45244e9bcfe15545194bfef6e5732413c248aca626a8b69f84e5baeb1d7c0",
+    "original_filename": "epoch_30.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 3
+}

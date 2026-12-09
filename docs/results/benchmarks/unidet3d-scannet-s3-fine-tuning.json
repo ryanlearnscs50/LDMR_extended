@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-scannet-s3-fine-tuning",
+  "backbone": "UniDet3D",
+  "method": "Fine-tuning",
+  "protocol": "scannet35_s3_freqorder_15_10_10",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.127712219953537,
+    "mAP@0.50": 0.1042969822883606
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/scannet_s3_ft/unidet3d_scannet35_s3_ft_shared_base_seed201_result.json",
+    "receipt_sha256": "f15699ffe8c2a2d5f513f89ac28eeb30f05a94aca1afbd0a4a9d94f96905cd4f",
+    "supporting_receipt": "week8_runs/scannet_s3_ft/unidet3d_scannet35_s3_ft_shared_base_seed201_checkpoints.json",
+    "supporting_receipt_sha256": "ba1bb7721be3b1f451fe3d71c95515ba4280c8cbe0ae51e5eb6a0d57e9664a1e"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-scannet-s3-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "7bf599a18e722ea2fe86b8b852371cea6978d5177b032564807f1992d99da048",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 3
+}

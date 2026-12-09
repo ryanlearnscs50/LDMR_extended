@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-sunrgbd-joint",
+  "backbone": "UniDet3D",
+  "method": "Joint Training (Upper Bound)",
+  "protocol": "sunrgbd40_joint_freqorder",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.22807404398918152,
+    "mAP@0.50": 0.13655218482017517
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R07_unidet3d_sun_s1_joint_fresh_seed201/result.json",
+    "receipt_sha256": "f8dcd0ff83f76162b59b7f00ac782e9a505e4b6572353ae356aa266acc800fe8",
+    "supporting_receipt": "week8_runs/remaining_campaign/jobs/R07_unidet3d_sun_s1_joint_fresh_seed201/checkpoints.json",
+    "supporting_receipt_sha256": "8649ff275e46f19ba602dd007057da2a69fc24bdb7e42a9accebfbc367656364"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-joint",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "247f1e2ad4aac3897481e640ce96b5f17d078ce2460d4dfe124ea14c56eb1f48",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 1
+}

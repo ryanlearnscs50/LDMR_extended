@@ -1,0 +1,27 @@
+{
+  "id": "tr3d-scannet-s5-pseudo-labeling",
+  "backbone": "TR3D",
+  "method": "Pseudo labeling",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.2009788602590561,
+    "mAP@0.50": 0.10640513151884079
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R11_tr3d_scannet_s5_pseudo_fresh_seed201/evaluation.json",
+    "receipt_sha256": "1ed728db2693416ef974db34fd3fb9f626da8d5aea8c64076489679bbc867b6a"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-scannet-s5-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "800706a06193fd5f7ecf55ba09e357456ead301891c4550066b7cf117aba19ca",
+    "original_filename": "epoch_12.pth"
+  },
+  "seed": 201,
+  "evaluate": "legacy tools/eval_incremental.py configs/incremental/scannet/tr3d_dynamic_head_s5_pseudo_only.py \"$RUN/checkpoint.pth\" --eval mAP --seed 201 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 5
+}

@@ -1,0 +1,27 @@
+{
+  "id": "tr3d-sunrgbd-s5-fine-tuning",
+  "backbone": "TR3D",
+  "method": "Fine-tuning",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.03371172612096416,
+    "mAP@0.50": 0.010375951904268276
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R08_tr3d_sunrgbd_s5_fine_tuning_fresh_seed201/evaluation.json",
+    "receipt_sha256": "88dfd173221f18ac17259a60be23c5b92e1ce2df27f8f08983a85fe906601b3e"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-sunrgbd-s5-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "15dac44bc3890ff8d110ecf9e1e944db3b303b652df7f806af8642cc751b7105",
+    "original_filename": "epoch_1.pth"
+  },
+  "seed": 201,
+  "evaluate": "legacy tools/eval_incremental.py configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_pure_finetuning_52211.py \"$RUN/checkpoint.pth\" --eval mAP --seed 201 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 5
+}

@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-scannet-s3-pseudo-labeling",
+  "backbone": "UniDet3D",
+  "method": "Pseudo labeling",
+  "protocol": "scannet35_s3_freqorder_15_10_10",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.40566831827163696,
+    "mAP@0.50": 0.2503839135169983
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/scannet_s3_pseudo/unidet3d_scannet35_s3_pseudo_shared_base_seed201_result.json",
+    "receipt_sha256": "92fc9609a9350c900a5fd92ba5c535da6050a64b05acd378fca952b99357bfbf",
+    "supporting_receipt": "week8_runs/scannet_s3_pseudo/unidet3d_scannet35_s3_pseudo_shared_base_seed201_checkpoints.json",
+    "supporting_receipt_sha256": "b16d1b740ab4ab38d3c46fc58b84c49ee7704810151639bc03176aaa9069ce23"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-scannet-s3-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "07f03e8ae8488891509887f0bd068e96685ed47962b6d08fcffac997d0acc684",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 3
+}

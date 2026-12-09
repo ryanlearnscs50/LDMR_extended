@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-scannet-joint",
+  "backbone": "UniDet3D",
+  "method": "Joint Training (Upper Bound)",
+  "protocol": "scannet35_joint_freqorder",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.44813230633735657,
+    "mAP@0.50": 0.30128395557403564
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/scannet_joint/unidet3d_scannet35_joint_seed201_result.json",
+    "receipt_sha256": "b47ebfb9ab38696a57691824c1893cab3138bdd985541d518a3c80b6847c46ac",
+    "supporting_receipt": "week8_runs/scannet_joint/unidet3d_scannet35_joint_seed201_checkpoints.json",
+    "supporting_receipt_sha256": "d792988ec08aefcae10f178673c73b78ea9a67e479ddca5709468b42e11ced25"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-scannet-joint",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "70663cf9d396d962804786762401073bfe30515bbc2bc0bb0222ebecb241de73",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 1
+}

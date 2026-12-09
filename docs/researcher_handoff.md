@@ -1,6 +1,6 @@
 # Reusable scene and object memory codebase
 
-The November 12 six-domain integration is documented in the [current protocol guide](cdcil_protocol.md). Earlier sequence descriptions below retain their historical protocol identities.
+The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each project result links to its evaluation record and shared-workspace checkpoint location.
 
 This implementation supports LDMR scene replay and a TR3D_OBJ-style object-memory
 extension in one maintained codebase. The TR3D runtime and UniDet3D runtime use
@@ -12,25 +12,25 @@ The [standalone verification](#standalone-verification) describes the current ch
 
 ## Select a replay unit
 
+Peisheng’s SUN40 TR3D_OBJ experiment follows the **TR3D class increments** row. Its classifier grows from 8 to 40 classes over five stages on one dataset. The six-domain growing-vocabulary rows below extend this idea to successive datasets. [Original configuration](https://github.com/qianpeisheng/TR3D_OBJ/blob/cd667a180c3cbf4eae29cf779ea907592400266f/configs/incremental/sunrgbd/tr3d_objbank_8x5_objbank_pseudo.py)
+
 Original LDMR stores scenes. LDMR++ offers the TR3D_OBJ-style object recipe alongside it. Stage 1 builds the initial bank. Each subsequent replay stage consumes the preceding bank and publishes the next one. A training sample can contain zero pasted objects because insertion is probabilistic and collision checked.
 
 | Incremental workflow | Original scene LDMR | LDMR++ object replay | Evaluate a checkpoint (either replay unit) |
 |---|---|---| --- |
 | TR3D class increments | `tools/train_incremental.py configs/memory/{dataset}_s{n}_ldmr.py` | Same launcher with `configs/memory/{dataset}_s{n}_tr3d_obj.py` | `legacy tools/eval_incremental.py "$CFG" "$CKPT" --eval mAP --seed "$SEED" --metrics-out "$OUT.json"` |
 | UniDet3D class increments | `adapters/tools/run_sequence.py --memory-mode scene --recipe ldmr` | Same launcher with `--memory-mode object --recipe tr3d_obj` | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$CFG" --checkpoint "$CKPT" --val-info "$VAL" --upstream-root "$UNIDET3D_ROOT" --seed "$SEED" --work-dir "$OUT"` |
-| TR3D fixed vocabulary | `adapters/tools/run_dataset_ldmr_sequence.py --backend tr3d` | `adapters/tools/run_tr3d_dataset_sequence.py --method tr3d_obj --exports-json EXPORTS` | `legacy adapters/tools/evaluate_tr3d_dataset_stage.py --config "$CFG" --checkpoint "$CKPT" --output "$OUT.json"` |
-| UniDet3D fixed vocabulary | `adapters/tools/run_dataset_ldmr_sequence.py --backend unidet3d` | `adapters/tools/run_dataset_sequence.py --method tr3d_obj --target-mode boxes --exports-json EXPORTS` | `host "$UNIDET3D_ROOT/tools/test.py" "$CFG" "$CKPT" --work-dir "$OUT" --cfg-options "custom_hooks=[]"` |
 | TR3D growing vocabulary | `python -m ldmr_cdcil.tr3d_sequence --method ldmr` | Same module with `--method tr3d_obj` | 1. `legacy -m ldmr_cdcil.tr3d_neutral --base configs/tr3d/tr3d_sunrgbd-3d-40class.py --exports "$EXPORTS" --upstream "$UNIDET3D_ROOT" --method "$METHOD" --checkpoint "$CKPT" --output "$OUT"`<br>2. `host -m ldmr_cdcil.tr3d_score --upstream "$UNIDET3D_ROOT" --receipt "$OUT/receipt.json" --output "$OUT/metrics.json"` |
 | UniDet3D growing vocabulary | `python -m ldmr_cdcil.sequence --method ldmr --exports EXPORTS --legacy-python LEGACY` | Same module with `--method tr3d_obj --exports EXPORTS` | `host -m torch.distributed.run --standalone --nproc_per_node=1 --module ldmr_cdcil.evaluation --roots-json "$ROOTS" --upstream "$UNIDET3D_ROOT" --method "$METHOD" --checkpoint "$CKPT" --output "$OUT"` |
 
-The table gives the selector for each launcher. For class increments, substitute `scannet` or `sunrgbd` for `{dataset}` and 3 or 5 for `{n}`. On UniDet3D pass the corresponding `--stage-setting` value from the following table. S10 is outside this object-replay handoff.
+The table gives the selector for each launcher. For class increments, substitute `scannet` or `sunrgbd` for `{dataset}` and 3 or 5 for `{n}`. On UniDet3D pass the corresponding `--stage-setting` value from the following table.
 
 | Dataset | S3 | S5 |
 |---|---|---|
 | ScanNet35 | `scannet35_s3_freqorder_15_10_10` | `scannet35_s5_freqorder` |
 | SUN40 | `sunrgbd40_s3_20_10_10_freqorder` | `sunrgbd40_s5_freqorder` |
 
-Use fresh work directories. For class increments supply the input paths and interpreter flags in the [named method commands](reference_methods.md#commands). For dataset increments, `EXPORTS` is a JSON map from each of the six domain names to its native training and validation export paths. Generate these with `adapters/tools/export_dataset_infos.py` in the modern environment. The fixed-vocabulary launchers and the growing-vocabulary modules take different root, interpreter and initialization arguments. Use the matching [fixed-vocabulary guide](dataset_incremental.md) or [growing-vocabulary guide](cdcil_protocol.md).
+Use fresh work directories. For class increments supply the input paths and interpreter flags in the [named method commands](reference_methods.md#commands). For dataset increments, `EXPORTS` is a JSON map from each of the six domain names to its native training and validation export paths. Generate these with `adapters/tools/export_dataset_infos.py` in the modern environment. The [growing-vocabulary guide](cdcil_protocol.md) lists the root, interpreter and initialization arguments.
 
 ### Evaluation setup
 
@@ -50,7 +50,6 @@ host() (
 Use absolute paths for inputs and outputs. Set `CKPT` to the checkpoint being evaluated and `OUT` to a fresh output path under an existing directory. Commands writing `$OUT.json` create a file. The others create a work directory.
 
 - **Class increments.** Set `SEED` to the evaluation seed. For TR3D, use the matching `configs/memory/` training recipe as `CFG` and point its validation dataset at your prepared data. For UniDet3D, use that stage’s `training/resolved_stage.py` as `CFG` and its validation manifest (`val.pkl`) as `VAL`.
-- **Fixed vocabulary.** Set `CFG` to the run’s `stage_6_scannetpp/resolved_stage.py` and use its final checkpoint. The config must resolve the six validation datasets on the evaluation machine.
 - **Growing vocabulary.** Use the stage-6 checkpoint. Set `METHOD` to `ldmr` for scene replay or `tr3d_obj` for object replay. TR3D uses the run’s `EXPORTS` JSON and writes two prediction files before scoring them. UniDet3D uses the six-domain `ROOTS` JSON and runs both evaluation passes in one command.
 
 Dataset object banks hold up to 100 crops per exact class name with at least 20 source points. The loader aligns ScanNet XYZ to its boxes and stores RGB on a common scale. Sampling chooses a class and an exemplar, then tests candidate placements against current targets and other insertions. The six-domain transfer preserves source orientation and uses the enclosing axis-aligned box for heads that require one. UniDet3D gives each pasted dataset crop a new superpoint. Growing-vocabulary S3DIS uses the points inside the stored crop as one instance target. This adapts box crops to mask supervision and can include background points inside the source box.
@@ -105,7 +104,6 @@ bash tools/run_regression_tests.sh
 |---|---|
 | Class increments | Both named replay modes trained through stage 2 on real subsets using the public launchers. Fresh evaluator processes loaded all four new checkpoints. TR3D evaluated 16 seen SUN40 classes on four scenes. UniDet3D evaluated 14 seen ScanNet35 classes on two scenes. |
 | Object insertion | A stage-2 TR3D training example contained current and old class labels after sampling 20,000 points. A UniDet3D example contained three inserted objects and 28,561 matching point and superpoint rows. |
-| Fixed vocabulary | On both detectors, stage-2 ARKitScenes training consumed a ScanNet stage-1 checkpoint and replay inputs in both modes. The object arms used a bank freshly extracted from the ScanNet training subset. These checks used archived teacher predictions and small real datasets. |
 | Growing vocabulary | Both public preparation commands generated all six stage configurations for both replay modes. The regression suite exercised cross-stage bank reads and training orchestration using controlled fixtures. |
 
 A fresh legacy Python 3.9 environment on the RTX 3090 host used the pinned dependency versions and cached native wheels. Dependency checks, sparse CUDA forward/backward, MMCV CUDA NMS and evaluation of the released SUN40 stage-5 checkpoint on four scenes passed. Run the legacy class configs from the source root so their relative base configs resolve.
@@ -114,7 +112,7 @@ A fresh modern Python 3.9 environment on the same host used 142 dependency wheel
 
 The preceding Chapter 12 checks compared 312 object crops from 18 scenes across the six domains with the reference extractor. They exercised every earlier-to-later domain pair and all five bank transfers. Each growing-vocabulary detector also took a real stage-2 optimization step with its own teacher and pasted ScanNet crops on an ARKitScenes example. Both teachers produced predictions and the configured filter accepted zero teacher targets in those examples.
 
-These subset checks establish training, replay and evaluation behavior at the stated boundaries. Full-schedule object-replay accuracy, distributed training, exact within-stage resume and installation on other hardware remain unverified.
+These subset checks establish training, replay and evaluation behavior at the stated boundaries. The [benchmark tables](benchmark_results.md) include five completed full-schedule class-incremental object-replay runs. Distributed training, exact within-stage resume and installation on other hardware remain unverified by these checks.
 
 Upstream pins are LDMR `ab67f3d7a3e6e98c6f66182832bb37e8656cceaa`, TR3D_OBJ `cd667a180c3cbf4eae29cf779ea907592400266f` and UniDet3D `940a730a09711b0bf266fd972504da29a83b91f6`.
 
@@ -124,34 +122,12 @@ The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes t
 
 ## Recorded local results
 
-Status recorded October 26, 2026. These are outputs of local codebase runs, with
-no comparison against published or reference values. AP values are percentages.
+The [four benchmark tables](benchmark_results.md) are the current score reference. These two October 26 measurements remain available for comparison with the original handoff. For each command, set `RUN` to the record’s directory on the shared workspace and use the [evaluation setup](#evaluation-setup).
 
-| Detector | Dataset/protocol | Method | Seed | Final AP25 | Final AP50 | Final checkpoint | Evaluation command |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| TR3D | SUN40 S5 | Scene LDMR | 200 | 23.9048 | 14.1081 | `week6_runs/tr3d_sun40_s5_ldmr_seed200_sunrgbd40_s5_freqorder_20261020_005435/checkpoints/stage_5/epoch_5.pth` | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$CKPT" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$SUN_DATA" "data.val.ann_file=$SUN_DATA/sunrgbd_infos_val_40class.pkl"` |
-| UniDet3D | ScanNet35 S5 | Scene LDMR | 201 | 38.8157 | 24.9411 | `week6_runs/unidet3d_scannet35_s5_ldmr_seed201/stage_5/training/epoch_180.pth` | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$CFG" --checkpoint "$CKPT" --val-info "$VAL" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
-
-Use the [evaluation setup](#evaluation-setup) above. Set `CKPT` to the checkpoint in the same row. Paths are relative to the shared experiment workspace. Set `SUN_DATA` to the SUN40 directory containing `points/` and `sunrgbd_infos_val_40class.pkl`. For ScanNet35, set `CFG` to `resolved_stage.py` beside the checkpoint and `VAL` to the matching stage-5 validation manifest. On another machine, use the [ScanNet35 adapter data instructions](../adapters/ldmr_unidet3d/README.md#environment-and-data) to prepare the manifest with local paths. From the converted validation `infos.pkl`, run `host "$SRC/adapters/tools/prepare_stage_infos.py" --input "$FULL_VAL" --output "$VAL" --stage 5 --stage-setting scannet35_s5_freqorder --split val --memory-mode scene`, with `FULL_VAL` set to that converted file.
-
-The SUN40 values come from a separate checkpoint evaluation on 5,050 scenes. The ScanNet35 values come from the audited final training validation on 312 scenes. Its command starts a fresh checkpoint evaluation.
-
-Local workspace evidence (outside this repository):
-
-- `week6_runs/admitted_results.json`: validated result registry.
-- `week6_runs/tr3d_sun40_s5_ldmr_seed200_evaluation.json`: TR3D evaluation evidence.
-- `week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json`: UniDet3D metric evidence.
-- `week7_runs/source_lineage_check.json`: frozen source identities for current runs.
-
-The workspace artifacts must accompany a research handoff if these numbers are
-used; they are not bundled into this repository by these documentation links.
-
-At this status date, UniDet3D ScanNet35 S3 and SUN40 S5 scene-LDMR sequences are
-running, and TR3D SUN40 S3 scene-LDMR is queued. They have no completed final
-result yet. SUN UniDet3D uses its host schedule and geometric query groups.
-Object-memory variants and class FT/pseudo baselines need separate full-run
-coverage; the two rows above do not validate those paths. S10 runs are deferred.
-Live status belongs to the workspace report, not this dated documentation.
+| Detector | Dataset/protocol | Method | Seed | Final AP25 (%) | Final AP50 (%) | Checkpoint record | Evaluation command |
+| --- | --- | --- | --- | ---: | ---: | --- | --- |
+| TR3D | SUN40 S5 | LDMR | 200 | 23.9048 | 14.1081 | [October run record](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | `legacy tools/eval_incremental.py configs/memory/sunrgbd_s5_ldmr.py "$RUN/checkpoint.pth" --eval mAP --seed 200 --metrics-out "$OUT.json" --cfg-options "data.val.data_root=$RUN/data" "data.val.ann_file=$RUN/val.pkl"` |
+| UniDet3D | ScanNet35 S5 | LDMR | 201 | 38.8157 | 24.9411 | [Run record](results/benchmarks/unidet3d-scannet-s5-ldmr.json) | `host "$SRC/adapters/tools/evaluate_stage.py" --config "$RUN/resolved_stage.py" --checkpoint "$RUN/checkpoint.pth" --val-info "$RUN/val.pkl" --upstream-root "$UNIDET3D_ROOT" --seed 201 --work-dir "$OUT"` |
 
 ## Shared ScanNet base branches (October 27, 2026)
 

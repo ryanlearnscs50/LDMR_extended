@@ -1,0 +1,28 @@
+{
+  "id": "unidet3d-sunrgbd-s5-pseudo-labeling",
+  "backbone": "UniDet3D",
+  "method": "Pseudo labeling",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.10722949542673632,
+    "mAP@0.50": 0.04895802643889482
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week11_runs/eval_pseudo/metrics.json",
+    "receipt_sha256": "4098624924441e765cf64addc11aa297d56644c03795d853e9301317043d87f3"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s5-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "a1eeb6a06382c00ac461a9c980a9551a4f438fef2e2b55953769c7376810cbc7",
+    "original_filename": "epoch_15.pth"
+  },
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "note": "Repaired SUN40 validation annotations.",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 5
+}

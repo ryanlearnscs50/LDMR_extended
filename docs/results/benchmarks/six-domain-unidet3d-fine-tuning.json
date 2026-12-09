@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-unidet3d-fine-tuning",
+  "backbone": "UniDet3D",
+  "method": "Fine-tuning",
+  "protocol": "Six-domain fixed vocabulary, stage 6",
+  "measurement": "Final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.23872682452201843,
+      "mAP@0.50": 0.14896906912326813
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.056213345378637314,
+      "mAP@0.50": 0.009537207894027233
+    },
+    "s3dis": {
+      "mAP@0.25": 0.39241257309913635,
+      "mAP@0.50": 0.29305946826934814
+    },
+    "multiscan": {
+      "mAP@0.25": 0.41683128476142883,
+      "mAP@0.50": 0.321769654750824
+    },
+    "3rscan": {
+      "mAP@0.25": 0.31610041856765747,
+      "mAP@0.50": 0.1857188194990158
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.23470845818519592,
+      "mAP@0.50": 0.1473507434129715
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week6_runs/dataset_experiments/unidet3d_fine_tuning_full_seed200_v4/stage_6_scannetpp/final_metrics.json",
+    "receipt_sha256": "da220e91665b8564d359b2249da601511484ec174a7763938e0d354b1ad02ccb"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "68ceb9f64d46e1df2fc5ec1ff33b9fee7d49ec81e9d3d538d48e37e1b20790c6",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 200,
+  "evaluate": "host \"$UNIDET3D_ROOT/tools/test.py\" \"$RUN/resolved_stage.py\" \"$RUN/checkpoint.pth\" --work-dir \"$OUT\" --cfg-options \"custom_hooks=[]\"",
+  "arithmetic_average": {
+    "mAP@0.25": 0.27583215075234574,
+    "mAP@0.50": 0.18440082715824246
+  }
+}

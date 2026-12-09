@@ -1,0 +1,52 @@
+{
+  "id": "six-domain-unidet3d-ldmr",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Six-domain growing vocabulary, stage 6",
+  "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.5669112801551819,
+      "mAP@0.50": 0.3822055757045746
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.3925667405128479,
+      "mAP@0.50": 0.270466685295105
+    },
+    "s3dis": {
+      "mAP@0.25": 0.5089096426963806,
+      "mAP@0.50": 0.3412196785211563
+    },
+    "multiscan": {
+      "mAP@0.25": 0.5197188258171082,
+      "mAP@0.50": 0.379094660282135
+    },
+    "3rscan": {
+      "mAP@0.25": 0.4763030409812927,
+      "mAP@0.50": 0.29957544803619385
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.23267177062195887,
+      "mAP@0.50": 0.15680371797735282
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week9_runs/unidet_ldmr_campaign_v1/production/evaluation/result.json",
+    "receipt_sha256": "ec98ff167035c55179449e6584e58e948950d3a149c1f8cc09e26a1e8f133215"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "c8584c438120e33c42aadfbf647b736edd743d96eecb45b806592564cc59e604",
+    "original_filename": "epoch_160.pth"
+  },
+  "memory_mode": "scene",
+  "evaluate": "host -m torch.distributed.run --standalone --nproc_per_node=1 --module ldmr_cdcil.evaluation --roots-json \"$ROOTS\" --upstream \"$UNIDET3D_ROOT\" --checkpoint \"$RUN/checkpoint.pth\" --output \"$OUT\" --method ldmr",
+  "note": "Table average is the equal-weight mean of the six domain scores.",
+  "arithmetic_average": {
+    "mAP@0.25": 0.449513550130795,
+    "mAP@0.50": 0.3048942943027529
+  }
+}

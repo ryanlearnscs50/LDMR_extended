@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-tr3d-pseudo-labeling",
+  "backbone": "TR3D",
+  "method": "Pseudo labeling",
+  "protocol": "Six-domain growing vocabulary, stage 6",
+  "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.4257199110256301,
+      "mAP@0.50": 0.3063208317099553
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.15212973876751837,
+      "mAP@0.50": 0.07140309803411782
+    },
+    "s3dis": {
+      "mAP@0.25": 0.5135386079549789,
+      "mAP@0.50": 0.37616383880376814
+    },
+    "multiscan": {
+      "mAP@0.25": 0.5721572041511536,
+      "mAP@0.50": 0.44234295189380646
+    },
+    "3rscan": {
+      "mAP@0.25": 0.4376812479976151,
+      "mAP@0.50": 0.33681459310981965
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.2535038888454437,
+      "mAP@0.50": 0.15819647163152695
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week9_runs/tr3d_pseudo_repair_v2/result.json",
+    "receipt_sha256": "44302d400fd94f5bd08f9b9b8087394a0d44bc662bd26e3a879fefbbe5b7a762"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-tr3d-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "84c94b93eac97d7648334b7cfff6ae22e374fe7bf35ad9d9365bd3fdb09217ca",
+    "original_filename": "complete.pth"
+  },
+  "evaluate": "legacy -m ldmr_cdcil.tr3d_neutral --base configs/tr3d/tr3d_sunrgbd-3d-40class.py --exports \"$EXPORTS\" --upstream \"$UNIDET3D_ROOT\" --checkpoint \"$RUN/checkpoint.pth\" --method pseudo --output \"$OUT\" && host -m ldmr_cdcil.tr3d_score --upstream \"$UNIDET3D_ROOT\" --receipt \"$OUT/receipt.json\" --output \"$OUT/metrics.json\"",
+  "note": "Table average is the equal-weight mean of the six domain scores.",
+  "arithmetic_average": {
+    "mAP@0.25": 0.39245509979038995,
+    "mAP@0.50": 0.2818736308638324
+  }
+}

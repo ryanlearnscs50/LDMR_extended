@@ -1,0 +1,52 @@
+{
+  "id": "six-domain-tr3d-ldmr",
+  "backbone": "TR3D",
+  "method": "LDMR",
+  "protocol": "Six-domain growing vocabulary, stage 6",
+  "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.5826255977153778,
+      "mAP@0.50": 0.4051869362592697
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.5093753635883331,
+      "mAP@0.50": 0.3879040628671646
+    },
+    "s3dis": {
+      "mAP@0.25": 0.5840893387794495,
+      "mAP@0.50": 0.4049340635538101
+    },
+    "multiscan": {
+      "mAP@0.25": 0.5455538332462311,
+      "mAP@0.50": 0.4365079551935196
+    },
+    "3rscan": {
+      "mAP@0.25": 0.5411182045936584,
+      "mAP@0.50": 0.41748616099357605
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.23631619662046432,
+      "mAP@0.50": 0.1603206843137741
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week9_runs/recovery_20261112/result.json",
+    "receipt_sha256": "af83141711858811cdac9a228ce1ba6a0b6eed526ae56f1449c0a0bfdc2e9989"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-tr3d-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "26b1b45d15d0493174a37b3c36de408de90051aae54e0de5f837e299d30aaa4a",
+    "original_filename": "complete.pth"
+  },
+  "memory_mode": "scene",
+  "evaluate": "legacy -m ldmr_cdcil.tr3d_neutral --base configs/tr3d/tr3d_sunrgbd-3d-40class.py --exports \"$EXPORTS\" --upstream \"$UNIDET3D_ROOT\" --checkpoint \"$RUN/checkpoint.pth\" --method ldmr --output \"$OUT\" && host -m ldmr_cdcil.tr3d_score --upstream \"$UNIDET3D_ROOT\" --receipt \"$OUT/receipt.json\" --output \"$OUT/metrics.json\"",
+  "note": "Table average is the equal-weight mean of the six domain scores.",
+  "arithmetic_average": {
+    "mAP@0.25": 0.499846422423919,
+    "mAP@0.50": 0.3687233105301857
+  }
+}

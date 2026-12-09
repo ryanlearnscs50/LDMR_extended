@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-unidet3d-joint",
+  "backbone": "UniDet3D",
+  "method": "Joint Training (Upper Bound)",
+  "protocol": "Six-domain joint training",
+  "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.7290953397750854,
+      "mAP@0.50": 0.5912490487098694
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.5868076980113983,
+      "mAP@0.50": 0.45860788226127625
+    },
+    "s3dis": {
+      "mAP@0.25": 0.6246859431266785,
+      "mAP@0.50": 0.47803056240081787
+    },
+    "multiscan": {
+      "mAP@0.25": 0.6142449080944061,
+      "mAP@0.50": 0.4787633866071701
+    },
+    "3rscan": {
+      "mAP@0.25": 0.6451272964477539,
+      "mAP@0.50": 0.4714372456073761
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.235174261033535,
+      "mAP@0.50": 0.1652645394206047
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week10_runs/joint_recovery/evaluation/result.json",
+    "receipt_sha256": "c9caa7e99b924c99af5c7efafd4cff30b113e0c484a2b7569d5df6e5fecebb02"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-joint",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "39beaf66e7629c6140e9d4101d2060ff28f0d804209d8e545d6b73d82c859e68",
+    "original_filename": "complete.pth"
+  },
+  "evaluate": "host -m torch.distributed.run --standalone --nproc_per_node=1 --module ldmr_cdcil.joint_evaluation --roots \"$ROOTS\" --upstream \"$UNIDET3D_ROOT\" --checkpoint \"$RUN/checkpoint.pth\" --output \"$OUT\"",
+  "note": "Table average is the equal-weight mean of the six domain scores.",
+  "arithmetic_average": {
+    "mAP@0.25": 0.5725225744148096,
+    "mAP@0.50": 0.4405587775011857
+  }
+}

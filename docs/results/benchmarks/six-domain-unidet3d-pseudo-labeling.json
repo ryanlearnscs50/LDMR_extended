@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-unidet3d-pseudo-labeling",
+  "backbone": "UniDet3D",
+  "method": "Pseudo labeling",
+  "protocol": "Six-domain fixed vocabulary, stage 6",
+  "measurement": "Final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.2653679847717285,
+      "mAP@0.50": 0.14939798414707184
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.09880763885345967,
+      "mAP@0.50": 0.011872270416691824
+    },
+    "s3dis": {
+      "mAP@0.25": 0.41694074869155884,
+      "mAP@0.50": 0.30685150623321533
+    },
+    "multiscan": {
+      "mAP@0.25": 0.48492932319641113,
+      "mAP@0.50": 0.33887815475463867
+    },
+    "3rscan": {
+      "mAP@0.25": 0.3824615180492401,
+      "mAP@0.50": 0.24875852465629578
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.2139321267604828,
+      "mAP@0.50": 0.1280064582824707
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week6_runs/dataset_experiments/unidet3d_pseudo_full_seed200_v4/stage_6_scannetpp/final_metrics.json",
+    "receipt_sha256": "182e3c3c1c2f16703bb6feed76d3dd2ceeb9f7fea0268ac9768fa1f3820e2158"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-unidet3d-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "32d3ad889ae8a7090e68e4ec39c6defac291ae846b80d407ccb332d6854c8dcb",
+    "original_filename": "epoch_180.pth"
+  },
+  "seed": 200,
+  "evaluate": "host \"$UNIDET3D_ROOT/tools/test.py\" \"$RUN/resolved_stage.py\" \"$RUN/checkpoint.pth\" --work-dir \"$OUT\" --cfg-options \"custom_hooks=[]\"",
+  "arithmetic_average": {
+    "mAP@0.25": 0.3104065567204802,
+    "mAP@0.50": 0.19729414974839735
+  }
+}

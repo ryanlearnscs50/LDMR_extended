@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-tr3d-fine-tuning",
+  "backbone": "TR3D",
+  "method": "Fine-tuning",
+  "protocol": "Six-domain fixed vocabulary, stage 6",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.3075103714646603,
+      "mAP@0.50": 0.19280689828883624
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.0405156651403933,
+      "mAP@0.50": 0.01025057912496951
+    },
+    "s3dis": {
+      "mAP@0.25": 0.4422630786895752,
+      "mAP@0.50": 0.34533575773239134
+    },
+    "multiscan": {
+      "mAP@0.25": 0.4269725406432853,
+      "mAP@0.50": 0.31677377339014234
+    },
+    "3rscan": {
+      "mAP@0.25": 0.33749199099838734,
+      "mAP@0.50": 0.21543230556158555
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.23455352845459337,
+      "mAP@0.50": 0.13060036386037782
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week6_runs/dataset_experiments/tr3d_fine_tuning_full_seed200_batch4/final_evaluation.json",
+    "receipt_sha256": "8560d5d1938e0e30715068b5d583864181c9003340ba282d96f8ccaae60062f8"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-tr3d-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "c2d3f884a573466d7b3cf3cfb40c5993e07a980b3e25b3d53329171ab7f9684f",
+    "original_filename": "epoch_12.pth"
+  },
+  "seed": 200,
+  "evaluate": "legacy adapters/tools/evaluate_tr3d_dataset_stage.py --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --output \"$OUT.json\"",
+  "arithmetic_average": {
+    "mAP@0.25": 0.29821786256514915,
+    "mAP@0.50": 0.20186661299305045
+  }
+}

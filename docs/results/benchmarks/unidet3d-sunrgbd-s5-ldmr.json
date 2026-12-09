@@ -1,0 +1,29 @@
+{
+  "id": "unidet3d-sunrgbd-s5-ldmr",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.11785232851580077,
+    "mAP@0.50": 0.05375222841000778
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week11_runs/eval_ldmr/metrics.json",
+    "receipt_sha256": "b004dccbefb1f02d1037422f6db11e5fb4860591aea72dfc1767afe423e13302"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s5-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "5068f673c5599bc29179fcd0a8c62d68304202a8d82552db89698c8bedefc1de",
+    "original_filename": "epoch_15.pth"
+  },
+  "memory_mode": "scene",
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "note": "Repaired SUN40 validation annotations.",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 5
+}

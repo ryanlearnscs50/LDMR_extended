@@ -1,0 +1,51 @@
+{
+  "id": "six-domain-tr3d-joint",
+  "backbone": "TR3D",
+  "method": "Joint Training (Upper Bound)",
+  "protocol": "Six-domain joint training",
+  "measurement": "Two-pass final checkpoint evaluation on local native ground truth",
+  "metric_units": "fraction",
+  "metrics": {
+    "scannet": {
+      "mAP@0.25": 0.7315644323825836,
+      "mAP@0.50": 0.5536191761493683
+    },
+    "arkitscenes": {
+      "mAP@0.25": 0.6114011108875275,
+      "mAP@0.50": 0.5029748976230621
+    },
+    "s3dis": {
+      "mAP@0.25": 0.6400981247425079,
+      "mAP@0.50": 0.444486603140831
+    },
+    "multiscan": {
+      "mAP@0.25": 0.6402917206287384,
+      "mAP@0.50": 0.48251985013484955
+    },
+    "3rscan": {
+      "mAP@0.25": 0.6608021855354309,
+      "mAP@0.50": 0.5407390296459198
+    },
+    "scannetpp": {
+      "mAP@0.25": 0.26057863235473633,
+      "mAP@0.50": 0.17259938269853592
+    }
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week9_runs/joint_campaigns_v4/tr3d/result.json",
+    "receipt_sha256": "d46ad70566bec0af20d5101c55df0cb3376adc59999923788a074820813634be"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/six-domain-tr3d-joint",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "0e43a996d005b4e6744be7622c587cbe33b3a67c9511ae012f52f854014a6f10",
+    "original_filename": "complete.pth"
+  },
+  "evaluate": "legacy -m ldmr_cdcil.tr3d_neutral --base configs/tr3d/tr3d_sunrgbd-3d-40class.py --exports \"$EXPORTS\" --upstream \"$UNIDET3D_ROOT\" --checkpoint \"$RUN/checkpoint.pth\" --method joint --output \"$OUT\" && host -m ldmr_cdcil.tr3d_score --upstream \"$UNIDET3D_ROOT\" --receipt \"$OUT/receipt.json\" --output \"$OUT/metrics.json\"",
+  "note": "Table average is the equal-weight mean of the six domain scores.",
+  "arithmetic_average": {
+    "mAP@0.25": 0.5907893677552541,
+    "mAP@0.50": 0.44948982323209447
+  }
+}

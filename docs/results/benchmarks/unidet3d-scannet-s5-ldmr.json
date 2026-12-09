@@ -1,0 +1,30 @@
+{
+  "id": "unidet3d-scannet-s5-ldmr",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "Audited final training validation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.38815730810165405,
+    "mAP@0.50": 0.24941082298755646
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_metrics.json",
+    "receipt_sha256": "dbba750188ebbba00c3538070cb51d64a0ad39147b5edc25c7826c3608994cf0",
+    "supporting_receipt": "week6_runs/unidet3d_scannet35_s5_ldmr_seed201_audit_checkpoints.json",
+    "supporting_receipt_sha256": "c5c71ba455dc4e41b82256b41a59fbfb78749b0577d54250f2e5972c4dd9907c"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-scannet-s5-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "5c8eba3a7071069f6d425e2b30bfd3a92b1ab4c34a3d715af5713a2a974f8fa7",
+    "original_filename": "epoch_180.pth"
+  },
+  "memory_mode": "scene",
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 5
+}

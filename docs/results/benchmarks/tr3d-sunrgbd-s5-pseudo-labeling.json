@@ -1,0 +1,27 @@
+{
+  "id": "tr3d-sunrgbd-s5-pseudo-labeling",
+  "backbone": "TR3D",
+  "method": "Pseudo labeling",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.2389197938500729,
+    "mAP@0.50": 0.13581553171425184
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/remaining_campaign/jobs/R10_tr3d_sunrgbd_s5_pseudo_fresh_seed201/evaluation.json",
+    "receipt_sha256": "32ef018cb355f2efe65325e88eea5aecd9baf19579b17fa6b09f829ddf68e795"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-sunrgbd-s5-pseudo-labeling",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "1570d896e1bb7c8deaa2f032347f73bfa7e87580cfb671c989b5291e4587a9ec",
+    "original_filename": "epoch_1.pth"
+  },
+  "seed": 201,
+  "evaluate": "legacy tools/eval_incremental.py configs/incremental/sunrgbd/tr3d_dynamic_head_8x5_pseudo_only_52211.py \"$RUN/checkpoint.pth\" --eval mAP --seed 201 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 5
+}

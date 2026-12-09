@@ -1,0 +1,30 @@
+{
+  "id": "unidet3d-sunrgbd-s3-ldmr",
+  "backbone": "UniDet3D",
+  "method": "LDMR",
+  "protocol": "Class-incremental",
+  "measurement": "final training validation, epoch 30, 5050 scenes; separate evaluator exhausted GPU memory",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.16267383098602295,
+    "mAP@0.50": 0.08546055108308792
+  },
+  "source": {
+    "run_family": "LDMR_extended at 5be2e9d3eeb8863745e2049d4c19f5c6252da7d7",
+    "receipt": "week12_runs/UniDet3D_sunrgbd_s3/final_validation_audit.json",
+    "receipt_sha256": "99587a17d4d3e8a3571fe3247d418a142c1a25117568f972d33cbba04e28dff6",
+    "supporting_receipt": "week12_runs/UniDet3D_sunrgbd_s3/state.json",
+    "supporting_receipt_sha256": "a9efbf012443d24205fc85db7fe5b56b853a223468afb9a3a065d1846d0b1abc"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/unidet3d-sunrgbd-s3-ldmr",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "d3c254bff50f5dac7c823d6186464f8fbd80addd31679cdebbdf6886c861420a",
+    "original_filename": "epoch_30.pth"
+  },
+  "memory_mode": "object",
+  "seed": 201,
+  "evaluate": "host \"$SRC/adapters/tools/evaluate_stage.py\" --config \"$RUN/resolved_stage.py\" --checkpoint \"$RUN/checkpoint.pth\" --val-info \"$RUN/val.pkl\" --upstream-root \"$UNIDET3D_ROOT\" --seed 201 --work-dir \"$OUT\"",
+  "dataset": "SUN RGB-D (40 classes)",
+  "stages": 3
+}

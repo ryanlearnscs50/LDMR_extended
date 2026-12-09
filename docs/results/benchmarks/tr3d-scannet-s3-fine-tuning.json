@@ -1,0 +1,27 @@
+{
+  "id": "tr3d-scannet-s3-fine-tuning",
+  "backbone": "TR3D",
+  "method": "Fine-tuning",
+  "protocol": "Class-incremental",
+  "measurement": "Final checkpoint evaluation",
+  "metric_units": "fraction",
+  "metrics": {
+    "mAP@0.25": 0.12637974428279058,
+    "mAP@0.50": 0.10418111155491455
+  },
+  "source": {
+    "run_family": "Archived project run",
+    "receipt": "week8_runs/tr3d_scannet_s3_controls/ft/evaluation.json",
+    "receipt_sha256": "4b66911525285931f5c07aa752d24cf4608f8be6fe620e3d2b21b64f106897a3"
+  },
+  "workspace_directory": "checkpoints/LDMR_extended/tr3d-scannet-s3-fine-tuning",
+  "checkpoint": {
+    "filename": "checkpoint.pth",
+    "sha256": "f9f49867d85ca6b6b3eb3ed3d1fbd17f6892baf1d3b1e35d9f5107e4d8bfdda8",
+    "original_filename": "epoch_12.pth"
+  },
+  "seed": 201,
+  "evaluate": "legacy tools/eval_incremental.py configs/incremental/scannet/tr3d_dynamic_head_s3_15_10_10_pure_finetuning.py \"$RUN/checkpoint.pth\" --eval mAP --seed 201 --metrics-out \"$OUT.json\" --cfg-options \"data.val.data_root=$RUN/data\" \"data.val.ann_file=$RUN/val.pkl\"",
+  "dataset": "ScanNetV2 (35 classes)",
+  "stages": 3
+}
