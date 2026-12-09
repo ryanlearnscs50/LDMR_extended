@@ -1,6 +1,6 @@
 # Reusable scene and object memory codebase
 
-The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each score links to a record, or shares its row’s record in the six-dataset tables. Each record gives the evaluation command, workspace checkpoint path and SHA-256 digest. The class tables identify scene and object replay separately. The dataset tables identify the vocabulary used for each incremental run.
+The [benchmark tables](benchmark_results.md) cover class- and dataset-incremental detection at mAP@0.25 and mAP@0.50. Each score links to a record, or shares its row’s record in the six-dataset tables. Each record gives the evaluation command, workspace checkpoint path and SHA-256 digest. For each detector, dataset and stage setting, the class tables use the completed object-replay result when available and otherwise retain the previous completed scene-replay result. The dataset tables identify the vocabulary used for each incremental run.
 
 This implementation supports LDMR scene replay and a TR3D_OBJ-style object-memory
 extension in one maintained codebase. The TR3D runtime and UniDet3D runtime use
@@ -120,7 +120,7 @@ Upstream pins are LDMR `ab67f3d7a3e6e98c6f66182832bb37e8656cceaa`, TR3D_OBJ `cd6
 
 ## Archived October 30 research status
 
-The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes the dated status below. ScanNet S3 LDMR, SUN TR3D S3 LDMR, ScanNet S5 FT and pseudo-only have completed. Shared-base S5 AP25/AP50: FT 6.7842/5.2373, pseudo 36.0918/21.6427, LDMR 38.8157/24.9411. Pseudo training/audits/sealing succeeded; only the original post-result comparison failed, and its replacement completed. At the October cutoff the recovered SUN S5 run had stopped during stage-2 validation. Its later completion is documented under [SUN base recovery](#sun-base-recovery-after-failed-post-training-collection). See the status for receipts, cohort analysis and next priorities.
+The [Week 7 research status](WEEK_7_STATUS.md), updated October 30, supersedes the dated status below. ScanNet S3 LDMR, SUN TR3D S3 LDMR, ScanNet S5 FT and pseudo-only have completed. Shared-base S5 AP25/AP50: FT 6.7842/5.2373, pseudo 36.0918/21.6427, LDMR 38.8157/24.9411. Pseudo training/audits/sealing succeeded; only the original post-result comparison failed, and its replacement completed. The recovered SUN40 S5 run completed all five stages. [Recovery result and provenance](#sun-base-recovery-after-failed-post-training-collection)
 
 ## Recorded local results
 
@@ -219,7 +219,5 @@ The source migration permits changes only to `sequence.py`, `recovered_base.py`
 and `run_sequence.py`, plus the added `recovered_continuation.py` validator.
 Teacher, detector, data, replay and schedule implementations must remain
 byte-identical, and external sources cannot move or change. Both source trees
-must remain available for subsequent audits. The Week8 preparation is under
-`week8_runs/sun_recovered_prefix/` in the workspace. This mechanism does not fix
-GPU-memory exhaustion; its conditional queue requires a successful bounded
-memory probe before attempting the full remaining sequence and final audits.
+must remain available for subsequent audits. The completed Week 8 continuation and its final metric and checkpoint audits are in
+`week8_runs/sun_recovered_prefix/` in the shared workspace.

@@ -1,6 +1,6 @@
 # Detection benchmarks
 
-All scores are percentages measured in project runs. In the class tables, select a project score to open its run record. In the six-dataset tables, one checkpoint supplies the whole row. Each project record contains the measured values, evaluation command, checkpoint location and SHA-256 digest. A dash marks an empty cell.
+All scores are percentages measured in project runs. In the class tables, select a project score to open its run record. In the six-dataset tables, one checkpoint supplies the whole row. Each project record contains the measured values, evaluation command, checkpoint location and SHA-256 digest. Each class-incremental LDMR cell uses the completed object-replay result when available and the previous completed scene-replay result otherwise. The label beside each score identifies the replay unit.
 
 ## Table 1. Class-incremental detection at mAP@0.25
 
@@ -10,13 +10,11 @@ Scores cover all seen classes at the final stage. SUN RGB-D uses 40 classes and 
 | --- | --- | --- | --- | --- | --- |
 | UniDet3D | Fine-tuning | [1.68](results/benchmarks/unidet3d-sunrgbd-s3-fine-tuning.json) | [0.67](results/benchmarks/unidet3d-sunrgbd-s5-fine-tuning.json) | [12.77](results/benchmarks/unidet3d-scannet-s3-fine-tuning.json) | [6.78](results/benchmarks/unidet3d-scannet-s5-fine-tuning.json) |
 | UniDet3D | Pseudo labeling | [14.95](results/benchmarks/unidet3d-sunrgbd-s3-pseudo-labeling.json) | [10.72](results/benchmarks/unidet3d-sunrgbd-s5-pseudo-labeling.json) | [40.57](results/benchmarks/unidet3d-scannet-s3-pseudo-labeling.json) | [36.09](results/benchmarks/unidet3d-scannet-s5-pseudo-labeling.json) |
-| UniDet3D | LDMR (object replay) | [16.27](results/benchmarks/unidet3d-sunrgbd-s3-ldmr.json) | — | [44.45](results/benchmarks/unidet3d-scannet-s3-ldmr.json) | — |
-| UniDet3D | LDMR (scene replay) | [16.34](results/benchmarks/unidet3d-sunrgbd-s3-ldmr-scene.json) | [11.79](results/benchmarks/unidet3d-sunrgbd-s5-ldmr.json) | [40.58](results/benchmarks/unidet3d-scannet-s3-ldmr-scene.json) | [38.82](results/benchmarks/unidet3d-scannet-s5-ldmr.json) |
+| UniDet3D | LDMR | [16.27](results/benchmarks/unidet3d-sunrgbd-s3-ldmr.json) (object) | [11.79](results/benchmarks/unidet3d-sunrgbd-s5-ldmr.json) (scene) | [44.45](results/benchmarks/unidet3d-scannet-s3-ldmr.json) (object) | [38.82](results/benchmarks/unidet3d-scannet-s5-ldmr.json) (scene) |
 | UniDet3D | Joint Training | [22.81](results/benchmarks/unidet3d-sunrgbd-joint.json) | — | [44.81](results/benchmarks/unidet3d-scannet-joint.json) | — |
 | TR3D | Fine-tuning | [5.05](results/benchmarks/tr3d-sunrgbd-s3-fine-tuning.json) | [3.37](results/benchmarks/tr3d-sunrgbd-s5-fine-tuning.json) | [12.64](results/benchmarks/tr3d-scannet-s3-fine-tuning.json) | [7.04](results/benchmarks/tr3d-scannet-s5-fine-tuning.json) |
 | TR3D | Pseudo labeling | [26.92](results/benchmarks/tr3d-sunrgbd-s3-pseudo-labeling.json) | [23.89](results/benchmarks/tr3d-sunrgbd-s5-pseudo-labeling.json) | [33.48](results/benchmarks/tr3d-scannet-s3-pseudo-labeling.json) | [20.10](results/benchmarks/tr3d-scannet-s5-pseudo-labeling.json) |
-| TR3D | LDMR (object replay) | [27.78](results/benchmarks/tr3d-sunrgbd-s3-ldmr.json) | [21.63](results/benchmarks/tr3d-sunrgbd-s5-ldmr.json) | [35.86](results/benchmarks/tr3d-scannet-s3-ldmr.json) | — |
-| TR3D | LDMR (scene replay) | [27.97](results/benchmarks/tr3d-sunrgbd-s3-ldmr-scene.json) | [23.90](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | [38.11](results/benchmarks/tr3d-scannet-s3-ldmr-scene.json) | [26.56](results/benchmarks/tr3d-scannet-s5-ldmr.json) |
+| TR3D | LDMR | [27.78](results/benchmarks/tr3d-sunrgbd-s3-ldmr.json) (object) | [21.63](results/benchmarks/tr3d-sunrgbd-s5-ldmr.json) (object) | [35.86](results/benchmarks/tr3d-scannet-s3-ldmr.json) (object) | [26.56](results/benchmarks/tr3d-scannet-s5-ldmr.json) (scene) |
 
 ## Table 2. Dataset-incremental detection at mAP@0.25
 
@@ -39,13 +37,11 @@ The column order is the training order for incremental runs. Each dataset is eva
 | --- | --- | --- | --- | --- | --- |
 | UniDet3D | Fine-tuning | [0.63](results/benchmarks/unidet3d-sunrgbd-s3-fine-tuning.json) | [0.29](results/benchmarks/unidet3d-sunrgbd-s5-fine-tuning.json) | [10.43](results/benchmarks/unidet3d-scannet-s3-fine-tuning.json) | [5.24](results/benchmarks/unidet3d-scannet-s5-fine-tuning.json) |
 | UniDet3D | Pseudo labeling | [7.72](results/benchmarks/unidet3d-sunrgbd-s3-pseudo-labeling.json) | [4.90](results/benchmarks/unidet3d-sunrgbd-s5-pseudo-labeling.json) | [25.04](results/benchmarks/unidet3d-scannet-s3-pseudo-labeling.json) | [21.64](results/benchmarks/unidet3d-scannet-s5-pseudo-labeling.json) |
-| UniDet3D | LDMR (object replay) | [8.55](results/benchmarks/unidet3d-sunrgbd-s3-ldmr.json) | — | [28.77](results/benchmarks/unidet3d-scannet-s3-ldmr.json) | — |
-| UniDet3D | LDMR (scene replay) | [8.42](results/benchmarks/unidet3d-sunrgbd-s3-ldmr-scene.json) | [5.38](results/benchmarks/unidet3d-sunrgbd-s5-ldmr.json) | [25.69](results/benchmarks/unidet3d-scannet-s3-ldmr-scene.json) | [24.94](results/benchmarks/unidet3d-scannet-s5-ldmr.json) |
+| UniDet3D | LDMR | [8.55](results/benchmarks/unidet3d-sunrgbd-s3-ldmr.json) (object) | [5.38](results/benchmarks/unidet3d-sunrgbd-s5-ldmr.json) (scene) | [28.77](results/benchmarks/unidet3d-scannet-s3-ldmr.json) (object) | [24.94](results/benchmarks/unidet3d-scannet-s5-ldmr.json) (scene) |
 | UniDet3D | Joint Training | [13.66](results/benchmarks/unidet3d-sunrgbd-joint.json) | — | [30.13](results/benchmarks/unidet3d-scannet-joint.json) | — |
 | TR3D | Fine-tuning | [2.39](results/benchmarks/tr3d-sunrgbd-s3-fine-tuning.json) | [1.04](results/benchmarks/tr3d-sunrgbd-s5-fine-tuning.json) | [10.42](results/benchmarks/tr3d-scannet-s3-fine-tuning.json) | [5.55](results/benchmarks/tr3d-scannet-s5-fine-tuning.json) |
 | TR3D | Pseudo labeling | [16.44](results/benchmarks/tr3d-sunrgbd-s3-pseudo-labeling.json) | [13.58](results/benchmarks/tr3d-sunrgbd-s5-pseudo-labeling.json) | [13.83](results/benchmarks/tr3d-scannet-s3-pseudo-labeling.json) | [10.64](results/benchmarks/tr3d-scannet-s5-pseudo-labeling.json) |
-| TR3D | LDMR (object replay) | [17.64](results/benchmarks/tr3d-sunrgbd-s3-ldmr.json) | [12.89](results/benchmarks/tr3d-sunrgbd-s5-ldmr.json) | [14.92](results/benchmarks/tr3d-scannet-s3-ldmr.json) | — |
-| TR3D | LDMR (scene replay) | [17.30](results/benchmarks/tr3d-sunrgbd-s3-ldmr-scene.json) | [14.11](results/benchmarks/tr3d-sunrgbd-s5-ldmr-october.json) | [16.07](results/benchmarks/tr3d-scannet-s3-ldmr-scene.json) | [11.89](results/benchmarks/tr3d-scannet-s5-ldmr.json) |
+| TR3D | LDMR | [17.64](results/benchmarks/tr3d-sunrgbd-s3-ldmr.json) (object) | [12.89](results/benchmarks/tr3d-sunrgbd-s5-ldmr.json) (object) | [14.92](results/benchmarks/tr3d-scannet-s3-ldmr.json) (object) | [11.89](results/benchmarks/tr3d-scannet-s5-ldmr.json) (scene) |
 
 ## Table 4. Dataset-incremental detection at mAP@0.50
 
